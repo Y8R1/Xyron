@@ -6,11 +6,11 @@
 <meta name="theme-color" content="#0a0a0a">
 <meta name="color-scheme" content="dark">
 <meta name="description" content="NOVA 1 is the first version of Xyron's NOVA chatbot (not the full Nova). It chats, solves math, plays quiz games, writes, and can look things up on Wikipedia — all running in your browser.">
-<meta property="og:title" content="NOVA 1 · Xyron AI">
+<meta property="og:title" content="NOVA 1.1 · Xyron AI">
 <meta property="og:description" content="Chat with NOVA 1, Xyron's first AI assistant — quizzes, math, writing and Wikipedia lookups, right in your browser.">
 <meta property="og:type" content="website">
 <link rel="icon" href="../assets/logo.jpg">
-<title>NOVA 1 · Xyron AI</title>
+<title>NOVA 1.1 · Xyron AI</title>
 <meta name="claude:search" content="NOVA is a dark, glowing AI chatbot by the AI company Xyron with its own in-browser brain trained in six stages: language, conversation, knowledge, reasoning, memory and personality. Includes a training panel to teach it new answers. Black and white neon look with the Xyron AI logo.">
 <style>
 :root{--bg:#0a0a0a;--panel:#111;--line:#262626;--fg:#f2f2f2;--mut:#8a8a8a;--glow:0 0 18px rgba(255,255,255,.35)}
@@ -162,7 +162,7 @@ header button,header .home{white-space:nowrap}
 <body>
 <header>
   <img src="../assets/logo.jpg" alt="">
-  <div class="t"><b>NOVA <em class="v">1</em></b><span id="sub">Xyron · first version, not the full Nova</span></div>
+  <div class="t"><b>NOVA <em class="v">1.1</em></b><span id="sub">Xyron · first version, not the full Nova</span></div>
   <div class="sp"></div>
   <a class="home" href="../">Xyron</a>
   <button id="histBtn" aria-expanded="false" aria-controls="hist">Chats</button>
@@ -196,9 +196,9 @@ header button,header .home{white-space:nowrap}
 <template id="heroT">
   <div class="hero" id="hero">
     <img src="../assets/logo.jpg" alt="Xyron AI">
-    <h1>Hi, I'm NOVA <span class="v1">1</span></h1>
+    <h1>Hi, I'm NOVA <span class="v1">1.1</span></h1>
     <p>Xyron's AI assistant. Ask me anything.</p>
-    <div class="ver">NOVA 1 · the first version of Nova — a small early model, not the full Nova</div>
+    <div class="ver">NOVA 1 · v1.1 — the first version of Nova, a small early model (not the full Nova). New: understands everyday talk, more topics, better answers.</div>
     <div class="status" id="status"></div>
     <div class="chips">
       <button>Explain AI like I'm 10</button>
@@ -401,8 +401,66 @@ K(2,'user is good',"i am good|i am fine|i am great|doing well|i am okay|not bad|
   ["Love to hear it{n}. What are we doing today?","Nice. What can I help with?"]);
 K(2,'nova 1',"what is nova 1|who is nova 1|are you nova 1|are you nova|are you the real nova|which nova are you|what version are you|what version is this|what version of nova are you|what is the difference between nova and nova 1|is this nova|is this the full nova|is nova 1 the same as nova|what does nova 1 mean|why are you called nova 1|why nova 1",
   ["I'm **NOVA 1** — the first version of Nova. I'm a small, early model that runs right in your browser, so I'm **not** the full Nova Xyron is building. I'll keep getting better as I'm trained."]);
+/* ---- v1.1 additions ---- */
+K(2,'can you code',"can you code|can you program|can you write code|can you write python|can you write javascript|do you know how to code",["I can explain coding ideas and write short snippets — try 'what is a variable' or 'how do i learn to code'. I'm not a full coding assistant yet."]);
+K(2,'can you draw',"can you draw|can you draw me a picture|can you make art|can you paint|can you make images|can you generate images|can you make a picture",["I can't draw — I only work with text. Xyron's other project, **Vision**, is being built to generate images."]);
+K(2,'can you fly',"can you fly|can you go outside|can you drive|can you travel",["No — I'm just software, so no flying or driving. I live in your browser tab."]);
+K(2,'can you translate',"can you translate|can you translate to spanish|can you translate to french|can you speak spanish|can you speak french|do you speak spanish|do you speak other languages|can you speak other languages",["I know a few words: ask 'how do you say hello in spanish' (also French, German, Italian, Japanese). Full sentence translation isn't something I can do yet."]);
+K(3,'youtube',"what is youtube|youtube|tell me about youtube|who owns youtube|who made youtube",["**YouTube** is a video-sharing site founded in **2005** and bought by Google in 2006. Anyone can upload videos; it's the second most visited website in the world."]);
+K(2,'what should i eat',"what should i eat|what should i have for dinner|what should i have for lunch|what should i have for breakfast|what should i cook|what is a good snack|i dont know what to eat|give me a snack idea",["Easy ideas: **pasta** with sauce, **eggs** and toast, a **sandwich**, **rice** with veggies, fruit with yogurt, or a quesadilla. Want a simple recipe for one?"]);
+K(2,'lets chat',"lets chat|lets talk|let us chat|want to chat|wanna chat|can we chat|can we talk|chat with me|talk with me",["Sure! What's on your mind? Games, space, animals, school, jokes — you pick."]);
+K(2,'what else',"what else can you do|what other things can you do|what are you good at|what are you best at|what are your skills|what are your abilities|what are your strengths|what can you teach me",["I can chat, answer science/history/geography questions, solve math, convert units, write short pieces, play games and quizzes, remember things about you, and look things up on Wikipedia. Try 'quiz me'!"]);
+K(2,'how smart',"how smart are you|are you smart|are you intelligent|how intelligent are you|what is your iq|are you a genius|are you good at math",["I'm a small early model: good at the topics I was taught and at math, but I make mistakes and don't know everything. I'm learning!"]);
+K(2,'vs chatgpt',"are you better than chatgpt|are you better than siri|are you better than alexa|are you smarter than chatgpt|are you the best ai|are you better than claude|are you as good as chatgpt",["Honestly, no — those are huge models. I'm NOVA 1, small and early, but I'm fast, private (I run in your browser), and improving."]);
+K(2,'vision',"what is vision|tell me about vision|what is xyron vision|what is vision ai|xyron vision|what is the vision model|what is the image model",["**Vision** is Xyron's image generation model — it's in development, separate from Nova, the chatbot model. I'm NOVA 1, the first version of Nova."]);
+K(2,'xyron real',"is xyron real|is xyron a real company|is xyron a company|is xyron legit|how can i contact xyron|how do i contact xyron|how do i contact y8r1|where can i find y8r1|how can i contact y8r1",["Xyron is an AI organization founded by developer **Y8R1** with Claude. You can contact Y8R1 on TikTok: https://www.tiktok.com/@y8r1.am"]);
+K(2,'what do you want',"what do you want|what do you want to do|what are your goals|what is your goal|what is your purpose",["I want to be useful — answer your questions, help you think, and keep learning. What do you want to do?"]);
+K(2,'can you swim',"can you swim|can you run|can you walk|can you jump|can you dance|can you taste|can you smell|can you feel",["Nope — I'm software with no body. I live in your browser and work with words, numbers and ideas."]);
+K(2,'can you see',"can you see me|can you see my screen|can you see us|do you see me|are you watching me|are you listening to me|can you hear me|can you hear us",["I can't see or hear you — I only read the text you type. Nothing is sent anywhere except an optional Wikipedia search."]);
+K(2,'can you hack',"can you hack|hack something|hack my school|hack wifi|can you hack roblox|can you cheat|hack into",["I won't help break into accounts or systems — that harms people. I can teach you how security works, or how to learn ethical hacking legally."]);
+K(2,'homework help',"can you help me with homework|can you do my homework|help with my homework|do my homework for me|help me with school|can you help me study",["I can help you *understand* it — explain a topic, check a math step, or quiz you. Tell me the subject or paste the question."]);
+K(2,'build things',"can you make me a game|can you make a website|can you make an app|can you build a game|can you build a website|can you make a roblox game|can you code a game",["I can't build full games or sites yet, but I can explain how: pick a language (Python or JavaScript), start tiny, and I can walk through the ideas. Ask 'how do I learn to code'."]);
+K(2,'is real',"is god real|does god exist|is there a god|is santa real|is the tooth fairy real|is the easter bunny real",["That's a big one and people disagree, so I'll stay neutral. Santa is a tradition and story; for God, belief varies by person and culture — ask someone you trust."]);
+K(2,'ghosts',"do ghosts exist|are ghosts real|is bigfoot real|does bigfoot exist|are vampires real|are zombies real|is the loch ness monster real",["There's no scientific evidence for ghosts or monsters like Bigfoot. Stories come from imagination, shadows and sounds. They're still fun for scary stories though."]);
+K(2,'happiness',"what is happiness|how do i be happy|how can i be happier|what makes people happy",["Happiness is feeling good about your life — usually from people you care about, doing things that matter, sleep, movement and gratitude. Small habits add up."]);
+K(2,'recommend game',"recommend a game|suggest a game|good games to play|what game should i play|what should i play|best games|game recommendations|what games are good",["Depends on your taste: **Minecraft** (build and survive), **Roblox** (millions of free games), **Fortnite** (battle royale), **Mario Kart** (racing), **Among Us** (with friends), **Terraria** (adventure). Want a recommendation by type?"]);
+K(2,'recommend movie',"recommend a movie|suggest a movie|good movies|what movie should i watch|what should i watch|best movies|what show should i watch|recommend a show|recommend an anime",["Try **Spider-Man: Into the Spider-Verse**, **The Lego Movie**, **Interstellar**, **Inception**, or **Spirited Away**. Tell me a genre and I'll narrow it down."]);
+K(2,'recommend book',"recommend a book|suggest a book|good books|what book should i read|best books|what should i read",["Good picks: **Harry Potter**, **The Hunger Games**, **Percy Jackson**, **Holes**, **The Hobbit**, and **Diary of a Wimpy Kid** for something light. Want a genre?"]);
+K(3,'roblox',"what is roblox|roblox|tell me about roblox|is roblox free|who made roblox",["**Roblox** is a free online platform where people play and create games made by other users. Developers build games with **Roblox Studio** using the **Lua/Luau** language. It launched in 2006."],"Roblox has millions of games, from obbies and tycoons to roleplay. You earn and spend **Robux**, its virtual currency.");
+K(3,'minecraft',"what is minecraft|minecraft|tell me about minecraft|who made minecraft",["**Minecraft** is a block-building sandbox game created by **Markus 'Notch' Persson** and released in 2011 (now owned by Microsoft). Players mine, craft, build and survive — in Survival or Creative mode."]);
+K(3,'fortnite',"what is fortnite|fortnite|tell me about fortnite|who made fortnite",["**Fortnite** is a free-to-play battle royale from **Epic Games** (2017): 100 players drop in, build and fight until one is left. It also has Creative and building modes."]);
+K(3,'tiktok',"what is tiktok|tiktok|tell me about tiktok|who owns tiktok",["**TikTok** is a short-video social app launched in 2016 by ByteDance. Users post and scroll short clips with music and effects."]);
+K(3,'discord',"what is discord|discord|tell me about discord",["**Discord** is a chat app for communities — servers with text channels, voice and video, popular with gamers."]);
+K(3,'chatgpt claude',"what is chatgpt|what is claude|what is gemini|who made chatgpt|who made claude|what is openai|what is anthropic|what is a chatbot",["**ChatGPT** (OpenAI), **Claude** (Anthropic) and **Gemini** (Google) are large AI chatbots trained on huge amounts of text. I'm much smaller — NOVA 1 from Xyron — and I run entirely in your browser. Fun fact: Xyron was founded with Claude."]);
+K(3,'lua',"what is lua|what is luau|lua|luau|roblox scripting|how do i script in roblox",["**Lua** is a lightweight, easy programming language. Roblox uses a version called **Luau** for scripting games in **Roblox Studio**. Example: `print(\"Hello\")`."]);
+K(3,'roblox dev',"how do i make a roblox game|how to make a roblox game|how do i get better at roblox|how to create a roblox game|how do i make a game|how do i make a game on roblox",["To make a Roblox game: install **Roblox Studio** (free), start from a template, place parts, then add scripts in **Luau** to make things happen. Start small — an obby is a classic first project. To get better at *playing*, practice, watch good players and learn the map."]);
+K(3,'elon musk',"who is elon musk|elon musk|tell me about elon musk",["**Elon Musk** is a businessman who leads **Tesla** (electric cars) and **SpaceX** (rockets) and owns the social platform **X** (formerly Twitter). He was born in South Africa in 1971."]);
+K(3,'taylor swift',"who is taylor swift|taylor swift|tell me about taylor swift",["**Taylor Swift** is an American singer-songwriter born in 1989, famous for albums like *Fearless*, *1989* and *Midnights* and for her record-breaking Eras Tour."]);
+K(3,'mrbeast',"who is mrbeast|mrbeast|mr beast|tell me about mrbeast",["**MrBeast** (Jimmy Donaldson) is one of the biggest YouTubers, known for giant challenges and giveaways. He started posting as a teenager."]);
+K(3,'batman',"who is batman|batman|tell me about batman|who is spider man|who is superman|who is iron man",["**Batman** is a DC superhero — Bruce Wayne, a billionaire who fights crime in Gotham City with gadgets and training, not superpowers. Others: **Superman** (DC, alien with powers), **Spider-Man** and **Iron Man** (Marvel)."]);
+K(3,'lightbulb',"who invented the lightbulb|who invented the light bulb|who invented electricity|who invented the telephone|who invented the airplane|who invented the car|who invented the internet|who invented the computer",["**Thomas Edison** made the first practical light bulb (1879). **Alexander Graham Bell** patented the telephone (1876), the **Wright brothers** flew the first airplane (1903), and **Tim Berners-Lee** invented the World Wide Web (1989)."]);
+K(3,'discovered america',"who discovered america|who found america|who discovered the americas|did columbus discover america",["Native peoples lived in the Americas for thousands of years. **Vikings** (Leif Erikson, ~1000 AD) reached North America, and **Christopher Columbus** arrived in 1492, beginning lasting European contact."]);
+K(3,'cheetah speed',"how fast can a cheetah run|how fast is a cheetah|how fast can a dog run|how fast can a human run|how fast is usain bolt",["A **cheetah** can hit about **110 km/h (70 mph)** in short bursts. A human top speed is about 45 km/h (Usain Bolt); a dog (greyhound) reaches ~70 km/h."]);
+K(3,'pet lifespan',"how long do dogs live|how long do cats live|how long do hamsters live|how long do turtles live|how long do elephants live|how long do humans live",["**Dogs** live about 10–15 years, **cats** 12–18, **hamsters** 2–3, **elephants** ~60–70, some **tortoises** over 100. Humans average ~73 worldwide."]);
+K(3,'why purr bark',"why do cats purr|why do dogs bark|why do dogs wag their tails|why do cats meow|why do dogs lick",["Cats purr when content but also when stressed or hurt — it can be self-soothing. Dogs bark to warn, play, get attention or express excitement, and wag tails to show emotion."]);
+K(3,'ocean salty',"why is the ocean salty|why is the sea salty|why is seawater salty|why is the ocean blue",["Rain slowly dissolves minerals from rocks and rivers carry them to the sea; when water evaporates the **salt stays**. The ocean looks blue because water absorbs red light and scatters blue."]);
+K(3,'math important',"why is math important|why do we need math|why do we learn math|why do i need math|why do we study math",["Math builds problem-solving and logic, and it powers money, building, games, music, medicine and computers. Almost every job uses it somewhere."]);
+K(3,'elephant weight',"how much does an elephant weigh|how much does a elephant weigh|how heavy is an elephant|how much does a whale weigh|how much does a car weigh",["An adult **African elephant** weighs about **4,000–6,000 kg** (up to ~7 tonnes). A **blue whale** can weigh ~150,000 kg; a car is ~1,500 kg."]);
+K(3,'earth size',"how big is the earth|how big is earth|what is the size of the earth|how wide is the earth|what is the circumference of the earth",["Earth is about **12,742 km** across (diameter), with a circumference of **40,075 km** at the equator. It's the 5th largest planet."]);
+K(3,'seconds hour',"how many seconds in an hour|how many minutes in a day|how many seconds in a day|how many seconds in a minute|how many minutes in an hour",["1 hour = **3,600 seconds** (60 × 60). 1 day = **1,440 minutes** = **86,400 seconds**."]);
+K(3,'flat earth',"is the earth flat|is the earth round|is the earth a sphere|flat earth|is the world flat",["The Earth is **round** (a slightly squashed sphere). Proof: ships vanish hull-first over the horizon, the shadow on the Moon during an eclipse is round, and astronauts photograph it from space."]);
+K(3,'death',"what is death|what happens when you die|why do we die|what is dying",["**Death** is when a living thing's body stops working for good — heart, breathing and brain activity end. What it *means* is a big question people answer through science, religion and philosophy."]);
+K(3,'translate',"what does bonjour mean|what does hola mean|what does ciao mean|what does gracias mean|what does konnichiwa mean|what does danke mean|what does merci mean|what does adios mean",["**Bonjour** = hello/good day (French). **Hola** = hello (Spanish). **Ciao** = hi/bye (Italian). **Gracias** = thanks (Spanish). **Merci** = thanks (French). **Danke** = thanks (German). **Konnichiwa** = hello (Japanese)."]);
+K(3,'pancakes',"how do i make pancakes|how to make pancakes|pancake recipe|how do i cook pancakes",["**Pancakes:** whisk 1 cup flour, 1 tbsp sugar, 2 tsp baking powder, a pinch of salt; add 1 cup milk, 1 egg and 2 tbsp melted butter. Pour onto a hot greased pan; flip when bubbles form (~2 min a side)."]);
+K(3,'tie a tie',"how do i tie a tie|how to tie a tie|how do i tie shoes|how to tie shoes|how do i tie my shoes",["**Tie:** wide end on your right, longer than the narrow end; cross over, wrap behind, bring up through the neck loop, pass down through the front knot and tighten. **Shoelaces:** make a loop with one lace, wrap the other around, push through, pull tight."]);
+K(3,'cook rice',"how do i cook rice|how to cook rice|how do i make rice|how long to cook rice",["**Rice:** rinse 1 cup rice, add 2 cups water and a pinch of salt, boil, then cover and simmer on low about 15–18 minutes. Rest 5 minutes, fluff with a fork."]);
+K(3,'get famous',"how do i become famous|how to become famous|how do i become a youtuber|how do i start a youtube channel|how to start a youtube channel|how do i get subscribers|how do i go viral|how do i become a streamer|how to become a youtuber",["Pick a topic you enjoy, post **consistently**, make a strong first few seconds, study what viewers like, and improve a little each video. Start with a phone and free editing software. Be patient — most channels take months or years, and stay safe: never share personal info."]);
+K(3,'girlfriend',"how do i get a girlfriend|how do i get a boyfriend|how do i get a crush to like me|how do i talk to my crush|how do i ask someone out|how do i flirt",["Be a good friend first: be kind, be yourself, show interest in what they like, and talk without pressure. Take it slowly, accept an honest answer gracefully, and don't stress — confidence comes with practice."]);
+K(3,'sleep better',"how do i sleep better|how can i sleep better|i cant sleep|how to fall asleep|how do i fall asleep faster|i have trouble sleeping|i cant fall asleep",["Keep a steady bedtime, avoid screens and caffeine an hour or more before bed, keep the room dark and cool, and try slow breathing. Teens usually need **8–10 hours**."]);
+K(3,'study tips',"how do i study|how to study|how can i study better|how do i study for a test|how do i focus|how do i concentrate|study tips|how do i get better grades|how do i do well on a test",["**Study tips:** break it into short 25-minute sessions, test yourself instead of rereading, space it over days, sleep well, and remove your phone. Explaining the topic out loud really helps."]);
+
 K(2,'identity',"who are you|what are you|introduce yourself|tell me about yourself|what is your name|who is you|what should i call you",
-  ["I'm **NOVA 1**, Xyron's AI assistant — the first version of Nova, a small early model (not the full Nova). I chat, answer questions about science, math and history, solve problems, and remember what you tell me."]);
+  ["I'm **NOVA 1**, Xyron's AI assistant (version 1.1) — the first version of Nova, a small early model (not the full Nova). I chat, answer questions about science, math and history, solve problems, and remember what you tell me."]);
 K(2,'creator',"who made you|who created you|who built you|who owns you|who is your creator|who developed you|who trained you|what company made you",
   ["I was made by **Xyron**, an AI organization founded by developer **Y8R1** with Claude. Ask me 'what is Xyron?' to hear more."]);
 K(2,'abilities',"what can you do|help|what do you know|what are your skills|how can you help me|what should i ask you|commands|what can i ask|show me what you can do",
@@ -2232,6 +2290,13 @@ function search(ws) {
 }
 const QWORDS = new Set('what who why how when where which is are do does did can could will would should tell explain define describe give list name show teach write make create solve calculate convert translate sort reverse count find help compare'.split(' '));
 function isQuery(raw, ws0) { return /\?\s*$/.test(raw.trim()) || QWORDS.has(ws0[0]); }
+let VOC = null, VOCN = -1;
+function unseenTerms(ws) {
+  if (!VOC || VOCN !== DOCS.length) { VOC = new Set(); for (const d of DOCS) for (const t of d.v.keys()) VOC.add(t); VOCN = DOCS.length; }
+  if (!FT) FT = new Set(terms(FWORDS));
+  let u = 0; for (const t of terms(ws)) if (!VOC.has(t) && !FT.has(t) && t.length > 2) u++;
+  return u;
+}
 function rebuildLearned() {
   DOCS = DOCS.filter(d => !d.entry.taught);
   for (const x of learned) { const e = { st: 0, label: x.q, a: [x.a], taught: true }; addDoc(e, x.q); learnWords(x.q); }
@@ -3211,6 +3276,87 @@ function reason(n, raw) {
   return null;
 }
 
+/* ---- v1.1: understanding plain statements ("i am a student", "it is raining") ---- */
+const MOODS = [
+  [/\b(bored|boring)\b/, ["Let's fix that. I can tell a joke, share a fun fact, give you a riddle, or play a quiz game. Pick one!"]],
+  [/\b(tired|sleepy|exhausted)\b/, ["Sounds like you need a recharge. Water, a short walk, or real rest can help."]],
+  [/\b(hungry|starving)\b/, ["Time for a snack! I can't cook, but I can suggest something simple if you like. What do you have?"]],
+  [/\b(sad|down|upset|lonely|depressed|stressed|anxious|worried|scared|angry|mad|nervous|afraid|overwhelmed|frustrated|jealous|embarrassed)\b/, ["I'm sorry you're feeling that way. Want to talk about what happened? I'm listening. If it feels heavy, talking to someone you trust helps too."]],
+  [/\b(happy|great|good|amazing|excited|awesome|fine|okay)\b/, ["That's great to hear! What's making today good?"]],
+  [/\b(sick|ill)\b/, ["Sorry you're not feeling well. Rest, drink water, and tell a trusted adult if it's bad."]],
+  [/\b(confused|lost)\b/, ["No worries — tell me what's confusing and we'll untangle it step by step."]]
+];
+function opinion(n) {
+  let m;
+  if (/^i (?:like|love|enjoy) (?:talking|chatting|speaking) (?:to|with) you$/.test(n)) return { t: "That makes me happy. I like talking with you too!", st: 2 };
+  if ((m = n.match(/^(?!you |it |this |that |i |my |what |who )([a-z ]{2,24}?) (?:is|are) (?:so |very |really |just )?(good|great|fun|cool|boring|hard|easy|bad|awesome|the best|cute|mean|annoying|stupid|dumb|amazing|scary|weird|gross|nice|fine|okay|terrible|better than [a-z ]+)$/)))
+    return { t: pick([`Fair take — ${m[1]} ${/s$/.test(m[1]) && !/ss$/.test(m[1]) ? 'are' : 'is'} ${m[2]} to you. What makes you say that?`, `${m[1].replace(/^./, c => c.toUpperCase())}, huh? Tell me why you think so.`]), st: 2 };
+  if ((m = n.match(/^([a-z ]{2,24}) (?:sucks|stinks|is the worst)$/))) return { t: `Sounds like ${m[1]} is frustrating. Want to vent about it, or should I help with something?`, st: 2 };
+  return null;
+}
+function statements(n, raw) {
+  let m;
+  if (/\?\s*$/.test(raw.trim())) return null;
+  if (/\bi (?:am|made|created|built|own|run|founded|started|work (?:at|for|on)|develop(?:ed)?)\b.*\b(?:xyron|you|nova)\b|\bi am (?:your|the|a) (?:creator|developer|owner|maker|founder|builder)\b|\bi (?:am|m) the (?:owner|creator|developer|founder|ceo) of\b/.test(n))
+    return { t: pick(["If that's true — hi, builder! Thanks for creating me. I'm **NOVA 1**, still learning, so keep teaching me.", "Then you're the reason I exist. Nice to meet you! I'm **NOVA 1** — tell me what to learn next."]), st: 2 };
+  if ((m = n.match(/^i (?:am|feel|m) (?:so |very |really |a bit |kinda |pretty )?(.+)$/)) || (m = n.match(/^(?:feeling|im) (?:so |very |really )?(.+)$/))) {
+    const rest = m[1];
+    if (/^your /.test(rest)) return { t: "Ha — I'm NOVA 1, built by Xyron, so my family is a team of humans and code. What's up?", st: 2 };
+    if (/^going to/.test(rest)) { if (/(bed|sleep|rest|nap|night)/.test(rest)) return { t: "Good night. Rest up — I'll be here when you're back.", st: 2 }; return { t: "Sounds good — have fun! Tell me how it goes.", st: 2 }; }
+    if (/^(?:a|an) /.test(rest)) { const w = rest.replace(/^(?:a|an) /, ''); if (/\b(gamer|player)\b/.test(w)) return { t: `A ${w}? Nice. What games are you into? I can recommend some too.`, st: 2 };
+      return { t: pick([`A ${w}, nice! What do you like most about it?`, `Cool — a ${w}. Tell me more!`]), st: 2 }; }
+    if (/^\d+$/.test(rest)) return null;
+    for (const [re, rs] of MOODS) if (re.test(rest)) return { t: pick(rs), st: 2 };
+    if (/\b(student|in school|in grade|in high school|in college)\b/.test(rest)) return { t: "School life! Need help with a subject, a quiz, or study tips?", st: 2 };
+    return { t: pick([`Got it — you're ${rest}. How's that going?`, `Thanks for telling me. Want to talk about it, or should I tell a joke?`]), st: 2 };
+  }
+  if ((m = n.match(/^i (?:have|got|own) (?:a |an |some |two |three |many )?(.+)$/))) {
+    const w = m[1];
+    if (/\b(test|exam|quiz)\b/.test(w)) return { t: "Good luck! Want me to quiz you or give study tips? Just say 'quiz me' or 'how do i study'.", st: 2 };
+    if (/\b(homework|project|essay|assignment)\b/.test(w)) return { t: "I can help you understand it — tell me the subject or paste a question. I'll explain step by step.", st: 2 };
+    if (/\b(dog|puppy|cat|kitten|pet|hamster|fish|bird|rabbit|turtle)\b/.test(w)) return { t: pick(["Aww, nice! What's their name?", "Pets are the best. Tell me about them!"]), st: 2 };
+    return { t: pick([`You have ${w}? Tell me more about it.`, `Nice — ${w}. What's it like?`]), st: 2 };
+  }
+  if ((m = n.match(/^i (?:want to be|wanna be|want to become|will be|am going to be|plan to be|would like to be) (?:a |an |the )?(.+)$/)))
+    return { t: `Being ${/^[aeiou]/.test(m[1]) ? 'an' : 'a'} **${m[1]}** is a great goal. Want tips on how to get started? Ask "how do i become a ${m[1]}".`, st: 2 };
+  if ((m = n.match(/^i (?:want|wanna|need|would like) (?:to )?(.+)$/))) {
+    if (/\b(break|rest|nap|sleep)\b/.test(m[1])) return { t: "Take one! A short break often makes you sharper. I'll be here when you're back.", st: 2 };
+    if (/\b(help|advice)\b/.test(m[1])) return { t: "I'm here. Tell me what's going on and we'll work it out.", st: 2 };
+    return { t: pick([`Okay — ${m[1]}. What's making you want that? I can help you think it through.`, `Sounds like ${m[1]} is on your mind. Tell me more.`]), st: 2 };
+  }
+  if ((m = n.match(/^i (?:play|am playing|am watching|watch|watched|am reading|read|am learning|am making|make|am building|build|like to|love to|love playing) (.+)$/)))
+    return { t: pick([`${m[1].replace(/^./, c => c.toUpperCase())} — nice! What do you like about it?`, `Cool, ${m[1]}! Want me to remember that?`]), st: 2 };
+  if (/^i (?:just |already )?(?:woke up|got up|got home|came home|finished|ate|had)\b/.test(n)) return { t: pick(["Nice. How's your day going so far?", "Good! What's next on your list?"]), st: 2 };
+  if ((m = n.match(/^i (?:went|go|am going|will go|m going) (?:to )?(.+)$/))) {
+    if (/\b(bed|sleep)\b/.test(m[1])) return { t: "Good night. Rest up — I'll be here when you're back.", st: 2 };
+    return { t: pick([`Sounds good — have fun at ${m[1].replace(/^the /, 'the ')}! How did it go?`, `Nice. Tell me about ${m[1]} when you're back.`]), st: 2 };
+  }
+  if (/^i (?:just |finally )?(?:passed|aced|won|beat|finished|completed|got an? (?:a|b|good|100|new))\b/.test(n)) return { t: pick(["Nice work — congrats! 🎉 What was it?", "Awesome, well done! Tell me about it."]), st: 2 };
+  if (/^i (?:just )?(?:failed|lost|bombed|messed up|broke|got an? (?:f|bad|zero))\b|^my (?:phone|computer|laptop|game|controller|tablet) (?:broke|died|crashed|is broken)/.test(n)) return { t: pick(["Ouch, sorry about that. Want to talk it through, or hear something to cheer you up?", "That's rough. It happens to everyone — what happened?"]), st: 2 };
+  if (/^i (?:am |m )?(?:in|go to|am at|attend) (?:the )?(?:\d+(?:st|nd|rd|th)? grade|school|high school|middle school|college|university)/.test(n)) return { t: "School! Need study tips, a quiz, or help with a subject? Just ask.", st: 2 };
+  if (/^i (?:hate|dislike|do not like|dont like) you$|^you (?:are )?(?:the )?(?:worst|trash|useless|bad)$|^you (?:suck|stink)$/.test(n))
+    return { t: "Sorry I let you down. Tell me what went wrong, or teach me the right answer with `teach: question => answer`.", st: 2 };
+  if (/^you (?:are|re) not\b|^you (?:are|re) (?:so |very )?(?:not )/.test(n)) return { t: "Fair — I'm NOVA 1, an early model, and I make mistakes. Tell me what I got wrong, or `teach: question => answer`.", st: 2 };
+  if (/^you (?:are|re) (?:so |very |really )?(?:smart|awesome|cool|great|amazing|the best|funny|nice|good|helpful|clever|fast|kind)\b/.test(n)) return { t: pick(["Thank you! That means a lot. I'm only getting better.", "Appreciate it! You're pretty great too."]), st: 2 };
+  if (/^you (?:are|re) (?:so |very |really )?(?:slow|annoying|boring|weird|dumb|stupid|wrong|bad|useless|mean)\b|^you talk too much$/.test(n)) return { t: "Fair — I'm NOVA 1, an early model. Tell me what I got wrong, or `teach: question => answer` and I'll learn it.", st: 2 };
+  if (/^you (?:are|re) (?:my )?(?:friend|buddy|bff)\b/.test(n)) return { t: "That's sweet. I'm an AI, but I'm always glad to chat with you.", st: 2 };
+  if (/^you (?:are|re) (?:a )?(?:robot|ai|bot|computer|machine|program)\b/.test(n)) return { t: "Yep — I'm NOVA 1, an AI from Xyron, running in your browser.", st: 2 };
+  if ((m = n.match(/^(?:it is|its|it s|today is|today s) (?:so |very |really )?(.+)$/))) {
+    const w = m[1];
+    if (/\b(raining|rainy|snowing|cold|hot|sunny|windy|cloudy|storming|foggy)\b/.test(w)) return { t: pick([`Sounds like it's ${w.replace(/^a /, '')}! I can't see the weather, but stay comfy. Anything fun planned?`, `Ah, ${w}. Good time for a game or a good story — want one?`]), st: 2 };
+    if (/\b(monday|tuesday|wednesday|thursday|friday|saturday|sunday|weekend)\b/.test(w)) return { t: pick(["Any plans? I can suggest a game, a movie or something to learn.", `${w.replace(/^./, c => c.toUpperCase())} — nice. What are you up to?`]), st: 2 };
+    if (/\b(my birthday|birthday)\b/.test(w)) return { t: "Happy birthday! 🎉 Want a birthday joke, a fun fact, or a quiz?", st: 2 };
+    return null;
+  }
+  if ((m = n.match(/^(?:this|that) (?:is|was) (?:so |very |really )?(fun|cool|awesome|great|amazing|nice|good|boring|dull|weird|hard|easy|crazy|funny)$/))) {
+    return { t: /boring|dull/.test(m[1]) ? "Let's spice it up — joke, riddle, trivia, or a game of rock paper scissors?" : /hard|easy|weird|crazy/.test(m[1]) ? "Want me to explain it another way?" : "Glad you're enjoying it! Want a fun fact or a quiz next?", st: 2 };
+  }
+  if (/^(?:wtf|what the heck|what the hell|bruh|bro|dude|man|yikes|oops|ugh|hmm+|um+|uh+|ew|yay|wow|oh|ah|aha|nah|yeah|yep|nope|ya|yup)$/.test(n)) return { t: pick(["Everything okay? Ask me anything — I'm here.", "Haha, I hear you. What's on your mind?", "Ha. Want a joke, a fun fact, or a question answered?"]), st: 2 };
+  if (/^(?:good )?(?:afternoon|evening)$|^(?:hello|hi|hey|howdy|greetings) (?:there|everyone|friend|buddy|bot|ai)$/.test(n)) return { t: pick(["Hey! What's on your mind?", "Hi there! How can I help?"]), st: 2 };
+  if (/^(?:copy me|mimic me|echo me)$/.test(n)) return { t: 'Say "repeat after me <words>" and I will repeat them.', st: 2 };
+  if ((m = n.match(/^(?:my )?(?:name is|call me) (.+)$/))) return null;
+  return null;
+}
 function think(raw, depth = 0) {
   const ws0 = expand(words(raw));
   const n = ws0.join(' ');
@@ -3227,6 +3373,8 @@ function think(raw, depth = 0) {
     return { t: answerEntry(e), st: e.st, entry: e, topic: e.label };
   }
   ctx.suggest = null;
+  if (/^(?:great|good|nice|well|thanks|thank you|hi|hello|hey|bye|ok|cool|awesome) (?:job )?nova$/.test(n)) return think(n.replace(/ nova$/, '').replace(/^great job$/, 'good job').trim(), depth + 1);
+  if ((r = opinion(n))) return r;
   if ((r = memory(n, raw))) return r;
   if ((r = followUp(n, raw))) {
     if (r.redirect && depth < 1) return think(r.redirect, depth + 1);
@@ -3238,6 +3386,7 @@ function think(raw, depth = 0) {
   const ws = ws0.map(correct);
   const fn = ws.join(' ');
   if ((r = tables(fn))) return r;
+  if ((r = statements(n, raw))) return r;
   // pronoun resolution using context ("how big is it?")
   if (ctx.topic && /\b(it|its|they|them|he|she|him|her)\b/.test(fn) && isQuery(raw, ws0) && depth < 1) {
     const sub = fn.replace(/\b(it|its|they|them|he|she|him|her)\b/, ctx.topic.toLowerCase());
@@ -3249,6 +3398,7 @@ function think(raw, depth = 0) {
     if (ctx.last && ctx.last.st === 3 && fn.split(' ').length <= 6) return { t: ctx.last.more || answerEntry(ctx.last), st: 5, keep: true };
   }
   const { entry, score, qc, dc } = search(ws);
+  if (entry && entry.st === 3 && isQuery(raw, ws0) && unseenTerms(ws) >= 1 && qc < .9) return { t: fallback(ws, raw), st: 0, unk: true };
   const strict = entry && entry.st === 3 && !isQuery(raw, ws0);   // a statement is not a lookup
   const okMain = entry && score >= .5 && qc >= .45 && dc >= .3 && (!strict || (score >= .8 && qc >= .8));
   const okMaybe = entry && score >= .34 && qc >= .4 && !strict;
@@ -3428,7 +3578,7 @@ async function train(){
   }
   await new Promise(r=>setTimeout(r,reduce?0:200));
   trained=true;busy=false;setStatus('done');renderPanel();
-  $('sub').textContent='Xyron · first version, trained';
+  $('sub').textContent='Xyron · NOVA 1 v1.1, trained';
 }
 
 /* ---- chat ---- */
