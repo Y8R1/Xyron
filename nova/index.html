@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0a0a0a">
 <meta name="color-scheme" content="dark">
-<meta name="description" content="NOVA is Xyron's AI chatbot. It chats, solves math, plays quiz games, writes, and can look things up on Wikipedia — all running in your browser.">
-<meta property="og:title" content="NOVA · Xyron AI">
-<meta property="og:description" content="Chat with NOVA, Xyron's AI assistant — quizzes, math, writing and Wikipedia lookups, right in your browser.">
+<meta name="description" content="NOVA 1 is the first version of Xyron's NOVA chatbot (not the full Nova). It chats, solves math, plays quiz games, writes, and can look things up on Wikipedia — all running in your browser.">
+<meta property="og:title" content="NOVA 1 · Xyron AI">
+<meta property="og:description" content="Chat with NOVA 1, Xyron's first AI assistant — quizzes, math, writing and Wikipedia lookups, right in your browser.">
 <meta property="og:type" content="website">
 <link rel="icon" href="../assets/logo.jpg">
-<title>NOVA · Xyron AI</title>
+<title>NOVA 1 · Xyron AI</title>
 <meta name="claude:search" content="NOVA is a dark, glowing AI chatbot by the AI company Xyron with its own in-browser brain trained in six stages: language, conversation, knowledge, reasoning, memory and personality. Includes a training panel to teach it new answers. Black and white neon look with the Xyron AI logo.">
 <style>
 :root{--bg:#0a0a0a;--panel:#111;--line:#262626;--fg:#f2f2f2;--mut:#8a8a8a;--glow:0 0 18px rgba(255,255,255,.35)}
@@ -92,7 +92,30 @@ textarea{flex:1;resize:none;background:none;border:0;outline:0;color:var(--fg);f
 .list li button:hover{color:#fff}
 .empty{font-size:12px;color:#555}
 
+/* ---- chat history drawer ---- */
+#hist{position:fixed;top:0;left:0;height:100%;width:min(340px,100%);background:#0d0d0d;border-right:1px solid var(--line);transform:translateX(-100%);transition:transform .3s ease;z-index:11;display:flex;flex-direction:column}
+#hist.open{transform:none}
+#hist .ph{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid var(--line)}
+#hist .ph b{letter-spacing:.18em;font-size:13px}
+#hist .ph button{background:none;border:0;color:var(--mut);font-size:20px;cursor:pointer;line-height:1}
+#hist .pb{overflow-y:auto;padding:14px 16px 30px;flex:1}
+.hl{list-style:none;margin:12px 0 0;padding:0}
+.hl li{display:flex;align-items:center;gap:6px;border:1px solid transparent;border-radius:10px}
+.hl li:hover{background:#151515}
+.hl li.on{background:#171717;border-color:var(--line)}
+.hl li button.o{flex:1;min-width:0;text-align:left;background:none;border:0;color:var(--fg);font:inherit;font-size:13.5px;padding:9px 10px;cursor:pointer}
+.hl li button.o span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hl li button.o em{display:block;font-style:normal;font-size:11px;color:#666;margin-top:1px}
+.hl li button.d{background:none;border:0;color:#666;cursor:pointer;font-size:14px;padding:8px 10px}
+.hl li button.d:hover{color:#fff}
+.hl .empty{padding:10px;font-size:12.5px;color:#666}
+#scrim{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:9;opacity:0;pointer-events:none;transition:opacity .3s}
+#scrim.on{opacity:1;pointer-events:auto}
+
 /* ---- polish ---- */
+.t b .v,.hero h1 .v1{font-style:normal;background:#fff;color:#000;border-radius:6px;padding:0 7px;margin-left:4px;text-shadow:none;letter-spacing:0}
+.hero h1 .v1{padding:0 12px;border-radius:10px;box-shadow:var(--glow)}
+.ver{display:inline-block;margin-top:10px;font-size:12px;color:#cfcfcf;border:1px solid #3a3a3a;border-radius:999px;padding:3px 14px}
 ::selection{background:#fff;color:#000}
 *{scrollbar-width:thin;scrollbar-color:#333 transparent}
 ::-webkit-scrollbar{width:8px;height:8px}::-webkit-scrollbar-thumb{background:#2c2c2c;border-radius:8px}::-webkit-scrollbar-thumb:hover{background:#444}
@@ -129,7 +152,7 @@ header button,header .home{white-space:nowrap}
 .sub2{font-size:11.5px;color:var(--mut);margin:2px 0 0 26px}
 .foot a{color:#777}
 @media (max-width:560px){
-  #sub{display:none}header img{width:32px;height:32px}.live{display:none}
+  header .home{display:none}#sub{display:none}header img{width:32px;height:32px}.live{display:none}
   header{padding:8px 12px;gap:8px}header button,header .home{padding:5px 9px;font-size:12px}
   #log{padding:16px 10px 6px}.msg .b{max-width:92%}.hero{padding-top:3vh}.hero h1{font-size:22px}
   form#f{padding:8px 10px 14px}.chips button{font-size:12.5px;padding:7px 11px}
@@ -139,9 +162,10 @@ header button,header .home{white-space:nowrap}
 <body>
 <header>
   <img src="../assets/logo.jpg" alt="">
-  <div class="t"><b>NOVA</b><span id="sub">by Xyron</span></div>
+  <div class="t"><b>NOVA <em class="v">1</em></b><span id="sub">Xyron · first version, not the full Nova</span></div>
   <div class="sp"></div>
   <a class="home" href="../">Xyron</a>
+  <button id="histBtn" aria-expanded="false" aria-controls="hist">Chats</button>
   <button id="trainBtn" aria-expanded="false" aria-controls="panel"><span class="live"></span>Training</button>
   <button id="clear">New chat</button>
 </header>
@@ -149,20 +173,32 @@ header button,header .home{white-space:nowrap}
 <main id="log"><div class="wrap" id="wrap"></div></main>
 
 <form id="f">
-  <div class="box"><textarea id="in" rows="1" placeholder="Message NOVA…" autofocus></textarea><button id="send" type="submit" aria-label="Send">↑</button></div>
-  <div class="foot">NOVA runs in your browser, can look things up on Wikipedia, and can make mistakes. © Xyron</div>
+  <div class="box"><textarea id="in" rows="1" placeholder="Message NOVA 1…" autofocus></textarea><button id="send" type="submit" aria-label="Send">↑</button></div>
+  <div class="foot">NOVA 1 is an early version of Nova. It runs in your browser, can look things up on Wikipedia, and can make mistakes. © Xyron</div>
 </form>
 
-<aside id="panel" aria-label="NOVA training">
-  <div class="ph"><b>NOVA · TRAINING</b><button id="closeP" aria-label="Close">×</button></div>
+<aside id="hist" aria-label="Chat history">
+  <div class="ph"><b>YOUR CHATS</b><button id="closeH" aria-label="Close">×</button></div>
+  <div class="pb">
+    <button class="btn" id="newH" style="width:100%">+ New chat</button>
+    <ul class="hl" id="hlist"></ul>
+    <p class="sub2" style="margin:14px 0 0">Chats are saved on this device only. Opening an old chat shows what was said; NOVA 1 starts that conversation fresh.</p>
+    <p style="margin-top:12px"><button class="btn ghost" id="clrAll">Delete all chats</button></p>
+    <p style="margin-top:14px"><a class="home" href="../" style="color:#999">← Back to the Xyron site</a></p>
+  </div>
+</aside>
+<aside id="panel" aria-label="NOVA 1 training">
+  <div class="ph"><b>NOVA 1 · TRAINING</b><button id="closeP" aria-label="Close">×</button></div>
   <div class="pb" id="pbody"></div>
 </aside>
 
+<div id="scrim"></div>
 <template id="heroT">
   <div class="hero" id="hero">
     <img src="../assets/logo.jpg" alt="Xyron AI">
-    <h1>Hi, I'm NOVA</h1>
+    <h1>Hi, I'm NOVA <span class="v1">1</span></h1>
     <p>Xyron's AI assistant. Ask me anything.</p>
+    <div class="ver">NOVA 1 · the first version of Nova — a small early model, not the full Nova</div>
     <div class="status" id="status"></div>
     <div class="chips">
       <button>Explain AI like I'm 10</button>
@@ -285,7 +321,7 @@ const DEFS = {
   nostalgia:"a sentimental longing for the past", optimistic:"hopeful and confident about the future", pessimistic:"expecting the worst to happen",
   persuade:"to convince someone to do or believe something", analyze:"to examine something carefully in detail", create:"to bring something new into existence",
   collaborate:"to work together with others", efficient:"achieving the most with the least waste", sustainable:"able to continue without using up resources",
-  xyron:"the AI company that built me, NOVA"
+  xyron:"the AI company that built me, NOVA 1"
 };
 const SYN = {
   happy:["joyful","cheerful","glad","content"], sad:["unhappy","down","gloomy","sorrowful"], big:["large","huge","enormous","massive"], small:["little","tiny","mini","compact"],
@@ -363,8 +399,10 @@ K(2,'how are you',"how are you|how is it going|how are you doing|how have you be
   ["Running smoothly and ready to help{n}. How about you?","All systems glowing. How are you doing?"]);
 K(2,'user is good',"i am good|i am fine|i am great|doing well|i am okay|not bad|pretty good|i am doing great|good|fine|great",
   ["Love to hear it{n}. What are we doing today?","Nice. What can I help with?"]);
+K(2,'nova 1',"what is nova 1|who is nova 1|are you nova 1|are you nova|are you the real nova|which nova are you|what version are you|what version is this|what version of nova are you|what is the difference between nova and nova 1|is this nova|is this the full nova|is nova 1 the same as nova|what does nova 1 mean|why are you called nova 1|why nova 1",
+  ["I'm **NOVA 1** — the first version of Nova. I'm a small, early model that runs right in your browser, so I'm **not** the full Nova Xyron is building. I'll keep getting better as I'm trained."]);
 K(2,'identity',"who are you|what are you|introduce yourself|tell me about yourself|what is your name|who is you|what should i call you",
-  ["I'm NOVA, Xyron's AI assistant. I chat, answer questions about science, math and history, solve problems, and remember what you tell me."]);
+  ["I'm **NOVA 1**, Xyron's AI assistant — the first version of Nova, a small early model (not the full Nova). I chat, answer questions about science, math and history, solve problems, and remember what you tell me."]);
 K(2,'creator',"who made you|who created you|who built you|who owns you|who is your creator|who developed you|who trained you|what company made you",
   ["I was made by **Xyron**, an AI organization founded by developer **Y8R1** with Claude. Ask me 'what is Xyron?' to hear more."]);
 K(2,'abilities',"what can you do|help|what do you know|what are your skills|how can you help me|what should i ask you|commands|what can i ask|show me what you can do",
@@ -388,7 +426,7 @@ K(2,'age',"how old are you|what is your age|when were you born|when were you mad
 K(2,'feelings',"do you have feelings|can you feel|are you alive|are you conscious|do you have emotions|are you sentient",
   ["Not the way you do. I don't feel emotions — but I'm built to understand them and respond with care."]);
 K(2,'human',"are you human|are you real|are you a robot|are you a bot|are you an ai|are you a person|are you chatgpt|are you claude",
-  ["I'm an AI — NOVA, built by Xyron. My brain runs right here in your browser."]);
+  ["I'm an AI — NOVA 1, built by Xyron. My brain runs right here in your browser."]);
 K(2,'love',"i love you|love you|will you marry me|do you love me|be my friend|are we friends",
   ["That's sweet{n}. I'm an AI so I can't love back the way a person can, but I'm always glad to talk with you."]);
 K(2,'meaning of life',"what is the meaning of life|why are we here|what is the purpose of life",
@@ -1506,7 +1544,7 @@ K4(3,'Time and calendar',"why are there 7 days in a week|days of the week|names 
    XYRON LORE — edit the paragraph between the backticks below.
    Leave it empty to disable. Then run: node test/build.js "<original html>"
    ========================================================= */
-const XYRON_LORE = `**Xyron** is an AI organization founded by developer **Y8R1** with Claude. Focused on next-gen artificial intelligence, Xyron is developing **Nova**, a chatbot model (that's me!), and **Vision**, an image generation model.\n\nYou can contact Y8R1 on TikTok: https://www.tiktok.com/@y8r1.am`;
+const XYRON_LORE = `**Xyron** is an AI organization founded by developer **Y8R1** with Claude. Focused on next-gen artificial intelligence, Xyron is developing **Nova**, a chatbot model — I'm **NOVA 1**, its first version — and **Vision**, an image generation model.\n\nYou can contact Y8R1 on TikTok: https://www.tiktok.com/@y8r1.am`;
 if (XYRON_LORE.trim()) {
   K(2, 'xyron lore', "what is xyron|who is xyron|tell me about xyron|about xyron|xyron story|xyron history|what does xyron do|who made xyron|who founded xyron|who started xyron|who owns xyron|what is xyron ai|tell me about your company|who is your company|who built you|who made you|who created you|who created nova|who built nova|who made nova|who is your creator|who is your developer|who developed you|who is y8r1|who is the founder|who is the developer|where do you come from|what is your origin|what is your story|your story|what is vision|what is xyron vision|what is nova|what models does xyron make|what is xyron building|what is xyron working on|how can i contact xyron|how do i contact xyron|contact xyron|contact y8r1|how do i contact the developer|xyron mission", XYRON_LORE.trim(), null, null);
 }
@@ -2224,7 +2262,7 @@ const STAGES = [
     run() { ['name','remember','forget','favorite','like','love','live','from','old'].forEach(learnWords); },
     stat: () => { const c = (mem.name ? 1 : 0) + (mem.age ? 1 : 0) + (mem.home ? 1 : 0) + mem.likes.length + mem.dislikes.length + Object.keys(mem.facts).length + mem.notes.length; return `Context tracking + long-term memory · ${c} thing${c === 1 ? '' : 's'} remembered about you`; },
     tries: ['My name is Alex', 'I like basketball', 'What do you remember about me?', 'Tell me more'] },
-  { n: 6, name: 'Personality', desc: 'NOVA\'s own consistent communication style',
+  { n: 6, name: 'Personality', desc: 'NOVA 1\'s own consistent communication style',
     run() { for (const e of KB.filter(e => e.st === 6)) e.p.forEach(p => addDoc(e, p)); rebuildLearned(); },
     stat: () => `Sleek · confident · friendly · concise · honest when unsure`,
     tries: ['Describe yourself', 'Help me write a cool bio', 'Write a poem about the ocean', 'Give me 5 startup ideas'] }
@@ -3390,7 +3428,7 @@ async function train(){
   }
   await new Promise(r=>setTimeout(r,reduce?0:200));
   trained=true;busy=false;setStatus('done');renderPanel();
-  $('sub').textContent='by Xyron · trained';
+  $('sub').textContent='Xyron · first version, trained';
 }
 
 /* ---- chat ---- */
@@ -3398,7 +3436,7 @@ async function ask(text){
   text=text.trim();if(!text||busy)return;
   const h=$('hero');if(h)h.remove();
   wrap.querySelectorAll('.qchips').forEach(x=>x.remove());
-  add('u',text);
+  add('u',text);record('u',text);
   inp.value='';inp.style.height='auto';
   busy=true;send.disabled=true;
   const b=add('a','<span class="dots"><span></span><span></span><span></span></span>');
@@ -3422,6 +3460,7 @@ async function ask(text){
   tag.textContent=stage?`Stage ${stage} · ${STAGE_NAMES[stage]}`:'';
   if(stage)b.parentNode.appendChild(tag);
   addCopy(b,out.replace(/```/g,''));
+  record('a',out,stage);
   addChips(res.chips);
   busy=false;send.disabled=false;log.scrollTop=log.scrollHeight;inp.focus();
   if($('panel').classList.contains('open'))renderPanel();
@@ -3430,7 +3469,66 @@ $('f').addEventListener('submit',e=>{e.preventDefault();ask(inp.value)});
 inp.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();ask(inp.value)}});
 inp.addEventListener('input',()=>{inp.style.height='auto';inp.style.height=inp.scrollHeight+'px'});
 wrap.addEventListener('click',e=>{const c=e.target.closest('.chips button,.qchips button');if(c&&!c.disabled)ask(c.textContent)});
-$('clear').addEventListener('click',()=>{if(busy&&!trained)return;NOVA.newChat();busy=false;send.disabled=false;showHero()});
+function newChat(){if(busy&&!trained)return;cur=null;NOVA.newChat();busy=false;send.disabled=false;showHero();renderHist()}
+$('clear').addEventListener('click',()=>{newChat();toggleHist(false)});
+
+/* ---- saved chats (this device only) ---- */
+const CK='nova1.chats';
+let chats=[];try{chats=JSON.parse(localStorage.getItem(CK)||'[]')||[]}catch(e){}
+let cur=null;
+function saveChats(){
+  chats.sort((a,b)=>b.ts-a.ts);chats=chats.slice(0,60);
+  try{localStorage.setItem(CK,JSON.stringify(chats))}catch(e){}
+}
+function record(role,text,stage){
+  if(!cur){cur={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),title:text.replace(/\s+/g,' ').slice(0,60),ts:Date.now(),msgs:[]};chats.unshift(cur)}
+  cur.msgs.push({r:role,t:text,s:stage||0});cur.ts=Date.now();saveChats();renderHist();
+}
+function ago(ts){
+  const m=Math.round((Date.now()-ts)/60000);
+  if(m<1)return 'Just now';if(m<60)return m+' min ago';
+  const h=Math.round(m/60);if(h<24)return h+' h ago';
+  const d=Math.round(h/24);if(d<7)return d+(d===1?' day ago':' days ago');
+  return new Date(ts).toLocaleDateString();
+}
+function renderHist(){
+  const ul=$('hlist');if(!ul)return;
+  ul.innerHTML=chats.length?chats.map(c=>`<li class="${cur&&cur.id===c.id?'on':''}"><button class="o" data-open="${c.id}"><span>${esc(c.title||'Chat')}</span><em>${ago(c.ts)} · ${(n=>n+(n===1?' message':' messages'))(c.msgs.filter(m=>m.r==='u').length)}</em></button><button class="d" data-del="${c.id}" aria-label="Delete chat">✕</button></li>`).join(''):'<li class="empty">No saved chats yet. Start talking and they\'ll show up here.</li>';
+}
+function openChat(id){
+  if(busy)return;
+  const c=chats.find(x=>x.id===id);if(!c)return;
+  cur=c;NOVA.newChat();wrap.innerHTML='';
+  c.msgs.forEach(m=>{
+    if(m.r==='u'){add('u',m.t);return}
+    const b=add('a',fmt(m.t));
+    if(m.s){const tag=document.createElement('div');tag.className='tag';tag.textContent=`Stage ${m.s} · ${STAGE_NAMES[m.s]}`;b.parentNode.appendChild(tag)}
+    addCopy(b,m.t.replace(/```/g,''));
+  });
+  wrap.querySelectorAll('.msg').forEach(x=>x.style.animation='none');
+  log.scrollTop=log.scrollHeight;renderHist();toggleHist(false);inp.focus();
+}
+function toggleHist(open){
+  const p=$('hist');open=open??!p.classList.contains('open');
+  p.classList.toggle('open',open);$('histBtn').setAttribute('aria-expanded',open);$('scrim').classList.toggle('on',open);
+  if(open){togglePanel(false);renderHist()}
+}
+$('histBtn').addEventListener('click',()=>toggleHist());
+$('closeH').addEventListener('click',()=>toggleHist(false));
+$('scrim').addEventListener('click',()=>{toggleHist(false);togglePanel(false)});
+$('newH').addEventListener('click',()=>{newChat();toggleHist(false)});
+$('hlist').addEventListener('click',e=>{
+  const o=e.target.closest('[data-open]'),d=e.target.closest('[data-del]');
+  if(o)openChat(o.dataset.open);
+  else if(d){const id=d.dataset.del;chats=chats.filter(c=>c.id!==id);if(cur&&cur.id===id)cur=null;saveChats();renderHist()}
+});
+let clrArm=0;
+$('clrAll').addEventListener('click',e=>{
+  const b=e.target;
+  if(!clrArm){clrArm=1;b.textContent='Click again to delete all';setTimeout(()=>{clrArm=0;b.textContent='Delete all chats'},3000);return}
+  chats=[];cur=null;saveChats();renderHist();clrArm=0;b.textContent='Delete all chats';
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')toggleHist(false)});
 
 /* ---- training panel ---- */
 function togglePanel(open){
