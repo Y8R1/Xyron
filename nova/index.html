@@ -6,11 +6,11 @@
 <meta name="theme-color" content="#0a0a0a">
 <meta name="color-scheme" content="dark">
 <meta name="description" content="NOVA 1 is the first version of Xyron's NOVA chatbot (not the full Nova). It chats, solves math, plays quiz games, writes, and can look things up on Wikipedia — all running in your browser.">
-<meta property="og:title" content="NOVA 1.1 · Xyron AI">
+<meta property="og:title" content="NOVA 1.2 · Xyron AI">
 <meta property="og:description" content="Chat with NOVA 1, Xyron's first AI assistant — quizzes, math, writing and Wikipedia lookups, right in your browser.">
 <meta property="og:type" content="website">
 <link rel="icon" href="../assets/logo.jpg">
-<title>NOVA 1.1 · Xyron AI</title>
+<title>NOVA 1.2 · Xyron AI</title>
 <meta name="claude:search" content="NOVA is a dark, glowing AI chatbot by the AI company Xyron with its own in-browser brain trained in six stages: language, conversation, knowledge, reasoning, memory and personality. Includes a training panel to teach it new answers. Black and white neon look with the Xyron AI logo.">
 <style>
 :root{--bg:#0a0a0a;--panel:#111;--line:#262626;--fg:#f2f2f2;--mut:#8a8a8a;--glow:0 0 18px rgba(255,255,255,.35)}
@@ -162,7 +162,7 @@ header button,header .home{white-space:nowrap}
 <body>
 <header>
   <img src="../assets/logo.jpg" alt="">
-  <div class="t"><b>NOVA <em class="v">1.1</em></b><span id="sub">Xyron · first version, not the full Nova</span></div>
+  <div class="t"><b>NOVA <em class="v">1.2</em></b><span id="sub">Xyron · first version, not the full Nova</span></div>
   <div class="sp"></div>
   <a class="home" href="../">Xyron</a>
   <button id="histBtn" aria-expanded="false" aria-controls="hist">Chats</button>
@@ -196,9 +196,9 @@ header button,header .home{white-space:nowrap}
 <template id="heroT">
   <div class="hero" id="hero">
     <img src="../assets/logo.jpg" alt="Xyron AI">
-    <h1>Hi, I'm NOVA <span class="v1">1.1</span></h1>
+    <h1>Hi, I'm NOVA <span class="v1">1.2</span></h1>
     <p>Xyron's AI assistant. Ask me anything.</p>
-    <div class="ver">NOVA 1 · v1.1 — the first version of Nova, a small early model (not the full Nova). New: understands everyday talk, more topics, better answers.</div>
+    <div class="ver">NOVA 1 · v1.2 — the first version of Nova, a small early model (not the full Nova). New: school math pack — fractions, algebra, geometry, statistics, probability, money and more.</div>
     <div class="status" id="status"></div>
     <div class="chips">
       <button>Explain AI like I'm 10</button>
@@ -417,6 +417,49 @@ K(2,'xyron real',"is xyron real|is xyron a real company|is xyron a company|is xy
 K(2,'wikipedia ability',"are you able to connect to wikipedia|can you connect to wikipedia|can you use wikipedia|do you use wikipedia|do you have wikipedia|can you search wikipedia|are you connected to wikipedia|how do you use wikipedia|can you look things up|can you search the internet|can you use the internet|can you access the internet|can you connect to the internet|can you connect to the web|do you have internet|are you connected to the internet|can you google|can you browse the web|can you go online|are you online",["Yes — when I don't know something, I can search **Wikipedia** and show you a short summary with a link (it needs an internet connection, and you can switch it off in the Training panel or by saying 'turn off wikipedia'). Apart from that, I run entirely in your browser and can't browse the rest of the web."]);
 K(3,'wikipedia',"what is wikipedia|wikipedia|tell me about wikipedia|who made wikipedia|who owns wikipedia|who founded wikipedia","**Wikipedia** is a free online encyclopedia written by volunteers, founded in **2001** by Jimmy Wales and Larry Sanger and run by the nonprofit Wikimedia Foundation.");
 K(3,'bigfoot',"who is bigfoot|what is bigfoot|is bigfoot real|does bigfoot exist|bigfoot|sasquatch|what is sasquatch|what is the loch ness monster|is the loch ness monster real","**Bigfoot** (Sasquatch) is a legendary ape-like creature said to live in North American forests. Despite many reported sightings and footprints, there is **no scientific evidence** it exists. The **Loch Ness Monster** is a similar legend from Scotland.");
+/* ---- math concepts (v1.1) ---- */
+K(3,'math place value',"what is place value|place value|what are place values|explain place value|what is a digit|what is the ones place|what is the tens place|what is the hundreds place|what is a three digit number|what is expanded form|what is standard form of a number|what is a decimal place",["**Place value** is the value a digit has because of where it sits. In **4,529** the 4 is in the thousands place (4,000), the 5 in the hundreds (500), the 2 in the tens (20) and the 9 in the ones (9). Each place is **10 times** the one to its right. After the decimal point the places are tenths, hundredths, thousandths… Try: 'what is the place value of 5 in 4529' or 'write 5207 in expanded form'."]);
+K(3,'math counting',"what is counting|what is skip counting|how do you count|what are whole numbers|what are natural numbers|what are counting numbers|what is a number line|what are even and odd numbers|how do i skip count",["**Counting numbers** (natural numbers) are 1, 2, 3, …; **whole numbers** also include 0. **Skip counting** adds the same amount each time (2, 4, 6, 8 — or 5, 10, 15). A **number line** places numbers in order, with bigger numbers to the right. **Even** numbers end in 0, 2, 4, 6, 8; **odd** numbers end in 1, 3, 5, 7, 9. Try 'count by 5s from 10 to 40'."]);
+K(3,'math add subtract',"what is addition|what is subtraction|how do you add|how do you subtract|addition and subtraction|what are the addition properties|what is the commutative property|what is the associative property|what is regrouping|what is carrying|what is borrowing|what is the identity property",["**Addition** combines amounts; **subtraction** finds the difference or takes away — they undo each other (fact family: 7 + 5 = 12, 12 − 5 = 7). Properties: **commutative** (order doesn't matter: 3 + 4 = 4 + 3), **associative** (grouping doesn't matter), **identity** (adding 0 changes nothing). Column method: line up place values, add from the right, **carry** when a column passes 9; for subtraction **regroup** ('borrow') from the next place. Try '347 + 285'."]);
+K(3,'math multiply divide',"what is multiplication|what is division|how do you multiply|how do you divide|multiplication and division|what is the distributive property|what is a factor|what is a multiple|what is a quotient|what is a product|what is a remainder|what are divisibility rules|how do you do long division|what is long division|what is a dividend|what is a divisor|multiplication tables|times tables",["**Multiplication** is repeated addition (4 × 3 = 4 + 4 + 4); **division** splits into equal groups (12 ÷ 3 = 4) — they undo each other. The answer to × is the **product**, to ÷ the **quotient**; a **remainder** is what's left over (85 ÷ 6 = 14 R 1). **Distributive property:** 6 × 13 = 6 × 10 + 6 × 3. **Divisibility:** by 2 if it ends in an even digit, by 3 if the digits add to a multiple of 3, by 5 if it ends in 0 or 5, by 9 if the digits add to a multiple of 9, by 10 if it ends in 0. Try '23 times 47' or 'long division of 725 by 5'."]);
+K(3,'math fractions',"what is a fraction|what are fractions|what is a numerator|what is a denominator|what is a proper fraction|what is an improper fraction|what is a mixed number|what are equivalent fractions|how do you add fractions|how do you subtract fractions|how do you multiply fractions|how do you divide fractions|how do you simplify fractions|how do you compare fractions|fractions explained|what is a unit fraction",["A **fraction** is part of a whole: the **numerator** (top) counts the parts you have and the **denominator** (bottom) says how many equal parts make the whole. **Proper**: top < bottom (3/4); **improper**: top ≥ bottom (7/4); **mixed**: whole + fraction (1 3/4). **Equivalent** fractions have the same value (1/2 = 2/4). **Add/subtract:** get a common denominator, then add the tops. **Multiply:** tops × tops, bottoms × bottoms. **Divide:** flip the second fraction and multiply. **Simplify:** divide top and bottom by their GCF. Try '1/2 + 1/3', 'simplify 12/18' or 'convert 7/4 to a mixed number'."]);
+K(3,'math decimals',"what is a decimal|what are decimals|how do you add decimals|how do you multiply decimals|how do you divide decimals|how do you compare decimals|what is a decimal point|what is a terminating decimal|what is a repeating decimal|how do you round decimals|decimals explained|how do you convert a fraction to a decimal",["A **decimal** writes parts of a whole using place value after a **decimal point**: tenths, hundredths, thousandths (0.45 = 4 tenths + 5 hundredths = 45/100). **Add/subtract:** line up the decimal points. **Multiply:** ignore the points, multiply, then put back as many decimal places as the two numbers had together. **Divide:** shift both points to make the divisor whole. **Compare:** line up the places (0.5 = 0.50 > 0.45). **Fraction → decimal:** top ÷ bottom (3/8 = 0.375). A decimal can **terminate** (0.25) or **repeat** (0.333…). Try '3.2 x 1.5' or 'compare 0.45 and 0.5'."]);
+K(3,'math percentages',"what is a percent|what is a percentage|what does percent mean|how do you find a percent|how do you calculate percentages|how do you find percent of a number|how do you calculate percent change|what is percent increase|what is percent decrease|percentages explained|how do you convert a percent to a decimal|how do you convert a decimal to a percent",["**Percent** means 'out of 100' (25% = 25/100 = 0.25). **Percent of a number:** change to a decimal and multiply (25% of 80 = 0.25 × 80 = 20). **What percent is a of b:** a ÷ b × 100. **Percent change:** (new − old) ÷ old × 100. **Convert:** decimal → percent: × 100; percent → decimal: ÷ 100. Try 'what is 25% of 80', 'what percent is 15 of 60' or 'percent increase from 50 to 65'."]);
+K(3,'math integers',"what are integers|what is an integer|what are negative numbers|how do you add negative numbers|how do you subtract negative numbers|how do you multiply negative numbers|how do you divide negative numbers|what is a negative number|integer rules|negative times negative|what is absolute value|what is the opposite of a number|what are positive and negative numbers",["**Integers** are whole numbers and their opposites: …, −3, −2, −1, 0, 1, 2, 3, …. **Absolute value** is the distance from 0 (|−9| = 9). **Adding:** same signs → add and keep the sign; different signs → subtract and keep the sign of the bigger absolute value (−5 + 8 = 3). **Subtracting** = adding the opposite (3 − (−2) = 3 + 2). **Multiplying/dividing:** same signs → positive, different signs → negative (−4 × 6 = −24, −20 ÷ −5 = 4). Try '-5 + 8' or 'absolute value of -9'."]);
+K(3,'math rational irrational',"what is a rational number|what are rational numbers|what is an irrational number|what are irrational numbers|what is the difference between rational and irrational numbers|what are real numbers|what is a real number|is pi irrational|what is a perfect square|what is a surd|rational vs irrational",["A **rational** number can be written as a fraction of two integers (3/4, −2, 0.75, 0.333… = 1/3) — its decimal **ends or repeats**. An **irrational** number can't (π, √2, e): its decimal goes on forever **without repeating**. Together they make up the **real numbers**. √n is rational only when n is a **perfect square** (4, 9, 16, 25…). Try 'is sqrt 2 rational or irrational' or 'is 7 rational'."]);
+K(3,'math exponents roots',"what is an exponent|what are exponents|what is a power|what is a square root|what is a cube root|what are roots|what is a perfect cube|what is the zero exponent rule|what is a negative exponent|what are the laws of exponents|exponent rules|what is squared|what is cubed|what is a radical|how do you simplify square roots|how do you simplify radicals",["An **exponent** says how many times to multiply a number by itself: 2^5 = 2×2×2×2×2 = 32 (squared = ^2, cubed = ^3). A **root** undoes a power: √144 = 12 and ∛27 = 3. **Laws:** same base × → add exponents (x²·x³ = x⁵); ÷ → subtract; (x²)³ = x⁶; **x⁰ = 1**; **x⁻ⁿ = 1/xⁿ** (2⁻³ = 1/8). **Simplify radicals** by pulling out perfect squares: √72 = √(36×2) = 6√2. Try 'simplify sqrt 72', 'cube root of 27' or '2^-3'."]);
+K(3,'math scientific notation',"what is scientific notation|how do you write scientific notation|how do you convert to scientific notation|what is standard form|why do we use scientific notation|how do you multiply scientific notation|scientific notation explained",["**Scientific notation** writes very big or very small numbers as **a × 10ⁿ** with 1 ≤ a < 10: 45,000 = 4.5 × 10⁴ and 0.00032 = 3.2 × 10⁻⁴. Count how many places the decimal point moves — **left = positive** exponent, **right = negative**. To multiply, multiply the a's and add the exponents; to divide, divide the a's and subtract the exponents. Try 'write 45000 in scientific notation'."]);
+K(3,'math ratios rates proportions',"what is a ratio|what are ratios|what is a rate|what is a unit rate|what is a proportion|what are proportions|what is a scale factor|what is a scale|how do you solve a proportion|how do you write a ratio|what is a equivalent ratio|ratios and proportions|what is unit price|what is a rate of change|what is speed|how do you find unit rate",["A **ratio** compares two amounts (3:2 means 3 for every 2; also written 3 to 2 or 3/2). A **rate** compares different units (60 miles per 1 hour); a **unit rate** is per 1 (60 mph, $2.50 per pound). A **proportion** says two ratios are equal: a/b = c/d — solve by **cross-multiplying** (a×d = b×c). **Scale** maps real size to model size (1 cm : 5 km). **Speed = distance ÷ time.** Try 'ratio 12:18 simplify', 'solve 3/5 = x/20' or '150 miles in 3 hours speed'."]);
+K(3,'math sequences',"what is a sequence|what is a pattern in math|what is an arithmetic sequence|what is a geometric sequence|what is a term in a sequence|what is a common difference|what is a common ratio|what is the nth term|what is a fibonacci sequence|what is a series|how do you find the next term|how do you find the nth term|patterns and sequences|what is a number pattern|what is a rule in math",["A **sequence** is an ordered list of numbers following a rule. **Arithmetic:** add the same **common difference** d each time (3, 7, 11, 15 → d = 4; nth term = a + (n−1)d = 4n − 1). **Geometric:** multiply by the same **common ratio** r (2, 6, 18, 54 → r = 3; nth term = a·r^(n−1)). **Fibonacci:** each term is the sum of the two before (1, 1, 2, 3, 5, 8…). If the differences themselves change evenly it's **quadratic** (squares: 1, 4, 9, 16). Try 'find the nth term of 3 7 11 15' or 'next in 2 6 18 54'."]);
+K(3,'math expressions equations',"what is an expression|what is an algebraic expression|what is an equation|what is a term in algebra|what is a coefficient|what is a constant|what are like terms|what is a variable in math|what is algebra|what is pre algebra|how do you solve an equation|how do you solve equations|what is order of operations|what is pemdas|what is bodmas|how do you simplify an expression|what is distributing|what is the distributive property in algebra",["**Algebra** uses letters (**variables**) for unknown numbers. An **expression** has no equals sign (3x + 2); an **equation** does (3x + 2 = 11). A **term** is a part separated by + or −; the **coefficient** is the number multiplying the variable (3 in 3x); a **constant** has no variable. **Like terms** have the same variable and power (3x + 2x = 5x). **Solve** by doing the same thing to both sides to get x alone (3x + 2 = 11 → 3x = 9 → x = 3). **Order of operations (PEMDAS):** Parentheses, Exponents, Multiply/Divide, Add/Subtract. Try 'solve 2x + 5 = 17', 'simplify 3x + 2x' or 'expand (x + 2)(x + 3)'."]);
+K(3,'math inequalities',"what is an inequality|what are inequalities|how do you solve an inequality|how do you solve inequalities|what do the inequality signs mean|what is greater than|what does the inequality sign mean|how do you graph an inequality|what is a compound inequality|inequality symbols",["An **inequality** compares with <, >, ≤, ≥ instead of =. x > 3 means x is any number bigger than 3. Solve it like an equation, **but flip the sign when you multiply or divide by a negative number** (−2x > 6 → x < −3). On a number line use an **open** circle for < or > and a **closed** circle for ≤ or ≥, shading the solutions. Try 'solve 2x - 3 > 9'."]);
+K(3,'math linear relations',"what is slope|what is the slope of a line|what is rise over run|what is gradient|what is a y intercept|what is the y intercept|what is an x intercept|what is slope intercept form|what is y = mx + b|what is linear relation|what is a linear equation|what is the coordinate plane|what is a coordinate|what are the quadrants|what is the cartesian plane|what is an ordered pair|what is the x axis|what is the y axis|what is the origin|what is a linear function|how do you graph a line|how do you graph a linear equation|what is a function in math|what is a function|what is function notation|what is domain and range|what is a relation",["The **coordinate plane** has a horizontal **x-axis** and vertical **y-axis** crossing at the **origin (0, 0)**, dividing it into 4 **quadrants**. A point is an **ordered pair** (x, y). A **linear relation** graphs as a straight line; its equation **y = mx + b** shows the **slope m** (rise ÷ run = how steep, **m = (y₂ − y₁)/(x₂ − x₁)**) and the **y-intercept b** (where it crosses the y-axis; the x-intercept is where y = 0). A **function** gives exactly **one output (y) for each input (x)**, written f(x) — for f(x) = 2x + 3, f(4) = 11. **Domain** = all inputs, **range** = all outputs. Try 'find the slope between (1,2) and (3,8)', 'slope of y = 3x + 2' or 'graph y = 2x - 1'."]);
+K(3,'math modelling coding',"what is mathematical modelling|what is a mathematical model|what is math modeling|what is modelling in math|how do you make a math model|what is coding in math|how is coding used in math|what is computational thinking|what is pseudocode|what is a flowchart|what is a loop in coding|what is an if statement|what is a conditional|what is debugging|what is a function in coding|coding and math|math and programming",["**Mathematical modelling** turns a real situation into math you can solve: (1) define the problem, (2) choose variables, (3) write equations or rules (e.g. cost = 5 + 2 × hours), (4) solve or simulate, (5) check against reality and improve. **Coding** helps by automating calculations and simulations. Core ideas: **variables** store values, **loops** repeat steps, **if statements** make decisions, **functions** package reusable steps, **pseudocode** and **flowcharts** plan the logic, and **debugging** finds mistakes. Example (Python): `total = 0` then `for n in range(1, 11): total = total + n` then `print(total)` adds 1 to 10 = 55. Ask 'write a python loop' or 'convert 13 to binary'."]);
+K(3,'math python loop',"write a python loop|python for loop example|write a for loop|how do i write a loop in python|python code to add numbers|python sum 1 to 10|show me python code|python example|write python code|write code to add 1 to 10|python while loop|how do i write a while loop",["```\n# add the numbers 1 to 10\ntotal = 0\nfor n in range(1, 11):\n    total = total + n\nprint(total)   # 55\n```\n`range(1, 11)` gives 1 through 10. A **while** loop version: `n = 1` / `while n <= 10:` / `total += n; n += 1`."]);
+K(3,'math python fizzbuzz',"write fizzbuzz|fizzbuzz|how do i do fizzbuzz|python fizzbuzz|write a program for fizz buzz|python if else example|python if statement|how do i write an if statement in python",["```\nfor n in range(1, 16):\n    if n % 15 == 0:\n        print('FizzBuzz')\n    elif n % 3 == 0:\n        print('Fizz')\n    elif n % 5 == 0:\n        print('Buzz')\n    else:\n        print(n)\n```\n`%` gives the **remainder**; an `if / elif / else` chain picks the first matching rule."]);
+K(3,'math python function',"write a python function|python function example|how do i write a function in python|python function to find area|python code for area of a circle|python program for simple interest|python code for celsius to fahrenheit|python function for factorial|write a function to calculate",["```\nimport math\n\ndef circle_area(r):\n    return math.pi * r ** 2\n\ndef simple_interest(p, rate, years):\n    return p * rate / 100 * years\n\ndef c_to_f(c):\n    return c * 9 / 5 + 32\n\ndef factorial(n):\n    return 1 if n <= 1 else n * factorial(n - 1)\n\nprint(circle_area(3))          # 28.27...\nprint(simple_interest(1000, 5, 3))  # 150.0\n```\nA **function** packages a formula: inputs go in the brackets, `return` sends the answer out."]);
+K(3,'math geometry shapes',"what is geometry|what are 2d shapes|what are 3d shapes|what is a polygon|what is a triangle|what are types of triangles|what is an equilateral triangle|what is an isosceles triangle|what is a scalene triangle|what are types of quadrilaterals|what is a parallelogram|what is a rhombus|what is a trapezoid|what is a regular polygon|what is a prism|what is a pyramid|what is a cylinder|what is a cone|what is a sphere|what is a vertex|what is an edge|what is a face|what are parallel lines|what are perpendicular lines|what is congruent|what are similar shapes|what is symmetry|what is a line of symmetry",["**2D shapes** are flat: **polygons** (triangle 3 sides, quadrilateral 4, pentagon 5, hexagon 6, octagon 8) and the **circle**. Triangles: **equilateral** (3 equal sides), **isosceles** (2 equal), **scalene** (none), **right** (one 90° angle). Quadrilaterals: **square**, **rectangle**, **parallelogram** (2 pairs of parallel sides), **rhombus** (4 equal sides), **trapezoid** (1 pair of parallel sides). **3D shapes** have **faces, edges, vertices**: **prism** (two identical parallel bases), **pyramid** (a base and a point), **cylinder**, **cone**, **sphere**. **Congruent** shapes are identical; **similar** shapes have the same shape but different size; **symmetry** means a fold line splits it into matching halves. **Parallel** lines never meet; **perpendicular** lines meet at 90°."]);
+K(3,'math angles',"what is an angle|what are angles|what are types of angles|what is an acute angle|what is an obtuse angle|what is a right angle|what is a straight angle|what is a reflex angle|what are complementary angles|what are supplementary angles|what are vertical angles|what are adjacent angles|what are corresponding angles|what are alternate angles|how do you measure an angle|what is a protractor|how many degrees in a triangle|what is the angle sum of a triangle|what is an exterior angle|what are interior angles|how many degrees in a circle",["An **angle** measures a turn, in **degrees** (a full turn is 360°). **Acute** < 90°, **right** = 90°, **obtuse** between 90° and 180°, **straight** = 180°, **reflex** > 180°. **Complementary** angles add to **90°**; **supplementary** angles add to **180°**; **vertical** angles (opposite each other where two lines cross) are equal. With parallel lines cut by a transversal, **corresponding** and **alternate** angles are equal. The angles in a **triangle** add to **180°**, in a **quadrilateral 360°**; for any polygon the interior angles add to **(n − 2) × 180°**. A **protractor** measures angles. Try 'sum of interior angles of a hexagon' or 'complement of 35 degrees'."]);
+K(3,'math circle parts',"what is a circle|what are the parts of a circle|what is a radius|what is a diameter|what is a circumference|what is a chord|what is an arc|what is a sector|what is a tangent|what is pi|what is the formula for circumference|what is the formula for the area of a circle|how do you find the area of a circle|how do you find circumference",["The **radius** goes from the center to the edge; the **diameter** goes all the way across (2 × radius); the **circumference** is the distance around; a **chord** joins two points on the circle; an **arc** is a piece of the edge; a **sector** is a pizza slice; a **tangent** touches at one point. **Circumference = 2πr = πd**, **area = πr²**, where **π ≈ 3.14159**. Try 'area of a circle with radius 3' or 'circumference of a circle with radius 5'."]);
+K(3,'math measurement',"what is measurement|what is perimeter|what is area|what is volume|what is surface area|what is the difference between area and perimeter|what is the difference between area and volume|what are the units of area|what are the units of volume|what are metric units|what are imperial units|what are customary units|how do you convert units|what is the metric system|what is capacity|what is mass|what is the difference between mass and weight|what does square units mean|what does cubic units mean|what is the formula for area|what is the formula for volume|what are the area formulas|what is a unit conversion",["**Perimeter** = distance around a 2D shape (cm, m); **area** = space inside it (**square** units: cm², m²); **volume** = space inside a 3D shape (**cubic** units: cm³, m³; liquids in mL or L); **surface area** = the total area of all faces. **Formulas:** rectangle A = l×w, P = 2(l+w); triangle A = ½bh; parallelogram A = bh; trapezoid A = ½(a+b)h; circle A = πr²; box V = lwh; prism V = base area × height; cylinder V = πr²h; cone/pyramid V = ⅓ × base × height; sphere V = 4/3πr³. **Metric** units go by 10s (1 km = 1000 m, 1 m = 100 cm = 1000 mm, 1 kg = 1000 g, 1 L = 1000 mL); **imperial** has 12 in = 1 ft, 3 ft = 1 yd, 5280 ft = 1 mile, 16 oz = 1 lb. **Mass** is the amount of matter; **weight** is gravity's pull on it. Try 'volume of a cylinder radius 3 height 5' or 'convert 5 km to meters'."]);
+K(3,'math pythagorean',"what is the pythagorean theorem|what is pythagoras theorem|what is the hypotenuse|what is a pythagorean triple|what is a2 + b2 = c2|how do you use the pythagorean theorem|how do you find the hypotenuse|how do you find the missing side of a right triangle|what is a right triangle|explain the pythagorean theorem|pythagorean theorem explained",["In a **right triangle**, the **hypotenuse** (side c, opposite the 90° angle and the longest side) satisfies **a² + b² = c²**. Find c = √(a² + b²); find a leg with a = √(c² − b²). **Pythagorean triples** are whole-number sets that work: **3-4-5, 5-12-13, 8-15-17, 7-24-25** (and their multiples). Uses: ladder against a wall, the diagonal of a rectangle, the distance between two points. Try 'hypotenuse of a triangle with sides 3 and 4', 'find side c if a = 5 and b = 12' or 'is 5 12 13 a right triangle'."]);
+K(3,'math translation',"what is a translation|what is a translation in math|what is a translation in geometry|what is a slide in math|what does translate mean in math|how do you translate a shape|how do you translate a point|what is a transformation|what are transformations|what are the types of transformations|what is a rigid transformation|what is an isometry|what are the four transformations",["A **transformation** moves or changes a shape on the coordinate plane. A **translation** (slide) moves every point the same distance in the same direction: (x, y) → (x + a, y + b); size, shape and direction stay the same. A **reflection** (flip) mirrors over a line; a **rotation** (turn) spins around a point; a **dilation** (resize) enlarges or shrinks by a scale factor. Translations, reflections and rotations are **rigid** (the shape stays congruent); dilations create a **similar** shape. Try 'translate (1,1) by (3,-2)'."]);
+K(3,'math reflection',"what is a reflection in math|what is a reflection in geometry|what is a flip in math|what does reflect mean in math|how do you reflect a shape|how do you reflect a point|how do you reflect over the x axis|how do you reflect over the y axis|what is a line of reflection|what is a mirror image in math",["A **reflection** flips a shape over a **line of reflection**, making a mirror image; every point stays the same distance from the line. Over the **x-axis**: (x, y) → (x, −y). Over the **y-axis**: (x, y) → (−x, y). Over the line **y = x**: (x, y) → (y, x). Through the **origin**: (x, y) → (−x, −y). Size and shape are unchanged but the orientation is reversed. Try 'reflect (2,3) over the x axis'."]);
+K(3,'math rotation',"what is a rotation in math|what is a rotation in geometry|what is a turn in math|what does rotate mean in math|how do you rotate a shape|how do you rotate a point|how do you rotate 90 degrees|what is the center of rotation|what is clockwise|what is counterclockwise|what is the angle of rotation",["A **rotation** turns a shape about a fixed point (the **center of rotation**, often the origin) by an **angle** and direction (clockwise or counterclockwise). About the origin, **counterclockwise**: **90°: (x, y) → (−y, x)**, **180°: (x, y) → (−x, −y)**, **270°: (x, y) → (y, −x)**. A clockwise turn of 90° equals a counterclockwise turn of 270°. Size and shape stay the same. Try 'rotate (2,1) 90 degrees about the origin'."]);
+K(3,'math dilation',"what is a dilation in math|what is a dilation in geometry|what does dilate mean in math|how do you dilate a shape|how do you dilate a point|what is a scale factor in geometry|what is an enlargement|what is a center of dilation|what is similar figures|how do you find the scale factor",["A **dilation** resizes a shape from a **center** (usually the origin) by a **scale factor k**: every coordinate is multiplied by k, (x, y) → (kx, ky). If **k > 1** it enlarges; **0 < k < 1** it shrinks; k = 1 changes nothing. The new shape is **similar** (same angles, proportional sides), and areas change by **k²**. **Scale factor = new length ÷ old length.** Try 'dilate (2,3) by a scale factor of 3'."]);
+K(3,'math statistics',"what is statistics|what is data|what is the mean|what is the median|what is the mode|what is the range|what is the average|what are measures of central tendency|what is data literacy|what is a frequency table|what is a data set|what is a survey|what is a sample|what is a population in statistics|what is quartile|what is iqr|what is the interquartile range|what is standard deviation|what is variance|what is a tally chart|what is a pictograph|what is a dot plot|what is a stem and leaf plot|what is a line graph|what is a pie chart|what is a circle graph",["**Statistics** collects, organizes and interprets data. **Mean** = sum ÷ count; **median** = middle value when sorted; **mode** = most common; **range** = biggest − smallest. **Quartiles** split sorted data in four (the **IQR** = Q3 − Q1 measures the spread of the middle half); **standard deviation** measures typical distance from the mean. Displays: **tally chart / frequency table**, **pictograph**, **bar graph** (compare categories), **line graph** (change over time), **pie chart** (parts of a whole), **dot plot**, **stem-and-leaf plot**, **histogram**, **box plot**, **scatter plot**. A **sample** is the part of a **population** you actually measure. Try 'mean of 4 8 6 10' or 'mode of 2 3 3 5 7'."]);
+K(3,'math histogram',"what is a histogram|how do you read a histogram|how do you make a histogram|what is the difference between a histogram and a bar graph|what is a frequency histogram|what is a bin in a histogram",["A **histogram** shows how data is spread: values are grouped into equal-width **intervals (bins)** along the x-axis, and the bar height shows the **frequency** (how many values fall in each bin). Unlike a bar graph (separate categories with gaps), the bars of a histogram **touch** because the x-axis is a continuous number line. It shows the **shape** — symmetric, skewed or with peaks — at a glance."]);
+K(3,'math scatter plot',"what is a scatter plot|what is a scatterplot|how do you read a scatter plot|what is correlation|what is a positive correlation|what is a negative correlation|what is a line of best fit|what is a trend line|what is a trend in data|what is association in a scatter plot|what is a linear model for data|does correlation mean causation",["A **scatter plot** graphs **pairs of data** (like hours studied vs. test score) as points. If the points rise left-to-right there's a **positive correlation**; if they fall, **negative**; if there's no pattern, **no correlation**. The closer the points are to a straight line the **stronger** the correlation. A **line of best fit** (trend line) runs through the middle of the points and can be used to **predict** values (a linear model, y = mx + b). Careful: **correlation doesn't mean causation** — two things moving together doesn't prove one causes the other."]);
+K(3,'math box plot',"what is a box plot|what is a box and whisker plot|how do you read a box plot|how do you make a box plot|what is a five number summary|what are whiskers in a box plot|what is a box and whisker diagram",["A **box plot** (box-and-whisker plot) draws the **five-number summary**: **minimum, Q1, median, Q3, maximum**. The **box** spans Q1 to Q3 (the middle 50% of the data, length = IQR) with a line at the median; the **whiskers** reach the smallest and largest non-outlier values; **outliers** appear as separate dots. It's great for comparing spread and centre across groups. Try 'five number summary of 3 5 7 8 12 13 14 18 21'."]);
+K(3,'math outlier',"what is an outlier|what is an outlier in statistics|what is an outlier in math|how do you find an outlier|how do you find outliers|what is an extreme value|what does an outlier do to the mean",["An **outlier** is a value much larger or smaller than the rest of the data (e.g. 90 among 4, 5, 5, 5, 6, 6, 7, 90). A common rule: it's an outlier if it's **below Q1 − 1.5×IQR** or **above Q3 + 1.5×IQR**. Outliers pull the **mean** a lot but barely move the **median**, which is why the median is better for skewed data. Try 'outliers of 4 5 5 5 6 6 7 90'."]);
+K(3,'math probability terms',"what is probability|what is an event|what is an outcome|what is a sample space|what is theoretical probability|what is experimental probability|what is independent event|what are independent events|what are dependent events|what is a complement in probability|what is the complement of an event|what are mutually exclusive events|what is the law of large numbers|what is a fair game|what is chance|what is likelihood|what is odds|what does 50 percent chance mean|what is expected value|what is conditional probability|how do you calculate probability|what is the probability formula",["**Probability** measures how likely an **event** is, from **0 (impossible) to 1 (certain)**, as a fraction, decimal or percent. **Theoretical** probability = favorable outcomes ÷ total equally likely outcomes (rolling a 6: 1/6). **Experimental** probability = what actually happened ÷ number of trials. The **sample space** lists every possible outcome. **Complement:** P(not A) = 1 − P(A). **Independent** events don't affect each other (two coin flips) → **multiply**: P(A and B) = P(A) × P(B). **Dependent** events do (drawing cards without replacement). **Mutually exclusive** events can't both happen → **add** for 'or'. More trials bring experimental results closer to theoretical (the **law of large numbers**). Try 'probability of rolling an even number', 'probability of flipping heads 3 times' or 'probability of drawing a heart'."]);
+K(3,'math permutation combination',"what is a permutation|what is a combination|what is the difference between a permutation and a combination|what is factorial|what is a factorial|what does the exclamation mark mean in math|what is the fundamental counting principle|what is counting principle|what is a tree diagram|what is nCr|what is nPr|permutations and combinations|how do you count outcomes",["A **factorial** n! multiplies n × (n−1) × … × 1 (5! = 120) — it counts the ways to **arrange** n different things. A **permutation** is an ordered arrangement (**order matters**): P(n,k) = n!/(n−k)!. A **combination** is a selection where **order doesn't matter**: C(n,k) = n!/(k!(n−k)!). The **fundamental counting principle**: if one choice has m options and another has n options, there are **m × n** combined ways (3 shirts × 4 pants = 12 outfits). A **tree diagram** lists the possibilities. Try '5 factorial', '5 choose 2', 'P(5,2)' or 'how many ways to arrange the letters of MATH'."]);
+K(3,'math financial literacy',"what is financial literacy|what is money management|what is a budget|what is budgeting|how do i make a budget|how do you make a budget|what is the 50 30 20 rule|what is income|what is expense|what is a fixed expense|what is a variable expense|what is saving|what is the difference between saving and investing|what is an emergency fund|what is net worth|what is debt|what is a loan|what is a credit card|what is a debit card|what is credit|what is a credit score|how do i build credit|what is a bank account|what is a checking account|what is a savings account|what is inflation|what is an investment|what is a stock|what is a bond|what is a mutual fund|what is a 401k|what is retirement savings|what is a paycheck",["**Financial literacy** is knowing how to earn, spend, save and borrow wisely. **Income** is money coming in; **expenses** go out (**fixed**: rent; **variable**: food, fun). A **budget** plans your money — the **50/30/20 rule** puts 50% to needs, 30% to wants, 20% to savings/debt. **Pay yourself first** and keep an **emergency fund** (3–6 months of expenses). **Debt** costs interest, so a **credit card** balance should be paid off monthly; a **credit score** (300–850) shows lenders how reliably you repay. **Saving** is low-risk (savings account); **investing** (stocks, bonds, funds) can grow faster but can lose value. **Inflation** makes prices rise over time. **Net worth** = assets − debts. Try 'make a budget for $2000' or 'compound interest on $1000 at 5% for 3 years'."]);
+K(3,'math taxes',"what is sales tax|what is income tax|what is a tax|what are taxes|what is a tax bracket|what is a progressive tax|what is property tax|what is payroll tax|what is withholding|what is a w2|what is a tax return|how do taxes work|why do we pay taxes|how do you calculate sales tax|what is a flat tax|what is vat|what is gross pay|what is net pay|what is gross vs net income|what is the difference between gross and net|what is take home pay|what is a deduction|what is a tax deduction",["**Taxes** are money paid to governments for roads, schools, healthcare and more. **Sales tax** is a percent added to purchases (8% on $50 = $4 → $54). **Income tax** is taken from what you earn; in a **progressive** system higher slices of income are taxed at higher rates (**tax brackets**), so a raise never makes you earn less overall. **Withholding** takes it from each paycheck. **Gross pay** is before taxes and deductions; **net pay (take-home)** is after: net = gross − taxes. A **deduction** lowers the income that is taxed. Try 'sales tax on $50 at 8%' or 'gross pay $2000 with 20% taxes what is net'."]);
+K(3,'math interest',"what is interest|what is simple interest|what is compound interest|what is the difference between simple and compound interest|simple vs compound interest|what is principal|what is an interest rate|what is apr|what is apy|what is the formula for simple interest|what is the formula for compound interest|how does compound interest work|how do you calculate interest|what is the rule of 72|what is a down payment|what is a mortgage|what is amortization|what is a loan term",["**Interest** is the cost of borrowing or the reward for saving. The **principal** is the starting amount and the **rate** is a percent per year. **Simple interest** is only on the principal: **I = P × r × t** ($1,000 at 5% for 3 years = $150). **Compound interest** earns interest on the interest too: **A = P(1 + r/n)^(nt)** ($1,000 at 5% for 3 years = $1,157.63) — it grows faster the longer and more often it compounds. **APR** is the yearly cost of a loan; **APY** includes compounding. **Rule of 72:** money doubles in about 72 ÷ rate years. Try 'simple interest on $1000 at 5% for 3 years' or 'compound interest on $1000 at 5% for 3 years compounded monthly'."]);
+K(3,'math discounts tips markup',"what is a discount|what is a markup|what is a markdown|what is a sale price|what is a tip|what is a gratuity|what is a commission|what is profit|what is revenue|what is a loss|what is profit margin|what is a coupon|what is a rebate|what is unit price|how do you calculate a discount|how do you calculate a tip|how do you calculate profit|how do you calculate markup|how do i calculate the sale price|how do you find the original price",["A **discount** (markdown) lowers the price by a percent: 20% off $50 = $50 × 0.80 = **$40**. **Markup** raises a cost to a selling price: cost $20 with 50% markup = **$30**. **Profit** = selling price − cost (a loss if negative); **profit margin** = profit ÷ revenue. A **tip** is a percent of the bill (15% of $40 = $6). Two discounts don't add up: 20% off then 10% off is 28% off, not 30%. **Unit price** = price ÷ amount, which tells you the better deal. Try 'what is 20% off 50', '15% tip on 40', 'cost 20 markup 50%' or 'which is cheaper 12 oz for $3 or 16 oz for $3.60'."]);
+
+/* ---- end math concepts ---- */
 K(2,'what do you want',"what do you want|what do you want to do|what are your goals|what is your goal|what is your purpose",["I want to be useful — answer your questions, help you think, and keep learning. What do you want to do?"]);
 K(2,'can you swim',"can you swim|can you run|can you walk|can you jump|can you dance|can you taste|can you smell|can you feel",["Nope — I'm software with no body. I live in your browser and work with words, numbers and ideas."]);
 K(2,'can you see',"can you see me|can you see my screen|can you see us|do you see me|are you watching me|are you listening to me|can you hear me|can you hear us",["I can't see or hear you — I only read the text you type. Nothing is sent anywhere except an optional Wikipedia search."]);
@@ -463,7 +506,7 @@ K(3,'sleep better',"how do i sleep better|how can i sleep better|i cant sleep|ho
 K(3,'study tips',"how do i study|how to study|how can i study better|how do i study for a test|how do i focus|how do i concentrate|study tips|how do i get better grades|how do i do well on a test",["**Study tips:** break it into short 25-minute sessions, test yourself instead of rereading, space it over days, sleep well, and remove your phone. Explaining the topic out loud really helps."]);
 
 K(2,'identity',"who are you|what are you|introduce yourself|tell me about yourself|what is your name|who is you|what should i call you",
-  ["I'm **NOVA 1**, Xyron's AI assistant (version 1.1) — the first version of Nova, a small early model (not the full Nova). I chat, answer questions about science, math and history, solve problems, and remember what you tell me."]);
+  ["I'm **NOVA 1**, Xyron's AI assistant (version 1.2) — the first version of Nova, a small early model (not the full Nova). I chat, answer questions about science, math and history, solve problems, and remember what you tell me."]);
 K(2,'creator',"who made you|who created you|who built you|who owns you|who is your creator|who developed you|who trained you|what company made you",
   ["I was made by **Xyron**, an AI organization founded by developer **Y8R1** with Claude. Ask me 'what is Xyron?' to hear more."]);
 K(2,'abilities',"what can you do|help|what do you know|what are your skills|how can you help me|what should i ask you|commands|what can i ask|show me what you can do",
@@ -3268,9 +3311,705 @@ function dates(r) {
   return null;
 }
 
+/* =====================================================================
+   v1.1 school-math pack (counting → financial literacy)
+   ===================================================================== */
+const PLACES = ['ones', 'tens', 'hundreds', 'thousands', 'ten thousands', 'hundred thousands', 'millions', 'ten millions', 'hundred millions', 'billions'];
+const DECP = ['tenths', 'hundredths', 'thousandths', 'ten-thousandths', 'hundred-thousandths'];
+const mnums = s => (s.match(/-?\d+(?:\.\d+)?/g) || []).map(Number);
+const ord = k => k + (k % 100 >= 11 && k % 100 <= 13 ? 'th' : ['th', 'st', 'nd', 'rd', 'th', 'th', 'th', 'th', 'th', 'th'][k % 10]);
+const fB = n => { let v = 1n; for (let i = 2n; i <= BigInt(n); i++) v *= i; return v; };
+const cB = (n, k) => { if (k < 0 || k > n) return 0n; return fB(n) / (fB(k) * fB(n - k)); };
+const pB = (n, k) => { if (k < 0 || k > n) return 0n; return fB(n) / fB(n - k); };
+const big = v => v.toLocaleString('en-US');
+const pct = v => R4(v * 100) + '%';
+function frac(n, d) { const g = gcd(n, d) || 1; n /= g; d /= g; if (d < 0) { n = -n; d = -d; } return d === 1 ? String(n) : n + '/' + d; }
+function toFrac(v, maxd = 1000) { for (let d = 1; d <= maxd; d++) { const n = Math.round(v * d); if (Math.abs(n / d - v) < 1e-9) return [n, d]; } return null; }
+const ONES = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen'];
+const TENS = ['', '', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety'];
+function words3(n) { let s = ''; if (n >= 100) { s += ONES[Math.floor(n / 100)] + ' hundred'; n %= 100; if (n) s += ' '; } if (n >= 20) { s += TENS[Math.floor(n / 10)]; if (n % 10) s += '-' + ONES[n % 10]; } else if (n || !s) s += ONES[n]; return s; }
+function numWords(n) {
+  if (n === 0) return 'zero'; const sc = ['', ' thousand', ' million', ' billion', ' trillion']; let out = [], i = 0;
+  while (n > 0) { const c = n % 1000; if (c) out.unshift(words3(c) + sc[i]); n = Math.floor(n / 1000); i++; }
+  return out.join(' ');
+}
+
+/* ----- polynomials in one variable (for simplify / expand / factor / evaluate / inequalities) ----- */
+function polyParse(src, vr) {
+  const s = src.replace(/\s+/g, '').replace(/[×·]/g, '*').replace(/−/g, '-');
+  let i = 0;
+  const add = (a, b, sg) => { const r = { ...a }; for (const k in b) r[k] = (r[k] || 0) + sg * b[k]; return r; };
+  const mul = (a, b) => { const r = {}; for (const p in a) for (const q in b) { const d = +p + +q; r[d] = (r[d] || 0) + a[p] * b[q]; } return r; };
+  const pw = (a, n) => { let r = { 0: 1 }; for (let k = 0; k < n; k++) r = mul(r, a); return r; };
+  function expr() { let v = term(); while (i < s.length && (s[i] === '+' || s[i] === '-')) { const o = s[i++]; v = add(v, term(), o === '+' ? 1 : -1); } return v; }
+  function term() {
+    let neg = false; while (s[i] === '-' || s[i] === '+') { if (s[i] === '-') neg = !neg; i++; }
+    let v = factor();
+    while (i < s.length && s[i] !== '+' && s[i] !== '-' && s[i] !== ')') { if (s[i] === '*') i++; v = mul(v, factor()); }
+    return neg ? mul(v, { 0: -1 }) : v;
+  }
+  function factor() {
+    let v;
+    if (s[i] === '(') { i++; v = expr(); if (s[i] !== ')') throw 0; i++; }
+    else if (/[\d.]/.test(s[i] || '')) { let j = i; while (/[\d.]/.test(s[j] || '')) j++; v = { 0: parseFloat(s.slice(i, j)) }; i = j; }
+    else if (s[i] === vr) { v = { 1: 1 }; i++; }
+    else throw 0;
+    if (s[i] === '^') { i++; let j = i; while (/\d/.test(s[j] || '')) j++; if (j === i) throw 0; v = pw(v, +s.slice(i, j)); i = j; }
+    return v;
+  }
+  try { const v = expr(); return i === s.length ? v : null; } catch (e) { return null; }
+}
+function polyStr(c, vr) {
+  const ds = Object.keys(c).map(Number).filter(d => Math.abs(c[d]) > 1e-12).sort((a, b) => b - a);
+  if (!ds.length) return '0';
+  let out = '';
+  ds.forEach((d, k) => {
+    const co = c[d], a = Math.abs(co);
+    let t = (d === 0 || Math.abs(a - 1) > 1e-12) ? R4(a) : ''; if (d > 0) t += vr + (d > 1 ? '^' + d : '');
+    out += k === 0 ? (co < 0 ? '-' : '') + t : (co < 0 ? ' − ' : ' + ') + t;
+  });
+  return out;
+}
+const polyEval = (c, x) => Object.keys(c).reduce((s, d) => s + c[d] * Math.pow(x, +d), 0);
+function oneVar(str) { const ls = [...new Set(str.replace(/sqrt|pi/g, '').match(/[a-z]/g) || [])]; return ls.length === 1 ? ls[0] : null; }
+
+function algebraPlus(r) {
+  let m, vr, p;
+  // simplify / expand / distribute / combine like terms
+  if ((m = r.match(/^(?:please )?(?:simplify|expand|distribute|multiply out|combine like terms(?: in)?|simplify the expression)\s+(.+)$/)) && (vr = oneVar(m[1])) && /[a-z]/.test(m[1]) && !/[=<>]/.test(m[1]) && (p = polyParse(m[1], vr))) {
+    const out = polyStr(p, vr);
+    return R(`**${out}**`, `Multiply out any brackets (distribute), then add the like terms (same variable and power): ${m[1]} → ${out}.`);
+  }
+  // factor
+  if ((m = r.match(/^(?:please )?factor(?:ise|ize)?(?: completely)?\s+(.+)$/)) && (vr = oneVar(m[1])) && (p = polyParse(m[1], vr))) {
+    const ds = Object.keys(p).map(Number).filter(d => Math.abs(p[d]) > 1e-12).sort((a, b) => b - a);
+    if (!ds.length) return null;
+    if (ds.some(d => Math.abs(p[d] - Math.round(p[d])) > 1e-9)) return R("I can factor expressions with whole-number coefficients.");
+    let g = ds.reduce((a, d) => gcd(a, Math.round(p[d])), 0); const lo = ds[ds.length - 1];
+    if (p[ds[0]] < 0) g = -g;
+    const q = {}; ds.forEach(d => q[d - lo] = Math.round(p[d]) / g);
+    const outside = (Math.abs(g) !== 1 ? String(g) : g === -1 ? '-' : '') + (lo ? vr + (lo > 1 ? '^' + lo : '') : '');
+    const qd = Object.keys(q).map(Number).sort((a, b) => b - a);
+    if (qd[0] === 2 && qd.every(d => d <= 2)) {
+      const a = q[2] || 0, b = q[1] || 0, c = q[0] || 0, D = b * b - 4 * a * c;
+      if (D >= 0 && Math.abs(Math.sqrt(D) - Math.round(Math.sqrt(D))) < 1e-9) {
+        const sD = Math.round(Math.sqrt(D)), r1 = frac(-b + sD, 2 * a).split('/').map(Number), r2 = frac(-b - sD, 2 * a).split('/').map(Number);
+        const f1 = [r1[0], r1[1] || 1], f2 = [r2[0], r2[1] || 1];
+        const bin = ([n, d]) => (d === 1 ? vr : d + vr) + (n > 0 ? ' − ' + n : n < 0 ? ' + ' + (-n) : '');
+        const k = a / (f1[1] * f2[1]);
+        const lead = Math.abs(k) === 1 ? (k < 0 ? '-' : '') : R4(k);
+        const mid = (outside && outside !== '-' ? outside : outside === '-' ? '-' : '') ;
+        let res;
+        if (f1[0] === 0 && f2[0] === 0) res = `${vr}^2`; else res = `${lead}(${bin(f1)})(${bin(f2)})`;
+        if (outside) res = (outside === '-' ? '-' : outside) + (Math.abs(k) === 1 && k < 0 && outside === '-' ? '' : '') + res;
+        return R(`**${res}**`, `Take out the common factor first, then find two numbers that multiply to ${a * c} and add to ${b}. The roots are x = ${frac(-b + sD, 2 * a)} and x = ${frac(-b - sD, 2 * a)}.`);
+      }
+      if (outside && outside !== '1') return R(`**${outside}(${polyStr(q, vr)})**`, `Only the common factor comes out — the quadratic inside doesn't factor over whole numbers.`);
+      return R(`**${m[1]}** doesn't factor into whole-number brackets.`, `Its discriminant b² − 4ac = ${D} isn't a perfect square.`);
+    }
+    if (outside && outside !== '1' && outside !== '-') return R(`**${outside}(${polyStr(q, vr)})**`, `Take out the greatest common factor ${outside}.`);
+    return null;
+  }
+  // evaluate
+  if ((m = r.match(/^(?:what is |find |evaluate |calculate )?(?:the value of )?(.+?)\s+(?:when|if|for|where|given)\s+([a-z])\s*=\s*(-?\d+(?:\.\d+)?)$/)) && /[a-z]/.test(m[1]) && !/=/.test(m[1]) && (p = polyParse(m[1], m[2]))) {
+    const v = polyEval(p, +m[3]), sub = m[1].replace(new RegExp(m[2], 'g'), '(' + m[3] + ')');
+    return R(`**${R4(v)}**`, `Replace ${m[2]} with ${m[3]}: ${sub} = ${R4(v)}.`);
+  }
+  // f(x) = ... find f(k)
+  if ((m = r.match(/^f\(([a-z])\)\s*=\s*(.+?)[,;.]?\s*(?:find|what is|evaluate|calculate)?\s*f\((-?\d+(?:\.\d+)?)\)$/)) && (p = polyParse(m[2], m[1]))) {
+    return R(`f(${m[3]}) = **${R4(polyEval(p, +m[3]))}**`, `Substitute ${m[3]} for ${m[1]} in ${m[2]}.`);
+  }
+  // inequalities
+  if ((m = r.match(/^(?:solve |find |solve the inequality )?(.+?)\s*(<=|>=|≤|≥|<|>)\s*(.+)$/)) && (vr = oneVar(m[1] + m[3])) && (p = polyParse(m[1], vr)) && polyParse(m[3], vr)) {
+    const q = polyParse(m[3], vr), L = {}; for (const k in p) L[k] = (L[k] || 0) + p[k]; for (const k in q) L[k] = (L[k] || 0) - q[k];
+    if (Object.keys(L).some(d => +d > 1 && Math.abs(L[d]) > 1e-12)) return R("I can solve linear inequalities (no x² terms) right now.");
+    let a = L[1] || 0, b = L[0] || 0, op = m[2].replace('≤', '<=').replace('≥', '>=');
+    if (!a) { const ok = op === '<' ? b < 0 : op === '>' ? b > 0 : op === '<=' ? b <= 0 : b >= 0; return R(ok ? 'True for **every** value.' : 'There is **no solution**.'); }
+    const rhs = -b / a; let flipped = false;
+    if (a < 0) { op = { '<': '>', '>': '<', '<=': '>=', '>=': '<=' }[op]; flipped = true; }
+    const sym = op.replace('<=', '≤').replace('>=', '≥');
+    return R(`**${vr} ${sym} ${R4(rhs)}**`, `Move terms so that ${R4(a)}${vr} ${m[2]} ${R4(-b)}, then divide by ${R4(a)}.` + (flipped ? ` Dividing by a negative number flips the inequality sign.` : '') + ` On a number line: ${op.includes('=') ? 'closed' : 'open'} circle at ${R4(rhs)}, shade ${op[0] === '>' ? 'right' : 'left'}.`);
+  }
+  // systems of two linear equations
+  if ((m = r.match(/^(?:solve )?(?:the )?(?:system(?: of equations)?:? )?(.+?=.+?)\s*(?:,|;| and )\s*(.+?=.+)$/)) && /x/.test(m[0]) && /y/.test(m[0])) {
+    const co = e => { const [L, Rr] = e.split('='); if (Rr === undefined) return null; const imp = s => s.replace(/(\d|\))\s*([xy])/g, '$1*$2').replace(/([xy])\s*\(/g, '$1*(').replace(/([xy])\s*([xy])/g, '$1*$2');
+      const f = (xv, yv) => { const sub = s => imp(s).replace(/x/g, `(${xv})`).replace(/y/g, `(${yv})`); return calc(sub(L)) - calc(sub(Rr)); };
+      try { const c0 = f(0, 0); return [f(1, 0) - c0, f(0, 1) - c0, -c0]; } catch (e) { return null; } };
+    const e1 = co(m[1]), e2 = co(m[2]);
+    if (e1 && e2 && e1.every(isFinite) && e2.every(isFinite)) {
+      const D = e1[0] * e2[1] - e2[0] * e1[1];
+      if (Math.abs(D) < 1e-12) return R('These lines are parallel or the same line — there is **no single solution**.');
+      const x = (e1[2] * e2[1] - e2[2] * e1[1]) / D, y = (e1[0] * e2[2] - e2[0] * e1[2]) / D;
+      return R(`**x = ${R4(x)}, y = ${R4(y)}**`, `Written as ${R4(e1[0])}x + ${R4(e1[1])}y = ${R4(e1[2])} and ${R4(e2[0])}x + ${R4(e2[1])}y = ${R4(e2[2])}. Eliminate one variable (add/subtract the equations after matching coefficients), solve, then substitute back. Check: both equations hold.`);
+    }
+  }
+  return null;
+}
+
+/* ----- coordinate plane & linear relations ----- */
+const PT = /\(\s*(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)\s*\)/g;
+const pts = s => [...s.matchAll(PT)].map(x => [+x[1], +x[2]]);
+const ptS = p => `(${R4(p[0])}, ${R4(p[1])})`;
+function lineCoef(e) {
+  const [L, Rr] = e.split('='); if (Rr === undefined) return null;
+  const imp = s => s.replace(/(\d|\))\s*([xy])/g, '$1*$2').replace(/([xy])\s*\(/g, '$1*(');
+  const f = (xv, yv) => { const sub = s => imp(s).replace(/x/g, `(${xv})`).replace(/y/g, `(${yv})`); return calc(sub(L)) - calc(sub(Rr)); };
+  try { const c0 = f(0, 0), a = f(1, 0) - c0, b = f(0, 1) - c0; if (Math.abs(f(2, 0) - c0 - 2 * a) > 1e-9 || Math.abs(f(0, 2) - c0 - 2 * b) > 1e-9 || Math.abs(f(1, 1) - c0 - a - b) > 1e-9) return null; return [a, b, -c0]; } catch (e) { return null; }
+}
+function slopeForm(a, b, c) { if (Math.abs(b) < 1e-12) return `x = ${R4(c / a)}`; const m = -a / b, k = c / b; return `y = ${Math.abs(m) < 1e-12 ? '' : (Math.abs(m - 1) < 1e-12 ? '' : Math.abs(m + 1) < 1e-12 ? '-' : R4(m)) + 'x'}${Math.abs(k) < 1e-12 ? (Math.abs(m) < 1e-12 ? '0' : '') : (Math.abs(m) < 1e-12 ? R4(k) : (k < 0 ? ' − ' : ' + ') + R4(Math.abs(k)))}`; }
+function linearPlus(r) {
+  let m; const P = pts(r);
+  const eqm = r.match(/(?:^|\s)((?:y|x|[\dxy.+\-*\s()]+)[^=,;]*=[^,;?]*[xy][^,;?]*|[^=,;]*[xy][^=,;]*=[^,;?]+)$/);
+  const getEq = () => { const q = r.replace(/\s+(?:to|into|in)\s+(?:slope[- ]?intercept|standard|point[- ]slope)\s+form$/, '').match(/((?:-?[\d.]*\s*[xy]|\d)[\dxy+\-*\/().\s^]*=[\dxy+\-*\/().\s^]+)$/); if (!q) return null; return q[1].replace(/\s+(?:when|if|for)\s+x\s*=.*$/, '').trim(); };
+  if (P.length === 2 && /\b(slope|gradient|rate of change|rise over run)\b/.test(r) && !/=/.test(r)) {
+    const [a, b] = P; if (a[0] === b[0]) return R('The slope is **undefined** — the line is vertical (same x-values).', `Slope = (y₂ − y₁) ÷ (x₂ − x₁) and the bottom is 0.`);
+    const s = (b[1] - a[1]) / (b[0] - a[0]);
+    return R(`Slope = **${R4(s)}**`, `m = (y₂ − y₁) ÷ (x₂ − x₁) = (${R4(b[1])} − ${R4(a[1])}) ÷ (${R4(b[0])} − ${R4(a[0])}) = ${frac(b[1] - a[1], b[0] - a[0])}${s % 1 ? ' = ' + R4(s) : ''}. ${s > 0 ? 'Positive: the line rises' : s < 0 ? 'Negative: the line falls' : 'Zero: the line is horizontal'} left to right.`);
+  }
+  if (P.length === 2 && /\bdistance\b/.test(r)) { const d = Math.hypot(P[1][0] - P[0][0], P[1][1] - P[0][1]); return R(`Distance = **${R4(d)}**`, `d = √[(x₂ − x₁)² + (y₂ − y₁)²] = √[${R4(P[1][0] - P[0][0])}² + ${R4(P[1][1] - P[0][1])}²] = √${R4((P[1][0] - P[0][0]) ** 2 + (P[1][1] - P[0][1]) ** 2)}. (This is the Pythagorean theorem.)`); }
+  if (P.length === 2 && /\bmidpoint\b/.test(r)) return R(`Midpoint = **${ptS([(P[0][0] + P[1][0]) / 2, (P[0][1] + P[1][1]) / 2])}**`, `Average the x-values and the y-values: ((${R4(P[0][0])} + ${R4(P[1][0])})/2, (${R4(P[0][1])} + ${R4(P[1][1])})/2).`);
+  if (P.length === 2 && /\b(equation|line)\b.*\b(through|passes|containing|joins?)\b/.test(r)) {
+    const [a, b] = P; if (a[0] === b[0]) return R(`**x = ${R4(a[0])}** (a vertical line)`);
+    const s = (b[1] - a[1]) / (b[0] - a[0]), k = a[1] - s * a[0];
+    return R(`**${slopeForm(-s, 1, k)}**`, `Slope m = ${R4(s)}. Using y = mx + b with the point ${ptS(a)}: b = ${R4(a[1])} − ${R4(s)} × ${R4(a[0])} = ${R4(k)}.`);
+  }
+  if (P.length === 1 && (m = r.match(/(?:slope|gradient|m)\s*(?:of|=|is)?\s*(-?\d+(?:\.\d+)?(?:\/\d+)?)/)) && /\b(equation|line)\b/.test(r)) {
+    const s = m[1].includes('/') ? m[1].split('/').reduce((x, y) => x / y) : +m[1], k = P[0][1] - s * P[0][0];
+    return R(`**${slopeForm(-s, 1, k)}**`, `Use y = mx + b with m = ${R4(s)}. Plug in the point ${ptS(P[0])}: b = ${R4(P[0][1])} − ${R4(s)} × ${R4(P[0][0])} = ${R4(k)}. (Point-slope form: y − ${R4(P[0][1])} = ${R4(s)}(x − ${R4(P[0][0])}).)`);
+  }
+  if ((m = r.match(/^(?:what is |find |write )?(?:the )?equation of (?:a |the )?line with (?:a )?slope (?:of )?(-?\d+(?:\.\d+)?)(?: and| with)? (?:a )?y[- ]?intercept (?:of )?(-?\d+(?:\.\d+)?)$/)))
+    return R(`**${slopeForm(-+m[1], 1, +m[2])}**`, `Slope-intercept form is y = mx + b with m = ${m[1]} and b = ${m[2]}.`);
+  // is point on line
+  if (P.length === 1 && /\bis\b.*\bon\b/.test(r) && /=/.test(r)) { const e = getEq(), c = e && lineCoef(e); if (c) { const v = c[0] * P[0][0] + c[1] * P[0][1] - c[2]; return R(Math.abs(v) < 1e-9 ? `**Yes**, ${ptS(P[0])} is on the line.` : `**No**, ${ptS(P[0])} is not on the line.`, `Substitute x = ${R4(P[0][0])} and y = ${R4(P[0][1])} into the equation and see if both sides match.`); } }
+  // slope / intercepts from an equation
+  if (/=/.test(r) && /\b(slope|gradient|intercept|intercepts|slope[- ]intercept|standard form|graph|table of values|x[- ]intercept|y[- ]intercept)\b/.test(r) && !P.length) {
+    const e = getEq(), c = e && lineCoef(e); if (!c) return null; const [a, b, cc] = c;
+    if (/\bslope|gradient\b/.test(r) && !/intercept/.test(r)) return Math.abs(b) < 1e-12 ? R('The slope is **undefined** (vertical line).') : R(`Slope = **${R4(-a / b)}**`, `Rewrite as y = mx + b; the coefficient of x is the slope: ${slopeForm(a, b, cc)}.`);
+    if (/x[- ]?intercept/.test(r)) return Math.abs(a) < 1e-12 ? R('There is no x-intercept (the line is horizontal).') : R(`x-intercept = **${R4(cc / a)}** → the point (${R4(cc / a)}, 0)`, `Set y = 0 and solve for x.`);
+    if (/y[- ]?intercept/.test(r) && !/x[- ]?intercept/.test(r)) return Math.abs(b) < 1e-12 ? R('There is no y-intercept (the line is vertical).') : R(`y-intercept = **${R4(cc / b)}** → the point (0, ${R4(cc / b)})`, `Set x = 0 and solve for y.`);
+    if (/intercepts/.test(r)) return R(`x-intercept: **${Math.abs(a) < 1e-12 ? 'none' : '(' + R4(cc / a) + ', 0)'}**; y-intercept: **${Math.abs(b) < 1e-12 ? 'none' : '(0, ' + R4(cc / b) + ')'}**`, `Set y = 0 for the x-intercept and x = 0 for the y-intercept.`);
+    if (/slope[- ]intercept|standard form/.test(r)) return R(/standard/.test(r) ? `**${R4(a)}x + ${R4(b)}y = ${R4(cc)}**` : `**${slopeForm(a, b, cc)}**`, `Solve for y so the equation looks like y = mx + b.`);
+    if (/graph|table of values/.test(r) && Math.abs(b) > 1e-12) {
+      const rows = [-2, -1, 0, 1, 2].map(x => `x = ${x}: y = ${R4((cc - a * x) / b)}`).join('\n');
+      return R(`**Table of values** for ${slopeForm(a, b, cc)}\n${rows}`, `Plot these points on the coordinate plane and join them with a straight line. Slope ${R4(-a / b)}, y-intercept ${R4(cc / b)}.`);
+    }
+  }
+  // y when x = k
+  if ((m = r.match(/y\s*=\s*([^,;]+?)(?:[,;]|\s)+(?:what is |find |find the value of )?y?\s*(?:when|if|for|at)\s*x\s*=\s*(-?\d+(?:\.\d+)?)$/)) || (m = r.match(/(?:what is |find )y (?:when|if|for) x\s*=\s*(-?\d+(?:\.\d+)?)(?: in| for| if| given)?\s*y\s*=\s*(.+)$/))) {
+    const ex = /^y/.test(m[0]) ? m[1] : m[2], xv = +(/^y/.test(m[0]) ? m[2] : m[1]), p = polyParse(ex, 'x');
+    if (p) return R(`y = **${R4(polyEval(p, xv))}** when x = ${xv}`, `Substitute x = ${xv} into y = ${ex}.`);
+  }
+  return null;
+}
+
+/* ----- number sense: place value, counting, remainders, fractions, decimals, percents, integers, roots, scientific notation ----- */
+function numberPlus(r) {
+  let m;
+  // place value of a digit
+  if ((m = r.match(/^(?:what is )?(?:the )?(?:place value|value) of (?:the )?(?:digit )?(\d) in (\d[\d.]*)$/))) {
+    const d = m[1], s = m[2], dot = s.indexOf('.'), ip = dot < 0 ? s : s.slice(0, dot), fp = dot < 0 ? '' : s.slice(dot + 1);
+    const hits = []; for (let i = 0; i < ip.length; i++) if (ip[i] === d) { const pos = ip.length - 1 - i; hits.push({ name: PLACES[pos], val: +d * Math.pow(10, pos) }); }
+    for (let i = 0; i < fp.length; i++) if (fp[i] === d) hits.push({ name: DECP[i], val: +d * Math.pow(10, -(i + 1)) });
+    if (!hits.length) return R(`There's no ${d} in ${s}.`);
+    return R(hits.map(h => `The **${d}** is in the **${h.name}** place, so its value is **${R4(h.val)}**.`).join('\n'), `Place value = the digit × its place (ones, tens, hundreds…). In ${s} the digit ${d} sits in the ${hits[0].name} place.`);
+  }
+  if ((m = r.match(/^(?:what is |write |show )?(?:the )?(\d[\d.]*) (?:in |as |using )?expanded (?:form|notation)$/)) || (m = r.match(/^(?:write|show|express) (\d[\d.]*) in expanded (?:form|notation)$/)) || (m = r.match(/^(?:what is )?(?:the )?expanded (?:form|notation) of (\d[\d.]*)$/))) {
+    const s = m[1], dot = s.indexOf('.'), ip = dot < 0 ? s : s.slice(0, dot), fp = dot < 0 ? '' : s.slice(dot + 1), parts = [];
+    for (let i = 0; i < ip.length; i++) if (ip[i] !== '0') parts.push(R4(+ip[i] * Math.pow(10, ip.length - 1 - i)));
+    for (let i = 0; i < fp.length; i++) if (fp[i] !== '0') parts.push(R4(+fp[i] * Math.pow(10, -(i + 1))));
+    return R(`${s} = **${parts.join(' + ')}**`, `Break the number into the value of each digit: each digit × its place value.`);
+  }
+  if ((m = r.match(/^(?:write|say|spell|express|convert) (\d+) (?:in|as|into) words$/)) && +m[1] < 1e15) return R(`**${numWords(+m[1])}**`);
+  if ((m = r.match(/^how do you (?:write|say|spell) (\d+)(?: in words)?$/)) && +m[1] < 1e15) return R(`**${numWords(+m[1])}**`);
+  // skip counting
+  if ((m = r.match(/^(?:count|skip count|counting)(?: (backwards?|back|down))?(?: by)? (\d+)(?:'?s)?(?: (backwards?|back|down))?(?: (?:from|starting (?:at|from)) (\d+))?(?: (?:to|until|up to|down to) (\d+))?$/))) {
+    const back = !!(m[1] || m[3]), step = +m[2]; if (!step) return null; let s = m[4] !== undefined ? +m[4] : back ? 50 : 0, end = m[5] !== undefined ? +m[5] : back ? 0 : s + step * 11; const out = [];
+    for (let v = s, k = 0; (back ? v >= end : v <= end) && k < 30; v += back ? -step : step, k++) out.push(v);
+    return R(`**${out.join(', ')}**`, `${back ? 'Subtract' : 'Add'} ${step} each time.`);
+  }
+  if ((m = r.match(/^(?:count|skip count|counting)(?: (backwards?|back|down|up|forward))? from (\d+)(?: (?:to|until|down to|up to) (\d+))? by (\d+)(?:'?s)?$/))) {
+    const back = /back|down/.test(m[1] || '') || (m[3] !== undefined && +m[3] < +m[2]), step = +m[4]; if (!step) return null; const s = +m[2], end = m[3] !== undefined ? +m[3] : back ? Math.max(0, s - step * 11) : s + step * 11, out = [];
+    for (let v = s, k = 0; (back ? v >= end : v <= end) && k < 30; v += back ? -step : step, k++) out.push(v);
+    return R(`**${out.join(', ')}**`, `${back ? 'Subtract' : 'Add'} ${step} each time.`);
+  }
+  // remainders / long division
+  if ((m = r.match(/^(?:what is )?(\d+)\s*(?:÷|\/|divided by)\s*(\d+)\s*(?:with (?:a )?remainder|remainder|with r|r)$/)) || (m = r.match(/^(?:what is )?(?:the )?remainder (?:of|when) (\d+)\s*(?:÷|\/|divided by|is divided by)\s*(\d+)$/)) || (m = r.match(/^(?:what is )?(\d+) mod (\d+)$/)) || (m = r.match(/^(?:divide )(\d+) by (\d+) with (?:a )?remainder$/))) {
+    const a = +m[1], b = +m[2]; if (!b) return R("You can't divide by zero.");
+    const q = Math.floor(a / b), rem = a - q * b;
+    return R(`${a} ÷ ${b} = **${q} remainder ${rem}**`, `${b} × ${q} = ${b * q}, and ${a} − ${b * q} = ${rem} is left over. Check: ${b} × ${q} + ${rem} = ${a}.`);
+  }
+  if ((m = r.match(/^(?:show |do )?(?:the )?long division (?:of )?(\d+)(?: (?:by|÷|\/|divided by) |\s*÷\s*)(\d+)$/)) || (m = r.match(/^(?:show )?(\d+)\s*(?:÷|\/|divided by)\s*(\d+) (?:step by step|using long division|with steps)$/))) {
+    const a = +m[1], b = +m[2]; if (!b) return R("You can't divide by zero.");
+    const ds = String(a).split(''); let rem = 0, q = '', steps = [];
+    for (const d of ds) { const cur = rem * 10 + +d, qd = Math.floor(cur / b); rem = cur - qd * b; q += qd; steps.push(`bring down ${d} → ${cur} ÷ ${b} = ${qd}, remainder ${rem}`); }
+    const quo = String(+q);
+    return R(`${a} ÷ ${b} = **${quo}${rem ? ' remainder ' + rem : ''}**`, `Long division:\n` + steps.join('\n'));
+  }
+  // improper <-> mixed
+  if ((m = r.match(/^(?:convert |change |write |turn |express )?(\d+)\/(\d+) (?:to|as|into|in) (?:a )?mixed (?:number|fraction)$/))) {
+    const n = +m[1], d = +m[2]; if (!d) return null; const w = Math.floor(n / d), rem = n - w * d;
+    return R(rem ? `${n}/${d} = **${w} ${frac(rem, d)}**` : `${n}/${d} = **${w}**`, `${d} goes into ${n} ${w} time${w === 1 ? '' : 's'} with ${rem} left over, so ${w} and ${rem}/${d}.`);
+  }
+  if ((m = r.match(/^(?:convert |change |write |turn |express )?(\d+) (\d+)\/(\d+) (?:to|as|into|in) (?:an? )?(?:improper fraction|fraction)$/))) {
+    const w = +m[1], n = +m[2], d = +m[3];
+    return R(`${w} ${n}/${d} = **${w * d + n}/${d}**`, `Multiply the whole number by the bottom and add the top: ${w} × ${d} + ${n} = ${w * d + n}, keep the denominator ${d}.`);
+  }
+  // equivalent fractions
+  if ((m = r.match(/^(?:find |what is |write )?(?:an? )?(?:equivalent fraction (?:of|to|for) )(\d+)\/(\d+)$/)))
+    return R(`${m[1]}/${m[2]} = **${2 * m[1]}/${2 * m[2]}** = **${3 * m[1]}/${3 * m[2]}** = **${4 * m[1]}/${4 * m[2]}**`, `Multiply the top and bottom by the same number and the value doesn't change.`);
+  // compare numbers / fractions / decimals
+  if ((m = r.match(/^(?:compare|which is (?:bigger|greater|larger|more)(?: than)?|which is (?:smaller|less|lesser)(?: than)?|which is (?:bigger|greater|larger|smaller|less)) (?:the )?(?:numbers? |fractions? |decimals? )?(-?\d+(?:\.\d+)?(?:\/\d+)?)(?:,? (?:and|or|vs\.?|to|with)) (-?\d+(?:\.\d+)?(?:\/\d+)?)$/))) {
+    const v = s => s.includes('/') ? s.split('/').reduce((x, y) => x / y) : +s; const a = v(m[1]), b = v(m[2]);
+    const sym = Math.abs(a - b) < 1e-12 ? '=' : a > b ? '>' : '<';
+    if (/^compare/.test(r)) return R(`**${m[1]} ${sym} ${m[2]}**`, `As decimals: ${m[1]} = ${R4(a)} and ${m[2]} = ${R4(b)}. ${sym === '=' ? 'They are equal.' : (a > b ? m[1] : m[2]) + ' is larger.'}`);
+  }
+  // conversions among fractions / decimals / percents
+  if ((m = r.match(/^(?:convert|change|write|express|turn|what is|what's) (-?\d+(?:\.\d+)?)(?: (?:as|to|into|in) (?:a |an )?)?(?:\s*(?:as|to|into|in)\s*)?(?:a |an )?(percent(?:age)?|%)$/)) && !/%/.test(m[1]))
+    return R(`${m[1]} = **${R4(+m[1] * 100)}%**`, `Multiply by 100 (move the decimal point two places right).`);
+  if ((m = r.match(/^(?:convert|change|write|express|turn|what is|what's) (\d+)\/(\d+) (?:as|to|into|in) (?:a )?(percent(?:age)?|%)$/)) && +m[2])
+    return R(`${m[1]}/${m[2]} = **${R4(m[1] / m[2] * 100)}%**`, `Divide ${m[1]} ÷ ${m[2]} = ${R4(m[1] / m[2])}, then × 100.`);
+  if ((m = r.match(/^(?:convert|change|write|express|turn|what is|what's) (-?\d+(?:\.\d+)?)%(?: (?:as|to|into|in) (?:a |an )?)?(decimal|fraction)$/))) {
+    const v = +m[1] / 100;
+    if (m[2] === 'decimal') return R(`${m[1]}% = **${R4(v)}**`, `Divide by 100 (move the decimal point two places left).`);
+    const f = toFrac(v); return R(`${m[1]}% = **${f ? frac(f[0], f[1]) : R4(v)}**`, `${m[1]}% means ${m[1]} out of 100 = ${m[1]}/100, then simplify.`);
+  }
+  // absolute value & opposites
+  if ((m = r.match(/^(?:what is |find |calculate )?(?:the )?absolute value of (-?\d+(?:\.\d+)?)$/)) || (m = r.match(/^\|\s*(-?\d+(?:\.\d+)?)\s*\|$/)))
+    return R(`|${m[1]}| = **${R4(Math.abs(+m[1]))}**`, `Absolute value is the distance from 0 on the number line, so it's never negative.`);
+  if ((m = r.match(/^(?:what is |find )?(?:the )?(?:opposite|additive inverse) of (-?\d+(?:\.\d+)?)$/))) return R(`**${R4(-m[1])}**`, `The opposite is the same distance from 0 on the other side.`);
+  if ((m = r.match(/^(?:what is |find )?(?:the )?(?:reciprocal|multiplicative inverse) of (\d+(?:\.\d+)?|\d+\/\d+)$/))) { const f = m[1].includes('/') ? m[1].split('/').map(Number) : (toFrac(+m[1]) || [+m[1], 1]); return f[0] ? R(`**${frac(f[1], f[0])}**`, `Flip the fraction: the reciprocal of ${f[0]}/${f[1]} is ${f[1]}/${f[0]}.`) : R('0 has no reciprocal.'); }
+  // ordering
+  if (/\b(?:order|sort|arrange|put)\b/.test(r) && (m = r.match(/(?:least|smallest|lowest|ascending|small) to (?:greatest|largest|biggest|highest|descending|big)|ascending|increasing|(?:greatest|largest|biggest|highest) to (?:least|smallest|lowest)|descending|decreasing/)) ) {
+    const toks = (r.replace(/from (?:least|smallest|lowest|greatest|largest|biggest|highest).*$/, '').match(/-?\d+(?:\.\d+)?(?:\/\d+)?/g) || []); const ns = toks.map(t => t.includes('/') ? t.split('/').reduce((x, y) => x / y) : +t); if (ns.length >= 2) {
+      const desc = /(?:greatest|largest|biggest|highest|descending|decreasing)(?: to (?:least|smallest|lowest))?/.test(m[0]) && !/^(?:least|smallest|lowest|ascending|small)/.test(m[0]);
+      const idx = ns.map((v, i) => i).sort((a, b) => desc ? ns[b] - ns[a] : ns[a] - ns[b]), s = idx.map(i => toks[i]);
+      return R(`**${s.join(', ')}**`, `Numbers further left on the number line are smaller — negatives are smaller than 0 and the bigger the negative number's size, the smaller it is.`);
+    }
+  }
+  // rational / irrational
+  if ((m = r.match(/^(?:is|are) (.+?) (?:a |an )?(rational|irrational)(?: number)?(?: or (?:an? )?(?:rational|irrational)(?: number)?)?$/))) {
+    const t = m[1].replace(/^(?:the number )/, ''); let res = null, why = '';
+    let q;
+    if (/^(?:pi|π)$/.test(t)) { res = false; why = 'π is non-terminating and non-repeating, so it is irrational.'; }
+    else if (/^e$/.test(t)) { res = false; why = 'e ≈ 2.71828… never ends or repeats, so it is irrational.'; }
+    else if ((q = t.match(/^(?:sqrt|√|square root of)\s*\(?\s*(\d+(?:\.\d+)?)\s*\)?$/))) { const v = +q[1], s = Math.sqrt(v); res = Math.abs(s - Math.round(s)) < 1e-9 || !!(toFrac(s, 50) && toFrac(s, 50)[1] <= 50 && Math.abs(s * s - v) < 1e-9 && false); why = res ? `√${v} = ${Math.round(s)}, a whole number, so it's rational.` : `${v} isn't a perfect square, so √${v} never ends or repeats — irrational.`; }
+    else if ((q = t.match(/^(?:cbrt|cube root of|∛)\s*\(?\s*(\d+)\s*\)?$/))) { const s = Math.cbrt(+q[1]); res = Math.abs(s - Math.round(s)) < 1e-9; why = res ? `The cube root is the whole number ${Math.round(s)}.` : `${q[1]} isn't a perfect cube, so its cube root is irrational.`; }
+    else if (/^-?\d+\/-?\d+$/.test(t)) { res = true; why = 'A fraction of two integers is rational (as long as the bottom isn\'t 0).'; }
+    else if (/^-?\d+(?:\.\d+)?(?: ?(?:repeating|recurring))?$/.test(t)) { res = true; why = /^-?\d+$/.test(t) ? 'Every integer can be written as a fraction n/1, so it is rational.' : 'A decimal that ends or repeats can be written as a fraction, so it is rational.'; }
+    if (res !== null) { const ans = m[2] === 'rational' ? res : !res; const isRat = res; return R(`**${t}** is **${isRat ? 'rational' : 'irrational'}**.` + (m[0].includes(' or ') || ans ? '' : ` So the answer to your question is **no**.`), why); }
+  }
+  // roots
+  if ((m = r.match(/^(?:what is |find |calculate )?(?:the )?(?:cube root of|cbrt|∛)\s*\(?\s*(-?\d+(?:\.\d+)?)\s*\)?$/))) { const v = Math.cbrt(+m[1]); return R(`∛${m[1]} = **${R4(v)}**`, `${R4(v)} × ${R4(v)} × ${R4(v)} = ${m[1]}.`); }
+  if ((m = r.match(/^(?:what is |find |calculate )?(?:the )?(\d+)(?:st|nd|rd|th) root of (\d+(?:\.\d+)?)$/))) { const v = Math.pow(+m[2], 1 / +m[1]); return R(`The ${ord(+m[1])} root of ${m[2]} = **${R4(v)}**`, `${R4(v)} multiplied by itself ${m[1]} times gives ${m[2]}.`); }
+  if ((m = r.match(/^(?:simplify|reduce|write|simplify the)\s+(?:the )?(?:sqrt|√|square root of)\s*\(?\s*(\d+)\s*\)?$/))) {
+    const n = +m[1]; let out = 1, inn = n; for (let f = 2; f * f <= inn; f++) while (inn % (f * f) === 0) { out *= f; inn /= f * f; }
+    return R(inn === 1 ? `√${n} = **${out}**` : out === 1 ? `√${n} can't be simplified — it's already **√${n}** ≈ ${R4(Math.sqrt(n))}.` : `√${n} = **${out}√${inn}** ≈ ${R4(Math.sqrt(n))}`, `Pull out the biggest perfect square factor: ${n} = ${out * out} × ${inn}, and √${out * out} = ${out}.`);
+  }
+  // scientific notation
+  if ((m = r.match(/^(?:write|convert|express|put|change|what is) (-?\d+(?:\.\d+)?) (?:in|to|into|as|using) scientific notation$/)) || (m = r.match(/^scientific notation (?:of|for) (-?\d+(?:\.\d+)?)$/))) {
+    const v = +m[1]; if (!v) return R('0 = **0 × 10⁰**'); const e = Math.floor(Math.log10(Math.abs(v))), c = v / Math.pow(10, e);
+    const cs = R4(Math.round(c * 1e9) / 1e9), sup = String(e).replace(/-/g, '⁻').replace(/\d/g, d => '⁰¹²³⁴⁵⁶⁷⁸⁹'[d]);
+    return R(`${m[1]} = **${cs} × 10${sup}**`, `Move the decimal point so there is one non-zero digit in front of it (${cs}), and count the moves: ${Math.abs(e)} place${Math.abs(e) === 1 ? '' : 's'} ${e >= 0 ? 'to the left, so the exponent is positive' : 'to the right, so the exponent is negative'} (${e}).`);
+  }
+  if ((m = r.match(/^(?:write|convert|express|change|what is) (-?\d+(?:\.\d+)?) ?(?:x|×|\*) ?10\^\(?(-?\d+)\)? (?:in|to|into|as) (?:standard|decimal|normal|ordinary) (?:form|notation|number)$/)) || (m = r.match(/^(?:standard|decimal) (?:form|notation) of (-?\d+(?:\.\d+)?) ?(?:x|×|\*) ?10\^\(?(-?\d+)\)?$/))) {
+    const v = +m[1] * Math.pow(10, +m[2]); return R(`${m[1]} × 10^${m[2]} = **${fmtNum(+v.toPrecision(12))}**`, `Move the decimal point ${Math.abs(+m[2])} place${Math.abs(+m[2]) === 1 ? '' : 's'} to the ${+m[2] >= 0 ? 'right' : 'left'}.`);
+  }
+  // exponent laws
+  if ((m = r.match(/^(?:simplify |what is )?(\d+|[a-z])\^\(?(-?\d+)\)?\s*(?:\*|×|x|·)\s*\1\^\(?(-?\d+)\)?$/)) && !/^\d+$/.test(m[1]))
+    return R(`${m[1]}^${+m[2] + +m[3]}`, `Same base, multiply → add the exponents: ${m[1]}^${m[2]} × ${m[1]}^${m[3]} = ${m[1]}^(${m[2]}+${m[3]}) = ${m[1]}^${+m[2] + +m[3]}.`);
+  if ((m = r.match(/^(?:simplify |what is )?(\d+|[a-z])\^\(?(-?\d+)\)?\s*(?:\/|÷)\s*\1\^\(?(-?\d+)\)?$/)) && !/^\d+$/.test(m[1]))
+    return R(`${m[1]}^${m[2] - m[3]}`, `Same base, divide → subtract the exponents: ${m[1]}^${m[2]} ÷ ${m[1]}^${m[3]} = ${m[1]}^(${m[2]}−${m[3]}).`);
+  if ((m = r.match(/^(?:simplify |what is )?\(\s*(\d+|[a-z])\^\(?(-?\d+)\)?\s*\)\^\(?(-?\d+)\)?$/)) && !/^\d+$/.test(m[1]))
+    return R(`${m[1]}^${m[2] * m[3]}`, `Power of a power → multiply the exponents: (${m[1]}^${m[2]})^${m[3]} = ${m[1]}^${m[2] * m[3]}.`);
+  // opposite operations words
+  if ((m = r.match(/^(?:what is )?(?:multiply|times) (-?\d+(?:\.\d+)?) (?:by|and|with|times) (-?\d+(?:\.\d+)?)$/))) return R(`${m[1]} × ${m[2]} = **${R4(m[1] * m[2])}**`);
+  if ((m = r.match(/^(?:what is )?(?:add|sum of|the sum of) (-?\d+(?:\.\d+)?) (?:and|plus|\+) (-?\d+(?:\.\d+)?)$/))) return R(`${m[1]} + ${m[2]} = **${R4(+m[1] + +m[2])}**`);
+  if ((m = r.match(/^(?:what is )?subtract (-?\d+(?:\.\d+)?) from (-?\d+(?:\.\d+)?)$/))) return R(`${m[2]} − ${m[1]} = **${R4(m[2] - m[1])}**`);
+  if ((m = r.match(/^(?:what is )?(?:the )?(?:product of) (-?\d+(?:\.\d+)?) and (-?\d+(?:\.\d+)?)$/))) return R(`${m[1]} × ${m[2]} = **${R4(m[1] * m[2])}**`);
+  if ((m = r.match(/^(?:what is )?(?:the )?(?:difference (?:of|between)) (-?\d+(?:\.\d+)?) and (-?\d+(?:\.\d+)?)$/))) return R(`**${R4(Math.abs(m[1] - m[2]))}** (${R4(Math.max(+m[1], +m[2]))} − ${R4(Math.min(+m[1], +m[2]))})`);
+  return null;
+}
+
+/* ----- ratios, rates, proportions, sequences ----- */
+function ratioSeqPlus(r) {
+  let m;
+  if ((m = r.match(/^(?:simplify|reduce)(?: the)?(?: ratio)? (\d+)\s*(?::|to)\s*(\d+)$/)) || (m = r.match(/^(?:ratio|simplify ratio|reduce ratio) (\d+)\s*(?::|to)\s*(\d+)(?: simplify| simplified| in simplest form)?$/)) || (m = r.match(/^(?:what is )?(?:the )?ratio of (\d+) to (\d+)(?: in simplest form)?$/))) {
+    const a = +m[1], b = +m[2], g = gcd(a, b); return R(`${a}:${b} = **${a / g}:${b / g}**`, `Divide both parts by their greatest common factor, ${g}.`);
+  }
+  if ((m = r.match(/^(?:divide|split|share) (\d+(?:\.\d+)?) (?:\w+ )?(?:in|into|in the ratio|into the ratio|in a ratio of|using the ratio) (?:the )?(?:ratio )?(?:of )?(\d+(?::\d+)+)$/))) {
+    const parts = m[2].split(':').map(Number), tot = parts.reduce((a, b) => a + b, 0), sh = parts.map(p => R4(+m[1] * p / tot));
+    return R(`Shares: **${sh.join(', ')}**`, `Add the parts: ${parts.join(' + ')} = ${tot}. One part = ${R4(+m[1])} ÷ ${tot} = ${R4(m[1] / tot)}. Multiply by each ratio number.`);
+  }
+  if ((m = r.match(/^(?:are |is )?(?:the )?(?:ratios? )?(\d+)\s*:\s*(\d+) (?:and|&) (\d+)\s*:\s*(\d+) (?:equivalent|proportional|equal|the same)(?: ratios?)?$/))) {
+    const ok = +m[1] * +m[4] === +m[2] * +m[3]; return R(ok ? `**Yes**, ${m[1]}:${m[2]} and ${m[3]}:${m[4]} are equivalent.` : `**No**, they are not equivalent.`, `Cross-multiply: ${m[1]} × ${m[4]} = ${m[1] * m[4]} and ${m[2]} × ${m[3]} = ${m[2] * m[3]}. ${ok ? 'They match.' : "They don't match."}`);
+  }
+  if (/\bscale\b/.test(r) && (m = r.match(/1\s*(?:cm|in|inch|mm|m)?\s*=\s*(\d+(?:\.\d+)?)\s*(?:km|m|miles?|mi|cm|ft|feet|meters?)?\D+?(\d+(?:\.\d+)?)\s*(?:cm|in|inch|inches|mm)/))) {
+    return R(`**${R4(m[1] * m[2])}**`, `Each 1 unit on the map is ${m[1]} real units, so ${m[2]} × ${m[1]} = ${R4(m[1] * m[2])}.`);
+  }
+  // rates: speed, unit rate
+  if ((m = r.match(/(\d+(?:\.\d+)?)\s*(miles?|km|kilometers?|meters?|m|feet|ft|pages?|words?|laps?|items?|apples?|cookies?|gallons?|liters?|dollars?|\$)?\s*(?:in|per|for|on|every)\s+(\d+(?:\.\d+)?)\s*(hours?|hrs?|minutes?|mins?|seconds?|secs?|days?|weeks?|gallons?|liters?|pounds?|lbs?|items?|apples?|packs?)/)) && /\b(speed|rate|per|each|average|unit|mpg|how fast|miles per|km per|a minute|an hour)\b/.test(r) && !/how (?:far|long)/.test(r)) {
+    const a = +m[1], b = +m[3]; if (!b) return null; const v = a / b, u1base = (m[2] || '').replace(/s$/, '') || 'unit', u1 = Math.abs(v - 1) < 1e-9 || u1base === '$' ? u1base : (/s$/.test(u1base) || u1base === 'm' || u1base === 'km' || u1base === 'ft' ? u1base : u1base + 's'), u2 = m[4].replace(/s$/, '').replace(/^hr$/, 'hour').replace(/^min$/, 'minute').replace(/^sec$/, 'second');
+    return R(`Unit rate = **${R4(v)} ${u1} per ${u2}**`, `Divide to find the amount for 1: ${R4(a)} ÷ ${R4(b)} = ${R4(v)}.`);
+  }
+  if ((m = r.match(/(\d+(?:\.\d+)?)\s*(?:mph|miles per hour|km\/h|kph|km per hour|m\/s)\D+(\d+(?:\.\d+)?)\s*(hours?|hrs?|minutes?|mins?)/)) && /how far|distance/.test(r)) {
+    let t = +m[2]; if (/min/.test(m[3])) t /= 60; const d = +m[1] * t; return R(`Distance = **${R4(d)}**`, `distance = speed × time = ${m[1]} × ${R4(t)} = ${R4(d)}.`);
+  }
+  if ((m = r.match(/(\d+(?:\.\d+)?)\s*(?:miles?|km|kilometers?)\D+(\d+(?:\.\d+)?)\s*(?:mph|miles per hour|km\/h|kph|km per hour)/)) && /how (?:long|many hours|much time)/.test(r)) return R(`Time = **${R4(m[1] / m[2])} hours**`, `time = distance ÷ speed = ${m[1]} ÷ ${m[2]} = ${R4(m[1] / m[2])}.`);
+  if ((m = r.match(/^(?:what is |find |calculate )?(?:the )?(?:distance|speed|time)\b.*?(?:if|when|given)\b/)) ) { /* handled above */ }
+  // sequences
+  const seqNums = s => { const t = s.replace(/(?:first|th|st|nd|rd)\b/g, ' ').replace(/\b\d+(?:th|st|nd|rd) term\b/g, ' '); return mnums(t.replace(/^.*?(?:of|in|after|sequence|series|pattern|:)\s+(?=-?\d)/, '')); };
+  if ((m = r.match(/^(?:what is |find |calculate )?(?:the )?(\d+)(?:st|nd|rd|th) term (?:of|in|for) (?:the )?(?:sequence |pattern )?(.+)$/))) {
+    const a = mnums(m[2]); const k = +m[1]; const s = seqInfo(a); if (s && s.nth) return R(`The ${ord(k)} term is **${R4(s.nth(k))}**`, `This is ${s.kind}: ${s.rule}. Plug in n = ${k}.`);
+  }
+  if ((m = r.match(/^(?:what is |find |write |give me )?(?:the )?(?:nth term|general term|rule|formula|pattern rule|explicit formula) (?:of|for|in) (?:the )?(?:sequence |pattern )?(.+)$/)) || (m = r.match(/^(?:find )?(?:the )?(?:nth term|rule) (?:of )?(.+)$/))) {
+    const a = mnums(m[1]); const s = seqInfo(a); if (s && s.nth) return R(`**${s.formula}**`, `This is ${s.kind}: ${s.rule}.`);
+  }
+  if ((m = r.match(/^(?:what is |what comes |what number comes |find |what's )?(?:the )?next(?: number| term| one)?(?: in| after| of| comes after)?\s*(?:the )?(?:sequence |pattern |series )?:?\s*(-?\d[\d.,\s-]*)$/)) || (m = r.match(/^what comes next(?: in)? (?:the )?(?:sequence |pattern )?:?\s*(-?\d[\d.,\s-]*)$/)) || (m = r.match(/^(?:continue|extend) (?:the )?(?:sequence |pattern )?:?\s*(-?\d[\d.,\s-]*)$/))) {
+    const a = mnums(m[1]); if (a.length >= 3) { const s = seqInfo(a); if (s && s.next !== undefined) return R(`Next is **${R4(s.next)}**`, `This is ${s.kind}: ${s.rule}.` + (s.formula ? ` Formula: ${s.formula}.` : '')); }
+  }
+  if ((m = r.match(/^(?:what is |find |calculate )?(?:the )?sum of (?:the )?first (\d+) (?:terms|numbers|integers|natural numbers|positive integers|whole numbers|odd numbers|even numbers)(?: of (.+))?$/))) {
+    const n = +m[1]; if (m[2]) { const s = seqInfo(mnums(m[2])); if (s && s.kind.startsWith('an arithmetic')) { const a1 = s.a1, d = s.d; const tot = n / 2 * (2 * a1 + (n - 1) * d); return R(`Sum = **${R4(tot)}**`, `S = n/2 × (2a + (n−1)d) = ${n}/2 × (2×${a1} + ${n - 1}×${d}) = ${R4(tot)}.`); } }
+    else if (/odd/.test(r)) return R(`Sum = **${n * n}**`, `The sum of the first n odd numbers is n² = ${n}².`);
+    else if (/even/.test(r)) return R(`Sum = **${n * (n + 1)}**`, `The sum of the first n even numbers is n(n+1).`);
+    else return R(`Sum = **${n * (n + 1) / 2}**`, `Use n(n+1)/2 = ${n}×${n + 1}/2 (Gauss's trick: pair first and last numbers).`);
+  }
+  if ((m = r.match(/^(?:what are |list |give me |show me |write )?(?:the )?first (\d+) (fibonacci|triangular|square|cube|prime|even|odd|power of 2|powers of 2|factorial)(?: numbers?)?$/))) {
+    const n = Math.min(+m[1], 30); let a = [];
+    if (m[2] === 'fibonacci') { a = [1, 1]; while (a.length < n) a.push(a[a.length - 1] + a[a.length - 2]); a = a.slice(0, n); }
+    else if (m[2] === 'triangular') for (let i = 1; i <= n; i++) a.push(i * (i + 1) / 2);
+    else if (m[2] === 'square') for (let i = 1; i <= n; i++) a.push(i * i);
+    else if (m[2] === 'cube') for (let i = 1; i <= n; i++) a.push(i ** 3);
+    else if (m[2] === 'even') for (let i = 1; i <= n; i++) a.push(2 * i);
+    else if (m[2] === 'odd') for (let i = 1; i <= n; i++) a.push(2 * i - 1);
+    else if (/power/.test(m[2])) for (let i = 0; i < n; i++) a.push(2 ** i);
+    else if (m[2] === 'factorial') for (let i = 1; i <= Math.min(n, 15); i++) a.push(Number(fB(i)));
+    else { for (let k = 2; a.length < n; k++) { let p = true; for (let d = 2; d * d <= k; d++) if (k % d === 0) { p = false; break; } if (p) a.push(k); } }
+    return R(`**${a.join(', ')}**`);
+  }
+  return null;
+}
+function seqInfo(a) {
+  if (a.length < 3) return null; const n = a.length;
+  const d = a[1] - a[0]; if (a.every((v, i) => i === 0 || Math.abs(v - a[i - 1] - d) < 1e-9)) {
+    const c = a[0] - d; const f = d === 0 ? String(R4(a[0])) : `${R4(d)}n ${c < 0 ? '−' : '+'} ${R4(Math.abs(c))}`.replace(/ \+ 0$/, '').replace(/^1n/, 'n').replace(/^-1n/, '-n');
+    return { kind: 'an arithmetic sequence (a constant difference)', rule: `add ${R4(d)} each time (common difference d = ${R4(d)}, first term ${R4(a[0])})`, next: a[n - 1] + d, nth: k => a[0] + (k - 1) * d, formula: `aₙ = ${f}`, a1: a[0], d };
+  }
+  if (a[0] !== 0 && a[1] !== 0) {
+    const q = a[1] / a[0]; if (a.every((v, i) => i === 0 || Math.abs(v - a[i - 1] * q) < 1e-9 * Math.max(1, Math.abs(v)))) return { kind: 'a geometric sequence (a constant ratio)', rule: `multiply by ${R4(q)} each time (common ratio r = ${R4(q)}, first term ${R4(a[0])})`, next: a[n - 1] * q, nth: k => a[0] * Math.pow(q, k - 1), formula: `aₙ = ${R4(a[0])} × ${R4(q)}^(n−1)` };
+  }
+  if (n >= 4) {
+    const d1 = a.slice(1).map((v, i) => v - a[i]), dd = d1[1] - d1[0];
+    if (d1.every((v, i) => i === 0 || Math.abs(v - d1[i - 1] - dd) < 1e-9)) return { kind: 'a quadratic sequence (the differences change by a constant)', rule: `the differences are ${d1.join(', ')} — they grow by ${R4(dd)} each time`, next: a[n - 1] + d1[d1.length - 1] + dd };
+  }
+  if (n >= 5 && a.slice(2).every((v, i) => Math.abs(v - a[i + 1] - a[i]) < 1e-9)) return { kind: 'a Fibonacci-style sequence', rule: 'each term is the sum of the two before it', next: a[n - 1] + a[n - 2] };
+  return null;
+}
+
+/* ----- geometry, measurement, Pythagoras, transformations ----- */
+const POLY = { triangle: 3, quadrilateral: 4, square: 4, rectangle: 4, pentagon: 5, hexagon: 6, heptagon: 7, octagon: 8, nonagon: 9, decagon: 10, dodecagon: 12 };
+const polyN = s => { const k = s.match(/(triangle|quadrilateral|square|rectangle|pentagon|hexagon|heptagon|octagon|nonagon|decagon|dodecagon)/); if (k) return POLY[k[1]]; const q = s.match(/(\d+)[- ]?(?:gon|sided)/); return q ? +q[1] : null; };
+function geomPlus(r) {
+  let m, ns;
+  if ((m = r.match(/(?:sum of )?(?:the )?interior angles?(?: sum)?(?: of| in)? (?:a |an |the )?(?:regular |convex )?(.+)$/)) && !/each|one|every/.test(r) && polyN(m[1])) {
+    const n = polyN(m[1]); if (n < 3) return null; return R(`The interior angles add up to **${(n - 2) * 180}°**`, `Sum = (n − 2) × 180° = (${n} − 2) × 180° = ${(n - 2) * 180}°. A ${n}-sided polygon splits into ${n - 2} triangles.`);
+  }
+  if ((m = r.match(/(?:each|one|every|a single|size of (?:each|one)) (interior|exterior) angle (?:of|in) (?:a |an )?(?:regular )?(.+)$/)) && polyN(m[2])) {
+    const n = polyN(m[2]); const v = m[1] === 'interior' ? (n - 2) * 180 / n : 360 / n;
+    return R(`Each ${m[1]} angle is **${R4(v)}°**`, m[1] === 'interior' ? `Interior angle = (n − 2) × 180° ÷ n = ${(n - 2) * 180}° ÷ ${n} = ${R4(v)}°.` : `The exterior angles of any polygon add to 360°, so each is 360° ÷ ${n} = ${R4(v)}°.`);
+  }
+  if ((m = r.match(/how many diagonals (?:does|in|has|do) (?:a |an )?(.+?)(?: have)?$/)) && polyN(m[1])) { const n = polyN(m[1]); return R(`**${n * (n - 3) / 2}** diagonals`, `Diagonals = n(n − 3) ÷ 2 = ${n} × ${n - 3} ÷ 2.`); }
+  if ((m = r.match(/^(?:how many degrees|what is the sum of (?:the )?angles?|how many degrees are) (?:are )?(?:in|of|inside) (?:a |an |the )?(triangle|quadrilateral|square|rectangle|circle|straight line|full turn|line)$/))) {
+    const v = { triangle: 180, quadrilateral: 360, square: 360, rectangle: 360, circle: 360, 'straight line': 180, 'full turn': 360, line: 180 }[m[1]];
+    return R(`**${v}°**`, m[1] === 'triangle' ? 'The three angles of any triangle add up to 180°.' : m[1] === 'circle' || m[1] === 'full turn' ? 'A full turn is 360°.' : 'Angles add up to this total.');
+  }
+  if ((m = r.match(/^(?:what is |find )?(?:the )?(complement|supplement)(?:ary)?(?: angle)? (?:of|to) (?:an? )?(?:angle (?:of )?)?(\d+(?:\.\d+)?)\s*(?:°|degrees?)?$/))) {
+    const t = m[1] === 'complement' ? 90 : 180, a = +m[2]; if (a > t) return R(`There is none — ${a}° is bigger than ${t}°.`); return R(`**${R4(t - a)}°**`, `${m[1] === 'complement' ? 'Complementary angles add to 90°' : 'Supplementary angles add to 180°'}: ${t} − ${a} = ${R4(t - a)}.`);
+  }
+  if ((m = r.match(/^(?:what is |find |calculate )?(?:the )?(?:area|surface area|volume|perimeter)/)) || /\b(?:area|volume|surface area|perimeter)\b/.test(r)) {
+    ns = mnums(r.replace(/\b(\d+)(?:d|-d)\b/g, ''));
+    if (/trapezoid|trapezium/.test(r) && /area/.test(r) && ns.length >= 3) return R(`Area = **${R4((ns[0] + ns[1]) / 2 * ns[2])}**`, `Area = ½ × (a + b) × h = ½ × (${ns[0]} + ${ns[1]}) × ${ns[2]}.`);
+    if (/parallelogram/.test(r) && /area/.test(r) && ns.length >= 2) return R(`Area = **${R4(ns[0] * ns[1])}**`, `Area = base × height = ${ns[0]} × ${ns[1]}.`);
+    if (/rhombus|kite/.test(r) && /area/.test(r) && ns.length >= 2) return R(`Area = **${R4(ns[0] * ns[1] / 2)}**`, `Area = ½ × d₁ × d₂ = ½ × ${ns[0]} × ${ns[1]}.`);
+    if (/triangle/.test(r) && /area/.test(r) && /sides?/.test(r) && ns.length === 3) { const [a, b, c] = ns, s = (a + b + c) / 2, q = s * (s - a) * (s - b) * (s - c); if (q <= 0) return R("Those side lengths can't make a triangle."); return R(`Area = **${R4(Math.sqrt(q))}**`, `Heron's formula: s = (a+b+c)/2 = ${R4(s)}; area = √[s(s−a)(s−b)(s−c)] = √${R4(q)}.`); }
+    if (/triangle/.test(r) && /perimeter/.test(r) && ns.length === 3) return R(`Perimeter = **${R4(ns[0] + ns[1] + ns[2])}**`, `Add all three sides.`);
+    if (/(?:rectangular prism|cuboid|box|rectangular solid)/.test(r) && ns.length >= 3) { const [l, w, h] = ns; return /surface/.test(r) ? R(`Surface area = **${R4(2 * (l * w + l * h + w * h))}**`, `SA = 2(lw + lh + wh) = 2(${l * w} + ${l * h} + ${w * h}).`) : R(`Volume = **${R4(l * w * h)}**`, `V = length × width × height = ${l} × ${w} × ${h}.`); }
+    if (/sphere/.test(r) && /surface/.test(r) && ns.length >= 1) return R(`Surface area ≈ **${R4(4 * Math.PI * ns[0] ** 2)}**`, `SA = 4πr² = 4 × π × ${ns[0]}².`);
+    if (/cone/.test(r) && /surface/.test(r) && ns.length >= 2) { const sl = Math.hypot(ns[0], ns[1]); return R(`Surface area ≈ **${R4(Math.PI * ns[0] * (ns[0] + sl))}**`, `SA = πr(r + l), where the slant height l = √(r² + h²) = ${R4(sl)}.`); }
+    if (/(?:triangular prism)/.test(r) && ns.length >= 3 && /volume/.test(r)) return R(`Volume = **${R4(ns[0] * ns[1] / 2 * ns[2])}**`, `V = (area of the triangle) × length = (½ × ${ns[0]} × ${ns[1]}) × ${ns[2]}.`);
+    if (/pyramid/.test(r) && /volume/.test(r) && ns.length >= 3) return R(`Volume = **${R4(ns[0] * ns[1] * ns[2] / 3)}**`, `V = ⅓ × base area × height = ⅓ × ${ns[0]} × ${ns[1]} × ${ns[2]}.`);
+    if (/(?:regular )?(?:pentagon|hexagon|octagon)/.test(r) && /(?:perimeter)/.test(r) && ns.length >= 1) { const n = polyN(r); return R(`Perimeter = **${R4(n * ns[0])}**`, `A regular ${n}-gon has ${n} equal sides: ${n} × ${ns[0]}.`); }
+    if (/square/.test(r) && ns.length === 1 && /perimeter|area/.test(r)) return /perimeter/.test(r) ? R(`Perimeter = **${R4(4 * ns[0])}**`, `4 × side = 4 × ${ns[0]}.`) : R(`Area = **${R4(ns[0] ** 2)}**`, `side² = ${ns[0]}².`);
+    if (/(?:sector)/.test(r) && /area/.test(r) && ns.length >= 2) return R(`Sector area ≈ **${R4(Math.PI * ns[0] ** 2 * ns[1] / 360)}**`, `Area = (θ/360) × πr² = (${ns[1]}/360) × π × ${ns[0]}².`);
+    if (/arc length/.test(r) && ns.length >= 2) return R(`Arc length ≈ **${R4(2 * Math.PI * ns[0] * ns[1] / 360)}**`, `Arc = (θ/360) × 2πr = (${ns[1]}/360) × 2π × ${ns[0]}.`);
+    if (/diameter/.test(r) && /(area|circumference)/.test(r) && ns.length === 1 && /circle/.test(r)) { const rr = ns[0] / 2; return /area/.test(r) ? R(`Area ≈ **${R4(Math.PI * rr * rr)}**`, `radius = diameter ÷ 2 = ${R4(rr)}; area = πr².`) : R(`Circumference ≈ **${R4(Math.PI * ns[0])}**`, `C = π × diameter = π × ${ns[0]}.`); }
+  }
+  if ((m = r.match(/^(?:what is |find |calculate )?(?:the )?(?:diagonal|length of the diagonal) of (?:a |the )?(rectangle|square)(?: with (?:sides?|length|width)?)?\s*(?:of )?(\d+(?:\.\d+)?)(?: (?:by|and|x|×) (\d+(?:\.\d+)?))?$/))) {
+    const a = +m[2], b = m[3] ? +m[3] : a; return R(`Diagonal = **${R4(Math.hypot(a, b))}**`, `The diagonal is the hypotenuse of a right triangle with legs ${a} and ${b}: √(${a}² + ${b}²).`);
+  }
+  return null;
+}
+function pythPlus(r) {
+  let m;
+  const asg = [...r.matchAll(/\b([abc])\s*=\s*(\d+(?:\.\d+)?)/g)].map(x => [x[1], +x[2]]);
+  if (asg.length === 2 && new Set(asg.map(x => x[0])).size === 2 && /(?:side|find|missing|solve|triangle|pythag|hypotenuse|what)/.test(r)) {
+    const have = Object.fromEntries(asg); let miss, val, why;
+    if (have.c === undefined) { miss = 'c'; val = Math.hypot(have.a, have.b); why = `c = √(a² + b²) = √(${have.a}² + ${have.b}²) = √${R4(have.a ** 2 + have.b ** 2)}.`; }
+    else { const o = have.a !== undefined ? 'a' : 'b'; miss = o === 'a' ? 'b' : 'a'; if (have.c <= have[o]) return R("The hypotenuse (c) must be the longest side."); val = Math.sqrt(have.c ** 2 - have[o] ** 2); why = `${miss} = √(c² − ${o}²) = √(${have.c}² − ${have[o]}²) = √${R4(have.c ** 2 - have[o] ** 2)}.`; }
+    return R(`**${miss} = ${R4(val)}**`, `Pythagorean theorem a² + b² = c² (c is the hypotenuse). ${why}`);
+  }
+  if (/\bhypotenuse\b/.test(r) && /\b(?:leg|side|other)\b/.test(r) && /(?:find|what|how long|missing|other)/.test(r) && !/hypotenuse (?:of|for) /.test(r.replace(/hypotenuse of (?:a |the )?(?:right )?triangle with (?:legs|sides)/, ''))) {
+    const ns = mnums(r); if (ns.length === 2) { const h = Math.max(...ns), l = Math.min(...ns); if (h === l) return null; return R(`The other leg is **${R4(Math.sqrt(h * h - l * l))}**`, `leg = √(hypotenuse² − leg²) = √(${h}² − ${l}²) = √${R4(h * h - l * l)}.`); }
+  }
+  if (/\b(ladder|pole|wire|rope|ramp|kite|tree|flagpole|wall)\b/.test(r) && /how (?:high|tall|far|long)|reach|height/.test(r)) {
+    const ns = mnums(r); if (ns.length === 2 && /\b(ladder|wire|rope|ramp|kite)\b/.test(r)) {
+      const L = Math.max(...ns), s = Math.min(...ns); if (L === s) return null; const v = Math.sqrt(L * L - s * s);
+      return R(`About **${R4(v)}** (the ladder, wall and ground form a right triangle)`, `leg = √(${L}² − ${s}²) = √${R4(L * L - s * s)} = ${R4(v)}. The ladder is the hypotenuse.`);
+    }
+  }
+  if ((m = r.match(/(?:is|are|do|does|can|would)\b.*?(\d+(?:\.\d+)?)[, ]+(?:and )?(\d+(?:\.\d+)?)[, ]+(?:and )?(\d+(?:\.\d+)?).*\b(?:right (?:angled? )?triangle|pythagorean triple|right angle)/))) {
+    const s = [+m[1], +m[2], +m[3]].sort((a, b) => a - b), ok = Math.abs(s[0] ** 2 + s[1] ** 2 - s[2] ** 2) < 1e-9;
+    return R(ok ? `**Yes** — ${s[0]}² + ${s[1]}² = ${s[2]}² (${s[0] ** 2} + ${s[1] ** 2} = ${s[2] ** 2}).` : `**No** — ${s[0]}² + ${s[1]}² = ${s[0] ** 2 + s[1] ** 2}, but ${s[2]}² = ${s[2] ** 2}.`, `A triangle is right-angled if the two shorter sides squared add up to the longest side squared.`);
+  }
+  return null;
+}
+function transformPlus(r) {
+  const P = pts(r); if (!P.length) return null; let m;
+  const out = (arr, name, why) => R(`**${arr.map(ptS).join(', ')}**`, `${name}: ${why}`);
+  if (/\b(reflect|reflection|flip|mirror)\b/.test(r)) {
+    let f, w;
+    if (/y[- ]?axis/.test(r)) { f = p => [-p[0], p[1]]; w = 'over the y-axis, (x, y) → (−x, y).'; }
+    else if (/x[- ]?axis/.test(r)) { f = p => [p[0], -p[1]]; w = 'over the x-axis, (x, y) → (x, −y).'; }
+    else if (/y\s*=\s*-\s*x/.test(r)) { f = p => [-p[1], -p[0]]; w = 'over the line y = −x, (x, y) → (−y, −x).'; }
+    else if (/y\s*=\s*x/.test(r)) { f = p => [p[1], p[0]]; w = 'over the line y = x, (x, y) → (y, x).'; }
+    else if (/origin/.test(r)) { f = p => [-p[0], -p[1]]; w = 'through the origin, (x, y) → (−x, −y).'; }
+    else if ((m = r.match(/x\s*=\s*(-?\d+(?:\.\d+)?)/))) { const k = +m[1]; f = p => [2 * k - p[0], p[1]]; w = `over the line x = ${k}, x → 2×${k} − x.`; }
+    else if ((m = r.match(/y\s*=\s*(-?\d+(?:\.\d+)?)/))) { const k = +m[1]; f = p => [p[0], 2 * k - p[1]]; w = `over the line y = ${k}, y → 2×${k} − y.`; }
+    if (f) return out(P.map(f), 'Reflection', w);
+  }
+  if (/\b(translate|translation|slide|shift|move)\b/.test(r)) {
+    let dx = 0, dy = 0, shape = P; const vm = r.match(/(?:by|using|with)\s*(?:the )?(?:vector )?(?:<|\()\s*(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)\s*(?:>|\))/);
+    if (vm) { dx = +vm[1]; dy = +vm[2]; shape = P.slice(0, -1); if (!shape.length) return null; }
+    else { for (const x of r.matchAll(/(\d+(?:\.\d+)?)\s*(?:units?\s*)?(right|left|up|down)/g)) { const k = +x[1]; if (x[2] === 'right') dx += k; if (x[2] === 'left') dx -= k; if (x[2] === 'up') dy += k; if (x[2] === 'down') dy -= k; } if (!dx && !dy) return null; }
+    return out(shape.map(p => [p[0] + dx, p[1] + dy]), 'Translation', `add ${R4(dx)} to every x and ${R4(dy)} to every y — (x, y) → (x ${dx < 0 ? '−' : '+'} ${R4(Math.abs(dx))}, y ${dy < 0 ? '−' : '+'} ${R4(Math.abs(dy))}). Shape and size don't change.`);
+  }
+  if (/\b(rotate|rotation|turn)\b/.test(r)) {
+    const am = r.match(/(-?\d+)\s*(?:°|degrees?)/) || r.match(/(?:by|through)\s*(-?\d+)/); if (!am) return null; let a = ((+am[1] % 360) + 360) % 360; if (/clockwise/.test(r) && !/counter|anti/.test(r)) a = (360 - a) % 360;
+    const f = { 0: p => [p[0], p[1]], 90: p => [-p[1], p[0]], 180: p => [-p[0], -p[1]], 270: p => [p[1], -p[0]] }[a]; if (!f) return R('I can rotate by multiples of 90° about the origin.');
+    const rule = { 0: '(x, y) → (x, y)', 90: '(x, y) → (−y, x)', 180: '(x, y) → (−x, −y)', 270: '(x, y) → (y, −x)' }[a];
+    return out(P.map(f), 'Rotation', `${a}° counterclockwise about the origin: ${rule}.`);
+  }
+  if (/\b(dilate|dilation|enlarge|enlargement|scale|resize)\b/.test(r)) {
+    const km = r.match(/(?:scale factor|factor|by)\s*(?:of\s*)?(-?\d+(?:\.\d+)?(?:\/\d+)?)/); if (!km) return null; const k = km[1].includes('/') ? km[1].split('/').reduce((x, y) => x / y) : +km[1];
+    return out(P.map(p => [p[0] * k, p[1] * k]), 'Dilation', `centered at the origin with scale factor ${km[1]}, multiply every coordinate by ${km[1]}: (x, y) → (${km[1]}x, ${km[1]}y). ${Math.abs(k) > 1 ? 'The shape gets bigger' : Math.abs(k) < 1 ? 'The shape gets smaller' : 'The shape stays the same size'}; angles stay the same.`);
+  }
+  return null;
+}
+
+/* ----- statistics & data ----- */
+function statsPlus(r) {
+  if (!/\b(mean|average|median|mode|range|iqr|interquartile|quartiles?|standard deviation|variance|outliers?|five[- ]number|summary|spread|sum)\b/.test(r)) return null;
+  if (/\b(what is|define|explain|meaning|means)\b.*\b(a |the )?(mean|median|mode|range|iqr|outlier|variance|standard deviation)\s*$/.test(r) && !/\d/.test(r)) return null;
+  const body = r.replace(/^.*?\b(?:of|for|in|from|:)\s+(?=-?\d)/, ''); const a = mnums(body); if (a.length < 2 || mnums(r).length !== a.length) return null;
+  const s = [...a].sort((x, y) => x - y), n = a.length, sum = a.reduce((x, y) => x + y, 0), mean = sum / n;
+  const med = arr => { const k = arr.length; return k % 2 ? arr[(k - 1) / 2] : (arr[k / 2 - 1] + arr[k / 2]) / 2; };
+  const lo = s.slice(0, Math.floor(n / 2)), hi = s.slice(Math.ceil(n / 2)), q1 = med(lo), q3 = med(hi), iqr = q3 - q1;
+  const cnt = {}; a.forEach(v => cnt[v] = (cnt[v] || 0) + 1); const mx = Math.max(...Object.values(cnt)), modes = Object.keys(cnt).filter(k => cnt[k] === mx).map(Number).sort((x, y) => x - y);
+  const modeS = mx === 1 ? 'no mode (every value appears once)' : modes.join(', ');
+  const varp = a.reduce((t, v) => t + (v - mean) ** 2, 0) / n, vars = n > 1 ? a.reduce((t, v) => t + (v - mean) ** 2, 0) / (n - 1) : 0;
+  const want = k => new RegExp(k).test(r), lines = [], why = [];
+  const all = want('mean') && want('median') && want('mode') || (want('summary') && !want('five')) || want('measures');
+  if (want('mean|average') || all) { lines.push(`Mean = **${R4(mean)}**`); why.push(`Mean = sum ÷ count = ${R4(sum)} ÷ ${n} = ${R4(mean)}.`); }
+  if (want('median') || all) { lines.push(`Median = **${R4(med(s))}**`); why.push(`Median = the middle value of the sorted list (${s.join(', ')})${n % 2 ? '' : ' — with an even count, average the two middle numbers'}.`); }
+  if (want('\\bmode') || all) { lines.push(`Mode = **${modeS}**`); why.push('Mode = the value that appears most often.'); }
+  if (want('range') && !want('interquartile')|| all) { lines.push(`Range = **${R4(s[n - 1] - s[0])}**`); why.push(`Range = largest − smallest = ${R4(s[n - 1])} − ${R4(s[0])}.`); }
+  if (want('standard deviation|variance')) { lines.push(`Variance = **${R4(varp)}**, standard deviation = **${R4(Math.sqrt(varp))}** (population); sample standard deviation = **${R4(Math.sqrt(vars))}**`); why.push('Standard deviation = square root of the average squared distance from the mean.'); }
+  if (want('iqr|interquartile|quartile|five')) { lines.push(`Q1 = **${R4(q1)}**, Q3 = **${R4(q3)}**, IQR = **${R4(iqr)}**` + (want('five') ? `; five-number summary: **${R4(s[0])}, ${R4(q1)}, ${R4(med(s))}, ${R4(q3)}, ${R4(s[n - 1])}**` : '')); why.push('Q1 and Q3 are the medians of the lower and upper halves; IQR = Q3 − Q1.'); }
+  if (want('outlier')) { const lf = q1 - 1.5 * iqr, uf = q3 + 1.5 * iqr, o = a.filter(v => v < lf || v > uf); lines.push(o.length ? `Outlier${o.length > 1 ? 's' : ''}: **${o.join(', ')}**` : 'There are **no outliers**'); why.push(`A value is an outlier if it's below Q1 − 1.5×IQR = ${R4(lf)} or above Q3 + 1.5×IQR = ${R4(uf)}.`); }
+  if (/\bsum\b/.test(r) && !lines.length) lines.push(`Sum = **${R4(sum)}**`);
+  return lines.length ? R(lines.join('\n'), why.join('\n')) : null;
+}
+
+/* ----- probability & counting ----- */
+const probS = (f, t) => `**${frac(f, t)}** ≈ ${R4(f / t)} (${R4(f / t * 100)}%)`;
+function probPlus(r) {
+  let m;
+  if ((m = r.match(/^(?:what is |calculate |find )?(\d+)\s*(?:!|factorial)$/)) || (m = r.match(/^(?:what is |calculate |find )?(?:the )?factorial of (\d+)$/))) { const n = +m[1]; if (n > 170) return R('That factorial is too big for me to write out.'); return R(`${n}! = **${n <= 40 ? big(fB(n)) : Number(fB(n)).toExponential(6)}**`, `${n}! = ${n <= 8 ? Array.from({ length: n }, (_, i) => n - i).join(' × ') || 1 : n + ' × ' + (n - 1) + ' × … × 1'}.`); }
+  if ((m = r.match(/^(?:what is |calculate |find )?(\d+) choose (\d+)$/)) || (m = r.match(/^(?:what is |calculate |find )?c\(\s*(\d+)\s*,\s*(\d+)\s*\)$/)) || (m = r.match(/^(?:what is |calculate |find )?(\d+)\s*c\s*(\d+)$/)) || (m = r.match(/^(?:how many ways (?:can you |to |are there to |can i )?(?:choose|pick|select)) (\d+)(?: items?| people| students| things| cards| books| toppings| friends| balls)? (?:from|out of) (?:a (?:group|set|list) of )?(\d+)(?:.*)?$/)) ) {
+    let k = +m[2], n = +m[1]; if (/how many ways/.test(r)) { k = +m[1]; n = +m[2]; } if (k > n) return R(`You can't choose ${k} from ${n}.`);
+    return R(`C(${n}, ${k}) = **${big(cB(n, k))}**`, `Combination (order doesn't matter): C(n,k) = n! ÷ (k!(n−k)!) = ${n}! ÷ (${k}! × ${n - k}!).`);
+  }
+  if ((m = r.match(/^(?:what is |calculate |find )?p\(\s*(\d+)\s*,\s*(\d+)\s*\)$/)) || (m = r.match(/^(?:what is |calculate |find )?(\d+)\s*p\s*(\d+)$/)) || (m = r.match(/^(?:what is |calculate |find )?(\d+) permute (\d+)$/))) {
+    const n = +m[1], k = +m[2]; if (k > n) return R(`You can't arrange ${k} from ${n}.`); return R(`P(${n}, ${k}) = **${big(pB(n, k))}**`, `Permutation (order matters): P(n,k) = n! ÷ (n−k)! = ${n}! ÷ ${n - k}!.`);
+  }
+  if ((m = r.match(/ways (?:can|to|are there to|could) .*?(?:arrange|order|line up|seat|rank|stand|put)(?: the)?\s*(\d+)\s+(?:\w+ ?){0,3}?(?:in a row|on a shelf|in order|in a line|in a queue)?$/)) && !/letters/.test(r)) { const n = +m[1]; return R(`**${big(fB(n))}** ways`, `${n} things can be arranged in ${n}! = ${n <= 8 ? Array.from({ length: n }, (_, i) => n - i).join(' × ') : n + ' × … × 1'} = ${big(fB(n))} ways.`); }
+  if ((m = r.match(/ways.*?(\d+)\s+(?:\w+\s+){0,3}(?:can |could |to )?(?:be )?(?:arranged|ordered|line up|lined up|line|seated|ranked|stand|sit|queue)/)) && !/letters/.test(r)) { const n = +m[1]; return R(`**${big(fB(n))}** ways`, `${n} things can be put in order in ${n}! = ${n <= 8 ? Array.from({ length: n }, (_, i) => n - i).join(' × ') : n + ' × … × 1'} = ${big(fB(n))} ways.`); }
+  if ((m = r.match(/arrange(?:ments)? (?:of )?(?:the )?letters (?:of|in) (?:the word )?"?([a-z]+)"?$/)) || (m = r.match(/(?:how many ways|permutations).*?(?:rearrange|arrange) (?:the )?letters (?:of|in) (?:the word )?"?([a-z]+)"?$/))) {
+    const w = m[1], cnt = {}; for (const c of w) cnt[c] = (cnt[c] || 0) + 1; let den = 1n; for (const c in cnt) den *= fB(cnt[c]); const v = fB(w.length) / den; const reps = Object.entries(cnt).filter(x => x[1] > 1).map(x => `${x[1]}! for the repeated "${x[0]}"`);
+    return R(`**${big(v)}** different arrangements of "${w.toUpperCase()}"`, `${w.length}! ÷ (repeats) = ${w.length}!${reps.length ? ' ÷ (' + reps.join(' × ') + ')' : ''}.`);
+  }
+  if ((m = r.match(/(\d+)\s+(?:\w+\s+){1,2}(?:and|,)\s*(\d+)\s+(?:\w+\s+){0,2}.*(?:outfits?|combinations?|meals?|ways|choices|options|different)/)) && /how many/.test(r)) {
+    const all = mnums(r); if (all.length >= 2 && all.length <= 5) { const v = all.reduce((x, y) => x * y, 1); return R(`**${v}** combinations`, `Fundamental counting principle: multiply the choices: ${all.join(' × ')} = ${v}.`); }
+  }
+  if (/probabilit|chance|odds|likely/.test(r)) {
+    // direct counts
+    if ((m = r.match(/(\d+)\s+(?:favorable|favourable|successful|good|desired)\s+(?:outcomes?)?.*?(\d+)\s+(?:possible|total)/)) || (m = r.match(/(\d+) out of (\d+)/))) { const f = +m[1], t = +m[2]; if (t) return R(`P = ${probS(f, t)}`, `Probability = favorable outcomes ÷ total outcomes = ${f} ÷ ${t}.`); }
+    // complement
+    if ((m = r.match(/probability.*?(\d+(?:\.\d+)?)\s*(%)?.*\b(?:not|doesn't|does not|won't|will not|fail|isn't|is not|never|no)\b/)) && /(?:if|is|of)\s+\d/.test(r) && !/die|dice|card|coin|marble|bag|ball/.test(r)) { let p = +m[1]; if (m[2] || p > 1) p /= 100; return R(`P(not) = **${R4(1 - p)}** (${R4((1 - p) * 100)}%)`, `Complement rule: P(not A) = 1 − P(A) = 1 − ${R4(p)}.`); }
+    // two events
+    if ((m = r.match(/(?:probability|chance) of (?:both )?(?:events? )?a and b.*?(\d+\/\d+|\d*\.\d+|\d+%)\D+(\d+\/\d+|\d*\.\d+|\d+%)/)) || (m = r.match(/independent.*?(\d+\/\d+|0?\.\d+|\d+%).*?(?:and|,)\s*(\d+\/\d+|0?\.\d+|\d+%)/))) {
+      const v = s => s.includes('/') ? s.split('/').reduce((x, y) => x / y) : s.includes('%') ? parseFloat(s) / 100 : +s; const p = v(m[1]) * v(m[2]); return R(`P(A and B) = **${R4(p)}** (${R4(p * 100)}%)`, `For independent events, multiply: ${m[1]} × ${m[2]}.`);
+    }
+    // coins
+    if (/\b(coin|flip|flipping|toss|tossing|heads|tails)\b/.test(r)) {
+      let n = (m = r.match(/(\d+) (?:times|flips|tosses|coins)/)) ? +m[1] : /twice|two times|two coins|two flips|2 coins/.test(r) ? 2 : /three times|thrice|three coins|three flips/.test(r) ? 3 : /four times|four coins/.test(r) ? 4 : 1;
+      const km = r.match(/(?:exactly )?(\d+) (?:heads|tails)/); const side = /tails/.test(r) && !/heads/.test(r) ? 'tails' : 'heads';
+      if (km && !/in a row/.test(r) && +km[1] <= n && /(?:in|out of|from|of) \d+ (?:flips|tosses|times|coins)/.test(r)) { const k = +km[1], v = cB(n, k); return R(`P(exactly ${k} ${side} in ${n} flips) = ${probS(Number(v), 2 ** n)}`, `Ways to get ${k} ${side} = C(${n},${k}) = ${v}; total outcomes = 2^${n} = ${2 ** n}.`); }
+      return R(`P(${n} ${side}${n > 1 ? ' in a row' : ''}) = ${probS(1, 2 ** n)}`, `Each flip is ½, and flips are independent, so multiply: (½)^${n} = 1/${2 ** n}.`);
+    }
+    // two dice
+    if (/two dice|2 dice|a pair of dice|both dice|two six-sided|two number cubes/.test(r)) {
+      let ok, label; const sm = r.match(/sum (?:of |is |equals? |to |being )?(\d+)|total (?:of )?(\d+)|adds? (?:up )?to (\d+)/); const mm = r.match(/(?:sum|total)(?: is| of)? (?:at least|greater than or equal to|≥) (\d+)/), gm = r.match(/(?:sum|total)(?: is| of)? (?:greater than|more than|over|above) (\d+)/), lm = r.match(/(?:sum|total)(?: is| of)? (?:less than|under|below) (\d+)/);
+      let f = 0; for (let i = 1; i <= 6; i++) for (let j = 1; j <= 6; j++) { const s = i + j; if (/doubles|same number|a double|matching/.test(r)) { if (i === j) f++; } else if (mm) { if (s >= +mm[1]) f++; } else if (gm) { if (s > +gm[1]) f++; } else if (lm) { if (s < +lm[1]) f++; } else if (sm) { if (s === +(sm[1] || sm[2] || sm[3])) f++; } else if (/even/.test(r) && /sum/.test(r)) { if (s % 2 === 0) f++; } else if (/odd/.test(r) && /sum/.test(r)) { if (s % 2) f++; } else return null; }
+      return R(`P = ${probS(f, 36)}`, `Two dice have 6 × 6 = 36 equally likely outcomes; ${f} of them match.`);
+    }
+    // cards
+    if (/\b(card|deck|ace|king|queen|jack|heart|spade|club|diamond|face card)s?\b/.test(r) && !/\b(die|dice)\b/.test(r)) {
+      const deck = []; for (const s of ['hearts', 'diamonds', 'clubs', 'spades']) for (const rk of ['ace', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'jack', 'queen', 'king']) deck.push({ s, rk, col: s === 'hearts' || s === 'diamonds' ? 'red' : 'black' });
+      const tail = (r.match(/(?:probability|chance|odds)(?: of| that)?(?: (?:you|i|we))?(?: (?:draw|drawing|pick|picking|get|getting|choose|choosing|pull|pulling|being dealt|is|selecting))?(?: an? | the | one )?(.*)$/) || [0, r])[1].replace(/(?:from|in|out of|of) (?:a |an |the )?(?:standard |regular |full )?(?:52[- ]card )?(?:deck|pack)(?: of cards)?.*$/, '').replace(/\b(?:cards?|from)\b/g, ' ');
+      const pred = t => { const c = [];
+        if (/\bred\b/.test(t)) c.push(d => d.col === 'red'); if (/\bblack\b/.test(t)) c.push(d => d.col === 'black');
+        const su = t.match(/\b(heart|diamond|club|spade)s?\b/); if (su) c.push(d => d.s === su[1] + 's');
+        if (/face/.test(t)) c.push(d => ['jack', 'queen', 'king'].includes(d.rk)); const rkm = t.match(/\b(ace|jack|queen|king|10|[2-9])s?\b/); if (rkm && !/face/.test(t)) c.push(d => d.rk === rkm[1]);
+        if (/number|numbered/.test(t)) c.push(d => /^\d+$/.test(d.rk)); if (/even/.test(t)) c.push(d => /^\d+$/.test(d.rk) && +d.rk % 2 === 0); if (/\bodd\b/.test(t)) c.push(d => /^\d+$/.test(d.rk) && +d.rk % 2 === 1);
+        return c.length ? d => c.every(f => f(d)) : null; };
+      const parts = tail.split(/\s+or\s+/); const ps = parts.map(pred); if (ps.every(Boolean)) { const f = deck.filter(d => ps.some(p => p(d))).length; if (f && f < 52) return R(`P = ${probS(f, 52)}`, `A standard deck has 52 cards (4 suits × 13 ranks, 26 red and 26 black, 12 face cards). ${f} of the 52 match.`); }
+    }
+    // bag / marbles
+    if (/\b(bag|jar|box|marbles?|balls?|beads?|cubes?|candies|candy|jellybeans?|socks?)\b/.test(r) && (m = [...r.matchAll(/(\d+)\s+([a-z]+?)(?:s|es)?\b(?:\s+(?:marbles?|balls?|beads?|cubes?|candies|candy|jellybeans?|socks?|ones|items?))?/g)])) {
+      const cols = {}; let tot = 0; for (const x of m) { const w = x[2]; if (/^(?:in|of|and|from|out|time|draw|pick|ball|marble|bag|jar|box)$/.test(w)) continue; cols[w] = (cols[w] || 0) + +x[1]; }
+      const names = Object.keys(cols); if (names.length >= 2) { tot = Object.values(cols).reduce((a, b) => a + b, 0);
+        const tgt = names.find(c => new RegExp('(?:probability|chance|odds)[^.]*\\b' + c.replace(/s$/, '') + '(?:s|es)?\\b').test(r)) || names.find(c => new RegExp('(?:draw|pick|get|choose|getting|drawing|picking)\\s+(?:an? |the |two |2 )?' + c.replace(/s$/, '')).test(r));
+        if (tgt) { const f = cols[tgt]; if (/(?:two|2|both)\b/.test(r) && /(?:without replacement|not replaced|no replacement|don't put|do not put|keep)/.test(r)) return R(`P = ${probS(f * (f - 1), tot * (tot - 1))}`, `First draw ${f}/${tot}; with nothing put back, second draw ${f - 1}/${tot - 1}. Multiply: ${f}/${tot} × ${f - 1}/${tot - 1}.`);
+          if (/(?:two|2|both)\b/.test(r) && /(?:with replacement|replaced|put (?:it )?back)/.test(r)) return R(`P = ${probS(f * f, tot * tot)}`, `Each draw is ${f}/${tot} and they're independent: (${f}/${tot})².`);
+          return R(`P = ${probS(f, tot)}`, `Favorable ${f} (${tgt}) ÷ total ${tot} (${Object.entries(cols).map(x => x[1] + ' ' + x[0]).join(' + ')}).`); } }
+    }
+    // single die / spinner
+    if (/\b(die|dice|roll|rolling|rolled|spinner|cube)\b/.test(r)) {
+      const sides = (m = r.match(/(\d+)[- ]sided/)) ? +m[1] : 6; const all = Array.from({ length: sides }, (_, i) => i + 1); let t = (r.match(/(?:rolling|roll|rolled|getting|get|landing on|lands on|spinning|spin)(?: an?| the)?(?: number)?\s+(.*)$/) || [0, r])[1].replace(/(?:on|with|using|from) (?:a|one|1|the) .*$/, '').replace(/\b(?:\d+[- ]sided|fair|standard|six[- ]sided)\b/g, '');
+      let f = null; const isPrime = k => k > 1 && Array.from({ length: Math.max(0, Math.floor(Math.sqrt(k)) - 1) }, (_, i) => i + 2).every(d => k % d);
+      let mm2;
+      if ((mm2 = t.match(/(?:greater than or equal to|at least|≥|\d+ or (?:more|higher|greater)) ?(\d+)?/)) && /at least|or more|or higher|or greater|greater than or equal/.test(t)) { const v = +(mm2[1] || (t.match(/(\d+)/) || [])[1]); f = all.filter(k => k >= v); }
+      else if (/(?:at most|no more than|or less|or fewer|or lower|less than or equal to)/.test(t)) { const v = +(t.match(/(\d+)/) || [])[1]; f = all.filter(k => k <= v); }
+      else if ((mm2 = t.match(/(?:greater|more|higher|bigger|larger|above|over) than (\d+)/))) f = all.filter(k => k > +mm2[1]);
+      else if ((mm2 = t.match(/(?:less|fewer|lower|smaller|below|under) than (\d+)/))) f = all.filter(k => k < +mm2[1]);
+      else if (/\beven\b/.test(t)) f = all.filter(k => k % 2 === 0); else if (/\bodd\b/.test(t)) f = all.filter(k => k % 2);
+      else if (/\bprime\b/.test(t)) f = all.filter(isPrime); else if ((mm2 = t.match(/multiple of (\d+)/))) f = all.filter(k => k % +mm2[1] === 0);
+      else if ((mm2 = t.match(/factor of (\d+)/))) f = all.filter(k => +mm2[1] % k === 0);
+      else { const ds = mnums(t).filter(k => Number.isInteger(k) && k >= 1); if (ds.length && !/sum/.test(t)) f = all.filter(k => ds.includes(k)); }
+      if (f && f.length && !(f.length === sides && !/at least|at most/.test(t))) return R(`P = ${probS(f.length, sides)}`, `A ${sides}-sided die has ${sides} equally likely outcomes. Favorable: ${f.join(', ')} (${f.length}). Probability = ${f.length}/${sides}.`);
+    }
+  }
+  if ((m = r.match(/expected (?:value|number|outcome).*?(?:die|dice|roll)/))) return R('Expected value of one fair die = **3.5**', 'Average of 1–6: (1+2+3+4+5+6)/6 = 3.5.');
+  return null;
+}
+
+/* ----- financial literacy ----- */
+function moneyPlus(r) {
+  let m;
+  const NM = '(\\d+(?:\\.\\d+)?)';
+  // compound interest with a compounding frequency
+  if (/compound/.test(r) && /(monthly|quarterly|daily|weekly|semi-?annually|semi-?annual|twice a year|every month|each month|annually|yearly)/.test(r) && (m = r.match(new RegExp(NM + '.*?' + NM + ' ?%.*?' + NM + ' ?(years?|yrs?|months?)')))) {
+    const P = +m[1], rate = +m[2] / 100; let t = +m[3]; if (/month/.test(m[4])) t /= 12;
+    const n = /monthly|every month|each month/.test(r) ? 12 : /quarterly/.test(r) ? 4 : /daily/.test(r) ? 365 : /weekly/.test(r) ? 52 : /semi|twice/.test(r) ? 2 : 1, A = P * Math.pow(1 + rate / n, n * t);
+    return R(`Final amount = **${money(A)}** (interest earned: ${money(A - P)})`, `A = P(1 + r/n)^(nt) = ${money(P)} × (1 + ${R4(rate)}/${n})^(${n} × ${R4(t)}) = ${money(A)}. Compounding ${n} time${n > 1 ? 's' : ''} a year.`);
+  }
+  if ((m = r.match(/(?:rule of 72|how long|how many years|how fast).*?(?:double|doubles|doubling).*?(\d+(?:\.\d+)?) ?%/)) || (m = r.match(/(?:double|doubling).*?(?:at|with|by|rate of) (\d+(?:\.\d+)?) ?%/)))
+    return R(`About **${R4(72 / +m[1])} years** to double`, `Rule of 72: years ≈ 72 ÷ interest rate = 72 ÷ ${m[1]}. (A quick estimate for compound growth.)`);
+  // saving goals
+  if ((m = r.match(new RegExp('(?:how (?:long|many months|many weeks)|how much time).*?(?:save|saving|reach|get to|afford|buy).*?\\$?' + NM + '.*?(?:save|saving|put away|deposit|earn).*?\\$?' + NM + ' (?:a|per|each|every) (month|week|year)'))) || (m = r.match(new RegExp('(?:save|saving) \\$?' + NM + ' (?:a|per|each|every) (month|week|year).*?(?:to )?(?:reach|get|buy|afford|save|goal)\\D*\\$?' + NM)))) {
+    let goal, per, unit; if (/^how/.test(r)) { goal = +m[1]; per = +m[2]; unit = m[3]; } else { per = +m[1]; unit = m[2]; goal = +m[3]; } if (!per) return null;
+    const k = Math.ceil(goal / per); return R(`About **${k} ${unit}${k === 1 ? '' : 's'}**`, `${money(goal)} ÷ ${money(per)} per ${unit} = ${R4(goal / per)}, rounded up to ${k}. (This ignores any interest earned.)`);
+  }
+  if ((m = r.match(new RegExp('(?:how much|what).*?(?:save|put away|set aside).*?(?:a|per|each|every) (month|week).*?(?:to )?(?:reach|get|buy|afford|have)\\D*\\$?' + NM + '.*?(?:in|within|over) ' + NM + ' (months?|weeks?|years?)')))) {
+    let n = +m[3]; if (/year/.test(m[4])) n *= /week/.test(m[1]) ? 52 : 12; return R(`**${money(m[2] / n)}** per ${m[1]}`, `${money(+m[2])} ÷ ${R4(n)} ${m[1]}s.`);
+  }
+  // wages
+  if ((m = r.match(new RegExp('\\$?' + NM + ' ?(?:an hour|per hour|/hr|/hour|hourly|each hour).*?' + NM + ' hours?(?: a| per| each| every)? ?week'))) || (m = r.match(new RegExp(NM + ' hours?(?: a| per| each| every)? week.*?\\$?' + NM + ' ?(?:an hour|per hour|/hr|/hour|hourly)')))) {
+    let wage = +m[1], hrs = +m[2]; if (/hours?(?: a| per| each| every)? week/.test(m[0]) && /^\d/.test(m[0]) && !/^\$/.test(m[0]) && /(?:hours?).*(?:hour|hr)/.test(m[0]) && m[0].indexOf('hour') < m[0].indexOf('week') && /^\s*\d+(?:\.\d+)?\s*hours?/.test(m[0])) { [wage, hrs] = [hrs, wage]; }
+    const wk = wage * hrs; return R(`**${money(wk)}** per week (about ${money(wk * 52 / 12)} per month, ${money(wk * 52)} per year)`, `${money(wage)} × ${R4(hrs)} hours = ${money(wk)} per week. Year: × 52 weeks; month: year ÷ 12. (Before taxes.)`);
+  }
+  // gross vs net / after-tax
+  if ((m = r.match(new RegExp('(?:gross|salary|paycheck|pay|income|earn|earnings).*?\\$?' + NM + '.*?' + NM + ' ?% ?(?:in |for |of )?(?:tax|taxes|withh|deduct)'))) && /net|take[- ]home|after[- ]tax|after tax|left|keep/.test(r)) {
+    const g = +m[1], t = +m[2]; return R(`Net (take-home) pay = **${money(g * (1 - t / 100))}** (taxes: ${money(g * t / 100)})`, `Net = gross − taxes = ${money(g)} − ${t}% of ${money(g)} = ${money(g * (1 - t / 100))}.`);
+  }
+  // sales tax
+  if ((m = r.match(new RegExp('(?:sales )?tax (?:on|for|of) \\$?' + NM + '(?: at| with| of)? ' + NM + ' ?%'))) || (m = r.match(new RegExp(NM + ' ?% (?:sales )?tax (?:on|for|of) \\$?' + NM)))) {
+    let a = +m[1], p = +m[2]; if (/^\d+(?:\.\d+)? ?%/.test(m[0]) || /^\s*[\d.]+\s*%/.test(m[0])) [a, p] = [p, a];
+    return R(`Tax = **${money(a * p / 100)}**, total = **${money(a * (1 + p / 100))}**`, `Tax = ${p}% of ${money(a)} = ${money(a * p / 100)}; total = price + tax.`);
+  }
+  if ((m = r.match(new RegExp('\\$?' + NM + '.*?' + NM + ' ?% (?:sales )?tax.*?' + NM + ' ?% (?:tip|gratuity)'))) || (m = r.match(new RegExp('(?:meal|bill|total|cost|price|check).*?\\$?' + NM + '.*?' + NM + ' ?% tax.*?' + NM + ' ?% tip')))) {
+    const a = +m[1], t = +m[2], tp = +m[3]; return R(`Total = **${money(a * (1 + t / 100) + a * tp / 100)}** (tax ${money(a * t / 100)}, tip ${money(a * tp / 100)})`, `Tax ${t}% of ${money(a)} and tip ${tp}% of ${money(a)} (tip on the pre-tax amount) added to ${money(a)}.`);
+  }
+  // successive discounts
+  if ((m = r.match(new RegExp(NM + ' ?% off.*?(?:then|and then|plus|another|additional|extra|and) .*?' + NM + ' ?% off.*?\\$?' + NM))) || (m = r.match(new RegExp('\\$?' + NM + '.*?' + NM + ' ?% (?:off|discount).*?(?:then|and then|another|additional|extra) .*?' + NM + ' ?%')))) {
+    let d1, d2, p; if (/^\s*\$?\d/.test(m[0]) && !/^\d+(?:\.\d+)? ?% off/.test(m[0])) { p = +m[1]; d1 = +m[2]; d2 = +m[3]; } else { d1 = +m[1]; d2 = +m[2]; p = +m[3]; }
+    const f = p * (1 - d1 / 100) * (1 - d2 / 100); return R(`Final price = **${money(f)}** (that's ${R4((1 - f / p) * 100)}% off overall, not ${d1 + d2}%)`, `After ${d1}% off: ${money(p * (1 - d1 / 100))}; then ${d2}% off that: ${money(f)}.`);
+  }
+  // original price from sale price
+  if ((m = r.match(new RegExp('(?:original|regular|full|starting|before) price.*?(?:sale|now|after|discounted|paid|costs?|is)\\D*\\$?' + NM + '.*?' + NM + ' ?% (?:off|discount)'))) || (m = r.match(new RegExp('\\$?' + NM + ' (?:after|with|following) (?:a )?' + NM + ' ?% (?:off|discount)'))) || (m = r.match(new RegExp('(?:sale|discounted) price (?:is |of |was )?\\$?' + NM + '.*?' + NM + ' ?% (?:off|discount).*?original')))) {
+    const s = +m[1], d = +m[2]; return R(`Original price = **${money(s / (1 - d / 100))}**`, `The sale price is ${100 - d}% of the original, so original = ${money(s)} ÷ ${R4(1 - d / 100)}.`);
+  }
+  // markup / profit
+  if ((m = r.match(new RegExp('(?:cost|bought|paid|buy|purchased).*?\\$?' + NM + '.*?(?:markup|mark up|marked up).*?' + NM + ' ?%')))) return R(`Selling price = **${money(m[1] * (1 + m[2] / 100))}** (profit ${money(m[1] * m[2] / 100)})`, `Markup ${m[2]}% of the cost ${money(+m[1])} = ${money(m[1] * m[2] / 100)}, added to the cost.`);
+  if ((m = r.match(new RegExp('(?:bought|buy|paid|cost|purchased).*?\\$?' + NM + '.*?(?:sold|sell|sells|selling).*?\\$?' + NM)))) {
+    const c = +m[1], s = +m[2], pr = s - c; return R(`${pr >= 0 ? 'Profit' : 'Loss'} = **${money(Math.abs(pr))}**, which is **${R4(Math.abs(pr) / c * 100)}%** of the cost`, `${money(s)} − ${money(c)} = ${money(pr)}; percent = ${money(Math.abs(pr))} ÷ ${money(c)} × 100.`);
+  }
+  // unit price comparison
+  { const ps = [...r.matchAll(new RegExp(NM + ' ?(oz|ounces?|lbs?|pounds?|g|grams?|kg|ml|l|liters?|packs?|count|ct|items?|pieces?|sheets?|rolls?|bottles?|cans?)?\\s+(?:for|costs?|at)\\s+\\$?' + NM, 'g'))];
+    if (ps.length === 2 && /cheaper|better (?:deal|buy|value)|best (?:deal|buy|value)|compare|which|unit price/.test(r)) { const u = ps.map(x => +x[3] / +x[1]), a = u[0] < u[1] ? 0 : 1; const un = (ps[0][2] || 'unit').replace(/s$/, '');
+      return R(`**Option ${a + 1}** is the better deal: ${money(Math.min(...u))} vs ${money(Math.max(...u))} per ${un}`, `Unit price = price ÷ amount: ${money(+ps[0][3])} ÷ ${ps[0][1]} = ${money(u[0])}; ${money(+ps[1][3])} ÷ ${ps[1][1]} = ${money(u[1])}.`); } }
+  // splitting a bill
+  if ((m = r.match(new RegExp('(?:split|divide|share).*?\\$?' + NM + '.*?(?:among|between|with|by|for|ways)\\s+' + NM + '(?: people| friends| ways)?'))) && /(?:bill|check|meal|cost|total|people|friends|ways|\$)/.test(r)) {
+    const tot = +m[1], k = +m[2], tip = (r.match(new RegExp(NM + ' ?% tip')) || [])[1]; if (!k) return null; const T = tot * (1 + (tip ? +tip : 0) / 100);
+    return R(`Each person pays **${money(T / k)}**` + (tip ? ` (total with tip ${money(T)})` : ''), `${money(T)} ÷ ${k} people.`);
+  }
+  // budget
+  if ((m = r.match(new RegExp('(?:budget|50/30/20|50-30-20|allocate|spending plan).*?\\$?' + NM))) && /(?:income|month|paycheck|salary|make|earn|budget|50\/30)/.test(r) && !/what is a budget|how do i make a budget$/.test(r)) {
+    const inc = +m[1]; if (inc < 20) return null; return R(`**50/30/20 budget** for ${money(inc)}:\n• **Needs (50%)** — rent, food, bills, transport: ${money(inc * .5)}\n• **Wants (30%)** — fun, eating out, subscriptions: ${money(inc * .3)}\n• **Savings & debt (20%)**: ${money(inc * .2)}`, `A budget is a plan for your money. The 50/30/20 rule is a simple starting point; adjust it to your life. Track what you actually spend.`);
+  }
+  // simple interest with unusual phrasing: "interest on a $2000 loan at 6% for 2 years"
+  if ((m = r.match(new RegExp('interest (?:on|for|of)(?: a| an| the)? \\$?' + NM + '(?: loan| deposit| savings| investment| balance)?(?: at| with| of| rate of)? ' + NM + ' ?%.*?(?:for |over |in )?' + NM + ' (years?|yrs?|months?)'))) && !/compound/.test(r)) {
+    let t = +m[3]; if (/month/.test(m[4])) t /= 12; const I = m[1] * m[2] / 100 * t; return R(`Simple interest = **${money(I)}** (total ${money(+m[1] + I)})`, `I = P × r × t = ${money(+m[1])} × ${m[2]}% × ${R4(t)} years.`);
+  }
+  return null;
+}
+
+/* ----- number bases (computing & coding) ----- */
+function basePlus(r) {
+  let m;
+  if ((m = r.match(/^(?:convert |change |what is |write )?(\d+)(?: in| to| into| as)? (binary|hex|hexadecimal|octal)$/)) || (m = r.match(/^(?:convert |change |what is |write )?(\d+) (?:from )?(?:decimal )?(?:to|in|into|as) (binary|hex|hexadecimal|octal)$/))) {
+    const b = { binary: 2, hex: 16, hexadecimal: 16, octal: 8 }[m[2]], v = parseInt(m[1], 10); if (v > 2 ** 52) return null;
+    return R(`${m[1]} in ${m[2]} = **${v.toString(b).toUpperCase()}**`, `Repeatedly divide by ${b} and read the remainders from bottom to top.`);
+  }
+  if ((m = r.match(/^(?:convert |change |what is |write )?(?:binary )?([01]+)(?: from| in)? (?:binary )?(?:to|into|in|as) (?:a )?(?:decimal|base ?10|number)$/)) || (m = r.match(/^(?:what is |convert )?binary ([01]+)(?: in decimal| to decimal)?$/))) {
+    return R(`${m[1]} (binary) = **${parseInt(m[1], 2)}**`, `Each place is a power of 2: ${m[1].split('').reverse().map((d, i) => d === '1' ? Math.pow(2, i) : null).filter(x => x !== null).reverse().join(' + ') || 0} = ${parseInt(m[1], 2)}.`);
+  }
+  if ((m = r.match(/^(?:what is |convert )?(?:hex|hexadecimal) ([0-9a-f]+)(?: in decimal| to decimal)?$/))) return R(`${m[1].toUpperCase()} (hex) = **${parseInt(m[1], 16)}**`, `Each place is a power of 16 (A=10 … F=15).`);
+  return null;
+}
+
+/* ----- dispatcher ----- */
+function mathPlus(r, raw) {
+  let x;
+  const engines = [numberPlus, ratioSeqPlus, algebraPlus, linearPlus, geomPlus, pythPlus, transformPlus, statsPlus, probPlus, moneyPlus, basePlus];
+  for (const f of engines) { try { if ((x = f(r))) return x; } catch (e) { /* a pattern failed — keep going */ } }
+  return null;
+}
+
 function reason(n, raw) {
   const r = clean(raw);
   let x;
+  if ((x = mathPlus(r, raw))) return x;
   if ((x = quadratic(raw))) return x;
   if ((x = fractions(r))) return x;
   if (!/^[\d\s+\-*/^().=x%]+$/.test(r)) {       // skip pure arithmetic — the calculator owns that
@@ -3668,7 +4407,7 @@ async function train(){
   }
   await new Promise(r=>setTimeout(r,reduce?0:200));
   trained=true;busy=false;setStatus('done');renderPanel();
-  $('sub').textContent='Xyron · NOVA 1 v1.1, trained';
+  $('sub').textContent='Xyron · NOVA 1 v1.2, trained';
 }
 
 /* ---- chat ---- */
