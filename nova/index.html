@@ -3360,6 +3360,21 @@ function statements(n, raw) {
   if ((m = n.match(/^(?:my )?(?:name is|call me) (.+)$/))) return null;
   return null;
 }
+/* ---- v1.1: summarize / shorten / simplify my last answer ---- */
+function summarize(n) {
+  const m = n.match(/^(?:can you |could you |would you |please |now )*(summari[sz]e|sum up|shorten|make (?:it|that|this) (?:shorter|simpler|easier)|tl ?dr|in short|short version|give me the short version|simplify|explain (?:it|that|this) (?:simply|simpler|more simply|in simple words)|eli5|break (?:it|that|this) down)(?: (?:that|it|this|the above|for me|please|in short|briefly))*$/);
+  if (!m) return null;
+  const last = ctx.reply;
+  if (!last || /^\s*(?:Hello|Hi|Hey)\b/.test(last) && last.length < 60) return { t: "There's nothing to summarize yet — ask me something first, then say 'summarize that'.", st: 2, keep: true };
+  let t = last.replace(/\*Source:[^\n]*\*/g, '').replace(/\*Full article:[^\n]*\*/g, '').replace(/\([^()]*\)/g, ' ').replace(/\s+/g, ' ').trim();
+  const sents = t.match(/[^.!?]+[.!?]+(?=\s|$)/g) || [t];
+  if (sents.length <= 1 && t.length < 140) return { t: "It's already short: " + t, st: 2, keep: true };
+  const simple = /simpl|eli5|break/.test(m[1]);
+  let out = sents.slice(0, simple ? 2 : 1).join(' ').trim();
+  if (out.length > 260) out = out.slice(0, 257).replace(/\s+\S*$/, '') + '…';
+  const head = simple ? 'In simple words: ' : 'In short: ';
+  return { t: head + out, st: 5, keep: true };
+}
 function think(raw, depth = 0) {
   const ws0 = expand(words(raw));
   const n = ws0.join(' ');
@@ -3377,6 +3392,7 @@ function think(raw, depth = 0) {
   }
   ctx.suggest = null;
   if (/^(?:great|good|nice|well|thanks|thank you|hi|hello|hey|bye|ok|cool|awesome) (?:job )?nova$/.test(n)) return think(n.replace(/ nova$/, '').replace(/^great job$/, 'good job').trim(), depth + 1);
+  if ((r = summarize(n))) return r;
   if ((r = opinion(n))) return r;
   if ((r = memory(n, raw))) return r;
   if ((r = followUp(n, raw))) {
