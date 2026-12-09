@@ -416,6 +416,7 @@ K(2,'vision',"what is vision|tell me about vision|what is xyron vision|what is v
 K(2,'xyron real',"is xyron real|is xyron a real company|is xyron a company|is xyron legit|how can i contact xyron|how do i contact xyron|how do i contact y8r1|where can i find y8r1|how can i contact y8r1",["Xyron is an AI organization founded by developer **Y8R1** with Claude. You can contact Y8R1 on TikTok: https://www.tiktok.com/@y8r1.am"]);
 K(2,'wikipedia ability',"are you able to connect to wikipedia|can you connect to wikipedia|can you use wikipedia|do you use wikipedia|do you have wikipedia|can you search wikipedia|are you connected to wikipedia|how do you use wikipedia|can you look things up|can you search the internet|can you use the internet|can you access the internet|can you connect to the internet|can you connect to the web|do you have internet|are you connected to the internet|can you google|can you browse the web|can you go online|are you online",["Yes — when I don't know something, I can search **Wikipedia** and show you a short summary with a link (it needs an internet connection, and you can switch it off in the Training panel or by saying 'turn off wikipedia'). Apart from that, I run entirely in your browser and can't browse the rest of the web."]);
 K(3,'wikipedia',"what is wikipedia|wikipedia|tell me about wikipedia|who made wikipedia|who owns wikipedia|who founded wikipedia","**Wikipedia** is a free online encyclopedia written by volunteers, founded in **2001** by Jimmy Wales and Larry Sanger and run by the nonprofit Wikimedia Foundation.");
+K(3,'bigfoot',"who is bigfoot|what is bigfoot|is bigfoot real|does bigfoot exist|bigfoot|sasquatch|what is sasquatch|what is the loch ness monster|is the loch ness monster real","**Bigfoot** (Sasquatch) is a legendary ape-like creature said to live in North American forests. Despite many reported sightings and footprints, there is **no scientific evidence** it exists. The **Loch Ness Monster** is a similar legend from Scotland.");
 K(2,'what do you want',"what do you want|what do you want to do|what are your goals|what is your goal|what is your purpose",["I want to be useful — answer your questions, help you think, and keep learning. What do you want to do?"]);
 K(2,'can you swim',"can you swim|can you run|can you walk|can you jump|can you dance|can you taste|can you smell|can you feel",["Nope — I'm software with no body. I live in your browser and work with words, numbers and ideas."]);
 K(2,'can you see',"can you see me|can you see my screen|can you see us|do you see me|are you watching me|are you listening to me|can you hear me|can you hear us",["I can't see or hear you — I only read the text you type. Nothing is sent anywhere except an optional Wikipedia search."]);
@@ -423,7 +424,7 @@ K(2,'can you hack',"can you hack|hack something|hack my school|hack wifi|can you
 K(2,'homework help',"can you help me with homework|can you do my homework|help with my homework|do my homework for me|help me with school|can you help me study",["I can help you *understand* it — explain a topic, check a math step, or quiz you. Tell me the subject or paste the question."]);
 K(2,'build things',"can you make me a game|can you make a website|can you make an app|can you build a game|can you build a website|can you make a roblox game|can you code a game",["I can't build full games or sites yet, but I can explain how: pick a language (Python or JavaScript), start tiny, and I can walk through the ideas. Ask 'how do I learn to code'."]);
 K(2,'is real',"is god real|does god exist|is there a god|is santa real|is the tooth fairy real|is the easter bunny real",["That's a big one and people disagree, so I'll stay neutral. Santa is a tradition and story; for God, belief varies by person and culture — ask someone you trust."]);
-K(2,'ghosts',"do ghosts exist|are ghosts real|is bigfoot real|does bigfoot exist|are vampires real|are zombies real|is the loch ness monster real",["There's no scientific evidence for ghosts or monsters like Bigfoot. Stories come from imagination, shadows and sounds. They're still fun for scary stories though."]);
+K(2,'ghosts',"do ghosts exist|are ghosts real|are vampires real|are zombies real|is the loch ness monster real",["There's no scientific evidence for ghosts or monsters like Bigfoot. Stories come from imagination, shadows and sounds. They're still fun for scary stories though."]);
 K(2,'happiness',"what is happiness|how do i be happy|how can i be happier|what makes people happy",["Happiness is feeling good about your life — usually from people you care about, doing things that matter, sleep, movement and gratitude. Small habits add up."]);
 K(2,'recommend game',"recommend a game|suggest a game|good games to play|what game should i play|what should i play|best games|game recommendations|what games are good",["Depends on your taste: **Minecraft** (build and survive), **Roblox** (millions of free games), **Fortnite** (battle royale), **Mario Kart** (racing), **Among Us** (with friends), **Terraria** (adventure). Want a recommendation by type?"]);
 K(2,'recommend movie',"recommend a movie|suggest a movie|good movies|what movie should i watch|what should i watch|best movies|what show should i watch|recommend a show|recommend an anime",["Try **Spider-Man: Into the Spider-Verse**, **The Lego Movie**, **Interstellar**, **Inception**, or **Spirited Away**. Tell me a genre and I'll narrow it down."]);
@@ -3389,6 +3390,7 @@ function think(raw, depth = 0) {
   const fn = ws.join(' ');
   if ((r = tables(fn))) return r;
   if ((r = statements(n, raw))) return r;
+  if (WCMD.test(raw) && !/^(?:can|could|do|does|are|is|will) you (?:use|search|access|connect to|go on|browse|look things up on|search on)? ?(?:the )?(?:wikipedia|wiki|internet|web|online)\s*\??$/i.test(raw.trim()) && cmdTopic(raw.trim().replace(/[?!.]+$/, ''))) return { t: fallback(ws, raw), st: 0, unk: true };
   // pronoun resolution using context ("how big is it?")
   if (ctx.topic && /\b(it|its|they|them|he|she|him|her)\b/.test(fn) && isQuery(raw, ws0) && depth < 1) {
     const sub = fn.replace(/\b(it|its|they|them|he|she|him|her)\b/, ctx.topic.toLowerCase());
@@ -3420,8 +3422,28 @@ function think(raw, depth = 0) {
 let wikiOn = store.get('nova.wiki', true);
 const wikiCache = new Map();
 const WSTOP = new Set('the and for with from that this what who whom when where which how why does did are was were has have had can could would should into about than then them they their there here your you its it is of in on at to a an be by or as do not'.split(' '));
+function cmdTopic(q) {
+  q = q.replace(/\b(?:on|in|from|using|with|via|at|through)\s+(?:wikipedia|wiki|google|the web|the internet|the net|online)\b/ig, ' ')
+    .replace(/^(?:hey |hi |please |nova,? |go |can you |could you |would you |will you |now |just )+/i, '')
+    .replace(/^(?:look ?up|search(?: up| for)?|find(?: out)?|check|google|research|get|read|wiki(?:pedia)?)\s+/i, '')
+    .replace(/^(?:some |any |more )?(?:info(?:rmation)?|facts?|stuff|things?|something|anything|details)\s+(?:about|on|for|regarding)\s+/i, '')
+    .replace(/^(?:about|on|for|up)\s+/i, '').replace(/\s+(?:wikipedia|wiki)$/i, '').replace(/^(?:wikipedia|wiki)\s+(?:for |about |on )?/i, '').replace(/\s{2,}/g, ' ').trim();
+  return /^(?:it|this|that|them|something|anything|the web|the internet|online|wikipedia|wiki|you)?$/i.test(q) ? '' : q;
+}
+const WCMD = /\b(?:look ?up|search|find|check|google|research|read|get)\b.*\b(?:wikipedia|wiki|online|the web|the internet)\b|\b(?:wikipedia|wiki)\b.*\b(?:look ?up|search|find|about|for)\b|^(?:please )?(?:look ?up|wiki|wikipedia|google)\b/i;
 function wikiTopic(raw) {
   let q = raw.trim().replace(/[?!.]+$/, '');
+  if (WCMD.test(q)) {
+    const t = cmdTopic(q); if (t) return t;
+  }
+  if (false) {
+    q = q.replace(/\b(?:on|in|from|using|with|via|at|through)\s+(?:wikipedia|wiki|google|the web|the internet|the net|online)\b/ig, ' ')
+      .replace(/^(?:hey |hi |please |nova,? |go |can you |could you |would you |will you |now |just )+/i, '')
+      .replace(/^(?:look ?up|search(?: up| for)?|find(?: out)?|check|google|research|get|read|wiki(?:pedia)?)\s+/i, '')
+      .replace(/^(?:some |any |more )?(?:info(?:rmation)?|facts?|stuff|things?|something|anything|details)\s+(?:about|on|for|regarding)\s+/i, '')
+      .replace(/^(?:about|on|for|up)\s+/i, '').replace(/\s+(?:wikipedia|wiki)$/i, '').replace(/\s{2,}/g, ' ').trim();
+    if (q) return q;
+  }
   q = q.replace(/^(?:hey |hi |hello |please |nova,? )+/i, '')
     .replace(/^(?:can you |could you |would you )?(?:please )?(?:tell me|explain|describe|define|teach me|look up|search for|search|wiki|wikipedia|google|find)\s+(?:all |everything |more )?(?:about |on |of |for )?/i, '')
     .replace(/^(?:what|who|where|when|which)(?:'s|s| is| are| was| were)?\s+(?:the |a |an )?/i, '')
@@ -3430,9 +3452,10 @@ function wikiTopic(raw) {
 }
 async function wiki(raw) {
   const ws0 = expand(words(raw));
-  if (!(isQuery(raw, ws0) || ws0.length <= 4)) return null;
+  const explicit = WCMD.test(raw);
+  if (!(explicit || isQuery(raw, ws0) || ws0.length <= 4)) return null;
   // questions about me, or about a vague 'it/this/that', are not encyclopedia topics
-  if (/\b(you|your|yours|yourself|nova|xyron)\b/i.test(raw) || /^(?:.*\b)?(?:it|this|that|them|these|those|he|she|they)\??$/i.test(raw.trim().replace(/[?!.]+$/, '')) || /^(?:are|can|could|do|does|did|will|would|is|am) (?:you|i|we)\b/i.test(raw.trim())) return null;
+  if (!explicit && (/\b(you|your|yours|yourself|nova|xyron)\b/i.test(raw) || /^(?:.*\b)?(?:it|this|that|them|these|those|he|she|they)\??$/i.test(raw.trim().replace(/[?!.]+$/, '')) || /^(?:are|can|could|do|does|did|will|would|is|am) (?:you|i|we)\b/i.test(raw.trim()))) return null;
   const q = wikiTopic(raw);
   if (q.length < 3 || q.length > 90 || !/[aeiouy]/i.test(q)) return null;
   const key = q.toLowerCase();
