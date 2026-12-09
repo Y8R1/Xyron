@@ -3406,6 +3406,9 @@ function think(raw, depth = 0) {
   const fn = ws.join(' ');
   if ((r = tables(fn))) return r;
   if ((r = statements(n, raw))) return r;
+  { const cm = parseCompare(raw); if (cm) { const sr = search(ws); const hay = sr.entry ? (String(sr.entry.label) + ' ' + (sr.entry.p || []).join(' ')).toLowerCase() : '';
+    const has = t => { const w = t.split(' ').pop().replace(/(?:es|s)$/, ''); return w.length >= 3 && hay.includes(w); };
+    if (!(sr.entry && has(cm.a) && has(cm.b))) return { t: "I don't have a ready answer comparing those.", st: 0, unk: true }; } }
   if (WCMD.test(raw) && !/^(?:can|could|do|does|are|is|will) you (?:use|search|access|connect to|go on|browse|look things up on|search on)? ?(?:the )?(?:wikipedia|wiki|internet|web|online)\s*\??$/i.test(raw.trim()) && cmdTopic(raw.trim().replace(/[?!.]+$/, ''))) return { t: fallback(ws, raw), st: 0, unk: true };
   // pronoun resolution using context ("how big is it?")
   if (ctx.topic && /\b(it|its|they|them|he|she|him|her)\b/.test(fn) && isQuery(raw, ws0) && depth < 1) {
@@ -3466,7 +3469,50 @@ function wikiTopic(raw) {
     .replace(/^(?:the |a |an )/i, '').trim();
   return q;
 }
+/* ---- v1.1: comparison questions ("is X and Y similar", "difference between X and Y", "X vs Y") ---- */
+function parseCompare(raw) {
+  let q = raw.trim().replace(/[?!.]+$/, '').toLowerCase().replace(/\s+/g, ' ');
+  q = q.replace(/^(?:hey |please |nova,? |can you |could you |tell me |so |and )+/, '');
+  const clean = x => x.replace(/^(?:is|are|was|were|the|a|an|between)\s+/, '').replace(/^(?:the|a|an)\s+/, '').replace(/\s+$/, '').trim();
+  let m, kind = 'compare';
+  if ((m = q.match(/^(?:is|are|was|were|do|does)\s+(.+?)\s+(?:and|vs\.?|versus|or|compared (?:to|with))\s+(.+?)\s+(similar|different|the same|same|alike|related|connected|comparable|equal|identical|one and the same)$/))) kind = /different/.test(m[3]) ? 'different' : 'similar';
+  else if ((m = q.match(/^how (?:is|are|do|does) (.+?) (?:and|compare to|compared to|differ from|different from|similar to|compare with) (.+?)(?: (?:similar|different|compare|differ|alike))?$/))) kind = /differ/.test(q) ? 'different' : 'compare';
+  else if ((m = q.match(/(?:what(?:'s| is| are)? )?(?:the )?(?:differences?|similarit(?:y|ies)|distinctions?) between (.+?) and (.+)$/))) kind = /similar/.test(q) ? 'similar' : 'different';
+  else if ((m = q.match(/^compare (.+?) (?:and|with|to|vs\.?|versus) (.+)$/))) kind = 'compare';
+  else if ((m = q.match(/^(?:what about )?([a-z0-9' -]{2,30}?) (?:vs\.?|versus) ([a-z0-9' -]{2,30})$/))) kind = 'compare';
+  if (!m) return null;
+  const a = clean(m[1]), b = clean(m[2]);
+  if (!a || !b || a === b || a.length > 40 || b.length > 40 || /\b(you|your|me|my)\b/.test(a + ' ' + b)) return null;
+  return { a, b, kind };
+}
+const CSTOP = new Set('which where about their there these those other being would could should while after before between because through during within without under over into from with that this have been were also such many some most more than then them they what when only very each both known called often usually especially including'.split(' '));
+function cmpWords(t) { return new Set((t.toLowerCase().match(/[a-z]{5,}/g) || []).filter(w => !CSTOP.has(w))); }
+function firstSent(t) {
+  t = t.replace(/\s*\([^()]*\)/g, '').replace(/\s+/g, ' ').trim();
+  const m = t.match(/^.+?[.!?](?=\s+[A-Z]|$)/);
+  let o = m ? m[0] : t; if (o.length > 240) o = o.slice(0, 237).replace(/\s+\S*$/, '') + '…';
+  return o;
+}
+async function wikiCompare(cm) {
+  const A = await wiki(cm.a), B = await wiki(cm.b);
+  if (!A || !B) return null;
+  if (A.error || B.error) return { error: true };
+  const ta = A.head + ' ' + (A.more || ''), tb = B.head + ' ' + (B.more || '');
+  const first3 = t => t.split(/(?<=[.!?])\s+/).slice(0, 3).join(' ');
+  const wa = cmpWords(first3(ta)), wb = cmpWords(first3(tb));
+  const tw = (A.title + ' ' + B.title).toLowerCase();
+  const shared = [...wa].filter(w => wb.has(w) && !tw.includes(w)).slice(0, 6);
+  const k = shared.length;
+  let verdict;
+  if (cm.kind === 'similar') verdict = k >= 3 ? 'Yes — they have a lot in common.' : k >= 1 ? 'Somewhat — they overlap a little.' : 'Not really — they seem quite different.';
+  else if (cm.kind === 'different') verdict = k >= 3 ? "They're actually fairly alike, with a few differences." : "They're quite different.";
+  else verdict = k >= 3 ? "They're similar in several ways." : k >= 1 ? 'They overlap a little but differ in most ways.' : "They don't have much in common.";
+  const common = k ? '\nBoth are described with: **' + shared.join('**, **') + '**.' : '';
+  const text = '**' + A.title + ' vs ' + B.title + '** — ' + verdict + common + '\n\n• **' + A.title + ':** ' + firstSent(A.head) + '\n• **' + B.title + ':** ' + firstSent(B.head) + '\n\n*Sources: Wikipedia — ' + A.url + ' · ' + B.url + '*';
+  return { cmp: true, text, title: A.title + ' vs ' + B.title, url: A.url };
+}
 async function wiki(raw) {
+  if (!wiki.inCmp) { const cm = parseCompare(raw); if (cm) { wiki.inCmp = true; try { const r = await wikiCompare(cm); if (r) return r; } finally { wiki.inCmp = false; } } }
   const ws0 = expand(words(raw));
   const explicit = WCMD.test(raw);
   if (!(explicit || isQuery(raw, ws0) || ws0.length <= 4)) return null;
@@ -3516,6 +3562,7 @@ async function lookup(raw) {
   const w = await wiki(raw);
   if (!w) return null;
   if (w.error) return { error: true };
+  if (w.cmp) { ctx.suggest = null; ctx.topic = w.title; ctx.kind = null; ctx.why = null; ctx.last = { more: '*Sources: ' + w.url + '*' }; ctx.reply = w.text; return { text: w.text, stage: 3 }; }
   const text = `**${w.title}** — ${w.head}\n\n*Source: Wikipedia — ${w.url}*`;
   ctx.suggest = null; ctx.topic = w.title; ctx.kind = null; ctx.why = null;
   ctx.last = { more: (w.more ? w.more + '\n\n' : '') + `*Full article: ${w.url}*` };
