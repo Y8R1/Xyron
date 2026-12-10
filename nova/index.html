@@ -274,15 +274,17 @@ const VOCAB = new Map();     // word -> frequency
 function learnWords(text) { for (const w of expand(words(text))) VOCAB.set(w, (VOCAB.get(w) || 0) + 1); }
 function lev(a, b, max) {
   if (Math.abs(a.length - b.length) > max) return max + 1;
-  let prev = Array.from({ length: b.length + 1 }, (_, i) => i);
+  let prev2 = null, prev = Array.from({ length: b.length + 1 }, (_, i) => i), prevBest = 0;
   for (let i = 1; i <= a.length; i++) {
     const cur = [i]; let best = i;
     for (let j = 1; j <= b.length; j++) {
-      cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
-      if (cur[j] < best) best = cur[j];
+      let v = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      if (prev2 && i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) v = Math.min(v, prev2[j - 2] + 1);
+      cur[j] = v;
+      if (v < best) best = v;
     }
-    if (best > max) return max + 1;
-    prev = cur;
+    if (best > max && prevBest > max) return max + 1;
+    prev2 = prev; prev = cur; prevBest = best;
   }
   return prev[b.length];
 }
@@ -290,16 +292,35 @@ const corrCache = new Map();
 function correct(w) {
   if (w.length < 4 || /\d/.test(w) || VOCAB.has(w)) return w;
   if (corrCache.has(w)) return corrCache.get(w);
-  const max = w.length >= 7 ? 2 : 1;
+  const max = w.length >= 11 ? 3 : w.length >= 6 ? 2 : 1;
   let best = w, bd = max + 1, bf = 0;
   for (const [v, f] of VOCAB) {
     if (v.length < 3) continue;
     const d = lev(w, v, max);
+    if (d > 1 && w.length < 7 && v[0] !== w[0]) continue;
     if (d < bd || (d === bd && f > bf)) { best = v; bd = d; bf = f; }
   }
   const r = bd <= max ? best : w;
   corrCache.set(w, r);
   return r;
+}
+
+/* ---- v1.2: typo-tolerant understanding ---- */
+const TYPO_FIX = { wat: 'what', wht: 'what', wut: 'what', hwo: 'how', teh: 'the', taht: 'that', waht: 'what', whta: 'what', adn: 'and', jok: 'joke', yuo: 'you', thx: 'thanks', pls: 'please', plz: 'please', abt: 'about', wanna: 'want to', gonna: 'going to' };
+function fixTypos(raw) {
+  let changed = false;
+  const out = raw.replace(/[A-Za-z]{3,}/g, tok => {
+    const w = tok.toLowerCase();
+    if (VOCAB.has(w)) return tok;
+    let c = TYPO_FIX[w] || w;
+    if (c === w) {
+      if (w.length === 3) { let bf = 9; for (const [v, f] of VOCAB) { if (v.length < 3 || v.length > 4 || f <= bf) continue; if (lev(w, v, 1) <= 1) { c = v; bf = f; } } }
+      else c = correct(w);
+    }
+    if (c !== w) changed = true;
+    return c;
+  });
+  return changed ? out : raw;
 }
 
 const DEFS = {
@@ -2422,8 +2443,9 @@ function gnorm(s) {
 }
 function gclose(x, w) {
   if (/\d/.test(x) || /\d/.test(w)) return x === w;
-  const d = w.length >= 9 ? 2 : w.length >= 5 ? 1 : 0;
-  return d > 0 && Math.abs(x.length - w.length) <= d && lev(x, w, d) <= d;
+  const d = w.length >= 12 ? 3 : w.length >= 9 ? 2 : w.length >= 5 ? 1 : 0;
+  if (d === 0) return w.length === 4 && x.length === 4 && x !== w && lev(x, w, 1) <= 1 && x[0] === w[0];
+  return Math.abs(x.length - w.length) <= d && lev(x, w, d) <= d;
 }
 // does the player's answer match any accepted answer? (ignores filler words, allows small typos)
 function answerMatches(user, accepted) {
@@ -4712,8 +4734,10 @@ async function lookup(raw, opts) {
 }
 
 function reply(raw) {
+  const rawIn = raw;
   const itLook = ITLOOK.test(String(raw).trim().replace(/[?!.]+$/, '')) && !!ctx.subject;
-  const r = think(itLook ? rewriteLookup(raw) : raw);
+  let r = think(itLook ? rewriteLookup(raw) : raw);
+  if (r.unk && !ctx.game && !itLook && raw.indexOf('=>') < 0) { const fx = fixTypos(raw); if (fx !== raw) { const r2 = think(fx, 1); if (r2 && !r2.unk) r = r2; } }
   const text = style(r.t, r.st, !!r.entry && !r.keep);
   if (!r.keep) {
     ctx.last = r.entry || (r.more ? { more: r.more } : null);
